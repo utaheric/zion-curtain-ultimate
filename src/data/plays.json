@@ -291,8 +291,8 @@
     ]
   },
   {
-    "id": "fury",
-    "name": "Fury",
+    "id": "buddy",
+    "name": "Buddy",
     "situation": "Pull Play",
     "formation": "Ho Stack",
     "level": "Intermediate",
@@ -319,7 +319,7 @@
     "relatedTerms": ["ho-stack", "rail-cutter", "aggressive-uplines", "last-back", "break-throw"],
     "diagramUrl": "diagrams/fury-1.png",
     "diagrams": [
-      { "label": "Fury Base", "url": "diagrams/fury-1.png" },
+      { "label": "Buddy Base", "url": "diagrams/fury-1.png" },
       { "label": "Rail Deep Counter", "url": "diagrams/fury-2.png" },
       { "label": "Handler Deep Bait", "url": "diagrams/fury-3.png" }
     ],
