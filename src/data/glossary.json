@@ -1,0 +1,1706 @@
+[
+  {
+    "id": "ace",
+    "term": "Ace",
+    "aliases": [
+      "Stack Setter",
+      "Front of 3-Side"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Intermediate",
+    "definition": "The player who sets the front of a Side Stack or Split Stack (3-side) and often serves as the secondary reset or middle connector.",
+    "onFieldTip": "As the Ace, stay alert to slash into soft middle space between handlers and isolated cutters when lanes get poached.",
+    "relatedTerms": [
+      "split-stack",
+      "fill-cutter",
+      "handler"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "aggressive-uplines",
+    "term": "Aggressive Uplines",
+    "aliases": [
+      "Upline Cut",
+      "Strike Reset"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "Reset cuts made by a handler moving toward the thrower and straight upfield to create an immediate forward throwing option.",
+    "onFieldTip": "Sell a step backward toward the dump space first, then explode past your defender's upfield shoulder.",
+    "relatedTerms": [
+      "strike-cut",
+      "blasting",
+      "burrow",
+      "speed-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "around-and-inside",
+    "term": "Around & Inside",
+    "aliases": [
+      "Shade Call"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "Sideline calls telling the mark which throwing lane to protect more tightly: 'around' warns against the wide around break, while 'inside' warns against the inside-out lane.",
+    "onFieldTip": "Listen to your sideline—they can see where the cutters are moving behind your back.",
+    "relatedTerms": [
+      "mark",
+      "break-throw",
+      "inside-out",
+      "flat-mark"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "attack-the-edges",
+    "term": "Attack the Edges",
+    "aliases": [
+      "Stretch the Defense",
+      "Width"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "Using the full width of the field and pushing defenders all the way toward the endzone and sidelines to open up middle throwing lanes.",
+    "onFieldTip": "Don't cut right down the crowded center—make your defender chase you toward the sideline or deep cone.",
+    "relatedTerms": [
+      "wide-cut",
+      "clear",
+      "cfos"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "back-pocket",
+    "term": "Back Pocket",
+    "aliases": [
+      "Deep Shading",
+      "Play Behind"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "Defensive positioning slightly behind and to the deep side of a cutter to take away deep throws while staying close enough to contest under cuts.",
+    "onFieldTip": "Keep your chest angled so you can see both your matchup and the disc at the same time.",
+    "relatedTerms": [
+      "front-pocket",
+      "backing-and-fronting",
+      "orbit"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "backhand",
+    "term": "Backhand",
+    "aliases": [
+      "BH"
+    ],
+    "category": "Throws",
+    "level": "Beginner",
+    "definition": "The classic frisbee throw where your throwing arm reaches across your body and releases forward with a wrist snap.",
+    "onFieldTip": "Step cleanly across with your pivot foot and follow through toward your target so the disc stays flat.",
+    "relatedTerms": [
+      "flick",
+      "inside-out",
+      "outside-in",
+      "break-throw"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "backing-and-fronting",
+    "term": "Backing & Fronting",
+    "aliases": [
+      "Face Guarding",
+      "Deep/Under Positioning"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "Choosing whether to stand behind your matchup ('backing' to stop deep cuts) or in front of them ('fronting' to deny easy under throws).",
+    "onFieldTip": "Switch from backing to fronting when the disc moves near your endzone so they cannot score on a quick under.",
+    "relatedTerms": [
+      "back-pocket",
+      "front-pocket",
+      "last-back"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "bid",
+    "term": "Bid",
+    "aliases": [
+      "Diving Play"
+    ],
+    "category": "Spirit & Culture",
+    "level": "Beginner",
+    "definition": "An all-out effort—often jumping or diving—to catch a tough pass or block the opponent's disc.",
+    "onFieldTip": "Always check the space ahead of you before diving so you never collide with another player's legs.",
+    "relatedTerms": [
+      "layout",
+      "spirit-of-the-game"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "blasting",
+    "term": "Blasting",
+    "aliases": [
+      "1 Cut / 2 Cut",
+      "Active Reset"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Advanced",
+    "definition": "Being in full motion the moment the thrower turns to look for a reset, choosing a '1 cut' (open side) or '2 cut' (break side) based on defender leverage.",
+    "onFieldTip": "Time your start around stall 3 or 4 so you arrive at full speed right as the thrower checks the dump.",
+    "relatedTerms": [
+      "burrow",
+      "speed-cut",
+      "dump-driven-reset",
+      "reset-box"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "break-throw",
+    "term": "Break Throw",
+    "aliases": [
+      "Break",
+      "Around",
+      "Inside"
+    ],
+    "category": "Throws",
+    "level": "Intermediate",
+    "definition": "Any pass thrown past the marker to the closed (break) side of the field where the defense is trying to stop you from throwing.",
+    "onFieldTip": "Use a big fake to the open side to move the mark's feet, then step out wide and snap the break throw.",
+    "relatedTerms": [
+      "force",
+      "mark",
+      "inside-out",
+      "swing"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "brick",
+    "term": "Brick",
+    "aliases": [
+      "Brick Mark"
+    ],
+    "category": "Rules & Calls",
+    "level": "Beginner",
+    "definition": "When a pull lands out of bounds without touching the playing field, the offense can call 'brick' and start play at the brick mark (20 yards in front of their endzone).",
+    "onFieldTip": "Signal 'brick' by raising one hand straight above your head before picking up the disc.",
+    "relatedTerms": [
+      "pull",
+      "check-feet"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "bump",
+    "term": "Bump",
+    "aliases": [
+      "Power Position Dump"
+    ],
+    "category": "Throws",
+    "level": "Intermediate",
+    "definition": "A quick inside look or short pass to an off-handler in power position to rapidly swing the disc across the field.",
+    "onFieldTip": "Look inside immediately after catching a swing—your off-handler is often wide open for a quick bump.",
+    "relatedTerms": [
+      "dump",
+      "swing",
+      "hitch",
+      "handler"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "burrow",
+    "term": "Burrow",
+    "aliases": [
+      "Inside Hip Cut"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Advanced",
+    "definition": "In a blasting reset, attacking your defender's inside hip to win a shorter, quicker upline pass toward the middle of the field.",
+    "onFieldTip": "Drive tight off your defender's inside hip so they cannot reach around to block the upline window.",
+    "relatedTerms": [
+      "blasting",
+      "speed-cut",
+      "aggressive-uplines"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "butterfly-cut",
+    "term": "Butterfly Cut",
+    "aliases": [
+      "Slash-to-Deep"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "A slash cut across the field that smoothly curves into a deep cut, usually run by the second cutter pushing upfield.",
+    "onFieldTip": "Sell the horizontal slash first so your defender bites under, then turn upfield into the deep space.",
+    "relatedTerms": [
+      "slash-cut",
+      "wide-cut",
+      "continuation-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "callahan",
+    "term": "Callahan",
+    "aliases": [
+      "Pick-Six"
+    ],
+    "category": "Rules & Calls",
+    "level": "Beginner",
+    "definition": "When a defender intercepts an opponent's pass inside the endzone they are attacking—scoring an instant point for the defense.",
+    "onFieldTip": "Never throw a lazy floaty pass near your own endzone line when defenders are lurking in the lanes.",
+    "relatedTerms": [
+      "endzone-concept",
+      "poach"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "cfos",
+    "term": "CFOS",
+    "aliases": [
+      "Cut For Other Shrimp"
+    ],
+    "category": "Spirit & Culture",
+    "level": "Beginner",
+    "definition": "Our core cutting philosophy ('We Cut For Other Shrimp'): when stagnant in the stack, make hard clear cuts to open space, and when active, attack decisively so flow continues behind you.",
+    "onFieldTip": "Even if you don't get the disc, a full-speed clear cut creates the open lane your teammate needs to score.",
+    "relatedTerms": [
+      "shrimp-in-motion",
+      "clear",
+      "continuation-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "check-feet",
+    "term": "Check Feet",
+    "aliases": [
+      "In or Out"
+    ],
+    "category": "Rules & Calls",
+    "level": "Beginner",
+    "definition": "Asking players or sideline observers whether a receiver's first point of contact landed inside the field or endzone line for a legal catch or goal.",
+    "onFieldTip": "Drag your toes on sideline catches so your first ground contact is clearly inside the line.",
+    "relatedTerms": [
+      "contest",
+      "foul"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "clear",
+    "term": "Clear",
+    "aliases": [
+      "Clear Out"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Beginner",
+    "definition": "Sprinting out of an active throwing lane after a fake or missed look so you don't bring your defender into the space a teammate wants to cut into.",
+    "onFieldTip": "If the thrower looks you off, sprint straight back to the stack or opposite side—never jog in the lane.",
+    "relatedTerms": [
+      "cfos",
+      "vert-stack",
+      "handler-clear-to-continuation"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "color-call",
+    "term": "COLOR",
+    "aliases": [
+      "Ollie",
+      "Fabulous",
+      "Purple",
+      "Orange",
+      "Wizards Quest"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Intermediate",
+    "definition": "A play-call modifier (like '10 Orange' or '20 Purple') that flips the direction of a set play, triggering break-side cuts instead of open-side cuts.",
+    "onFieldTip": "When you hear any color name in the huddle, flip the play in your head and prepare to attack the break side.",
+    "relatedTerms": [
+      "break-throw",
+      "wide-cut",
+      "slash-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "contest",
+    "term": "Contest",
+    "aliases": [
+      "Contested Call"
+    ],
+    "category": "Rules & Calls",
+    "level": "Beginner",
+    "definition": "When a player disagrees with a foul, strip, or violation call made against them; the disc goes back to the previous thrower and the stall count resets or adjusts by rule.",
+    "onFieldTip": "Stay calm, explain clearly what you saw in one sentence, and say 'contest' respectfully if you truly disagree.",
+    "relatedTerms": [
+      "foul",
+      "strip",
+      "spirit-of-the-game"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "continuation-cut",
+    "term": "Continuation Cut",
+    "aliases": [
+      "Second Cut",
+      "Follow-Up Cut"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "A cut timed to start right as a teammate is about to catch the disc so the thrower has an immediate next pass without stopping offensive flow.",
+    "onFieldTip": "Start your continuation cut before your teammate catches the disc—if you wait until they catch it, you're already late.",
+    "relatedTerms": [
+      "disc-moves-in-5",
+      "shrimp-in-motion",
+      "cfos"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "counters-cut",
+    "term": "Counters Cut",
+    "aliases": [
+      "Outside-the-Box Reset"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Advanced",
+    "definition": "A creative reset cut made outside the normal Reset Box when defenders take away standard primary and secondary options.",
+    "onFieldTip": "Only use a counter cut when the primary and secondary reset cuts are both shut down.",
+    "relatedTerms": [
+      "reset-box",
+      "primary-cut",
+      "secondary-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "cover-3",
+    "term": "Cover 3",
+    "aliases": [
+      "3-on-4 Switch"
+    ],
+    "category": "Defense",
+    "level": "Advanced",
+    "definition": "A defensive teamwork setup where three defenders cover four offensive cutters, freeing up one defender to double-team ('Taco'), 'Scram', or 'Slot Down'.",
+    "onFieldTip": "Talk constantly in Cover 3 so all three defenders stay between the disc and the deepest threats.",
+    "relatedTerms": [
+      "taco",
+      "scram",
+      "slot-down",
+      "poach"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "cup",
+    "term": "Cup",
+    "aliases": [
+      "3-Person Cup"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "The group of three defenders at the front of a zone defense who form a tight semicircle around the thrower to block forward throws and trap the disc.",
+    "onFieldTip": "Keep the cup tight—about an arm's length between each defender—and move together as a single unit on every swing.",
+    "relatedTerms": [
+      "zone",
+      "mark",
+      "defensive-sag"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "cutter",
+    "term": "Cutter",
+    "aliases": [
+      "Downfield Cutter"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Beginner",
+    "definition": "An offensive player positioned downfield who makes sharp under and deep cuts to gain yards and score in the endzone.",
+    "onFieldTip": "Always sell a hard fake in the opposite direction before planting and sprinting into your real cut.",
+    "relatedTerms": [
+      "handler",
+      "vert-stack",
+      "ho-stack",
+      "power-cuts"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "defensive-sag",
+    "term": "Defensive SAG",
+    "aliases": [
+      "Pull Play Sag",
+      "Lane Sag"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "A pull-defense tactic where handler defenders sag into throwing lanes at the start of a point to disrupt scripted opening plays and force tough throws.",
+    "onFieldTip": "Sag toward the throwing lane, not just your person, during the first two throws off the pull.",
+    "relatedTerms": [
+      "poach",
+      "hitch",
+      "cup"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "disc-moves-in-5",
+    "term": "Disc Moves in 5",
+    "aliases": [
+      "5-Count Flow",
+      "Quick Release"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Beginner",
+    "definition": "Our team offensive tempo rule: look downfield immediately, and if nothing opens by stall 4 or 5, move the disc to a reset to keep the defense scrambling.",
+    "onFieldTip": "By stall 3, your eyes should already be shifting from downfield cutters to your reset handler.",
+    "relatedTerms": [
+      "stall-count",
+      "dump-driven-reset",
+      "continuation-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "dump",
+    "term": "Dump",
+    "aliases": [
+      "Reset Pass",
+      "Dump Throw"
+    ],
+    "category": "Throws",
+    "level": "Beginner",
+    "definition": "A safe lateral or backward pass to a nearby handler used to reset the stall count and keep possession when downfield cutters are covered.",
+    "onFieldTip": "Throw the dump out in front of your handler's chest so they can run onto it and look upfield right away.",
+    "relatedTerms": [
+      "swing",
+      "dump-driven-reset",
+      "reset-box",
+      "bump"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "dump-driven-reset",
+    "term": "Dump-Driven Reset",
+    "aliases": [
+      "Dump Initiates"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Intermediate",
+    "definition": "Our reset system where the dump handler reads the defense and chooses the first cut—except when the thrower sees an immediate wide-open around break.",
+    "onFieldTip": "Throwers: trust your dump to set the angle instead of waving them where to go.",
+    "relatedTerms": [
+      "dump",
+      "reset-box",
+      "positive-reset-position",
+      "blasting"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "endzone-concept",
+    "term": "Endzone Concept",
+    "aliases": [
+      "Blue & Green Roles"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Intermediate",
+    "definition": "Our endzone system dividing the team into Blue players (handlers moving laterally) and Green players (scorers attacking the endzone). Next cut comes from whichever zone catches the disc.",
+    "onFieldTip": "If a Blue handler catches it, the next cut comes from the handler line; if a Green scorer catches it outside the line, a scorer attacks.",
+    "relatedTerms": [
+      "handler",
+      "cutter",
+      "yo-yo"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "fastbreak",
+    "term": "Fastbreak",
+    "aliases": [
+      "Green/Red Call",
+      "Transition Offense"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Beginner",
+    "definition": "Attacking immediately after forcing a turnover before the other team can organize its defense. Teammates yell 'Green!' to attack fast or 'Red!' to slow down and set the stack.",
+    "onFieldTip": "The moment you pick up a turn, sprint upfield—look for one quick strike before the defense gets set.",
+    "relatedTerms": [
+      "shrimp-in-motion",
+      "continuation-cut",
+      "disc-moves-in-5"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "fill-cutter",
+    "term": "Fill Cutter",
+    "aliases": [
+      "Fill Spot"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "A designated cutter spot—often the top or deepest player in a Side Stack—responsible for filling into vacated throwing space after a deep or clearing cut.",
+    "onFieldTip": "Watch the isolated cutters clear out and time your fill cut right as the lane opens up.",
+    "relatedTerms": [
+      "split-stack",
+      "ace",
+      "clear",
+      "continuation-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "fire",
+    "term": "Fire",
+    "aliases": [
+      "Phase Two Call"
+    ],
+    "category": "Defense",
+    "level": "Advanced",
+    "definition": "A defensive trigger call signaling the unit to shift immediately into its second phase of defense (such as switching out of a sag or activating a sideline trap).",
+    "onFieldTip": "Echo the 'Fire!' call loudly so downfield defenders know the trap or switch is live.",
+    "relatedTerms": [
+      "defensive-sag",
+      "taco",
+      "lock"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "flash-and-recover",
+    "term": "Flash and Recover",
+    "aliases": [
+      "Taco Flash"
+    ],
+    "category": "Defense",
+    "level": "Advanced",
+    "definition": "A Taco defensive move where the primary handler defender denies the upline while the far handler defender flashes into backfield space to pressure the reset, then recovers to their matchup.",
+    "onFieldTip": "Flash fast for 1–2 seconds to scare the thrower off the easy dump, then sprint straight back to your person.",
+    "relatedTerms": [
+      "taco",
+      "scram",
+      "poach"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "flat-mark",
+    "term": "Flat",
+    "aliases": [
+      "No Upfield",
+      "Stop the Huck"
+    ],
+    "category": "Defense",
+    "level": "Beginner",
+    "definition": "A mark instruction telling the marker to stand directly in front of the thrower to take away all upfield throws while allowing lateral or backward swings.",
+    "onFieldTip": "Call 'Flat!' at high stall counts or on the goal line so the thrower cannot punch a forward pass.",
+    "relatedTerms": [
+      "mark",
+      "force",
+      "around-and-inside"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "flick",
+    "term": "Flick",
+    "aliases": [
+      "Forehand",
+      "Sidearm"
+    ],
+    "category": "Throws",
+    "level": "Beginner",
+    "definition": "A fundamental throw released from the open side of your body using a quick wrist snap, like skipping a stone across water.",
+    "onFieldTip": "Keep your elbow near your hip, lead with the edge slightly tilted, and snap your middle finger against the inside rim.",
+    "relatedTerms": [
+      "backhand",
+      "inside-out",
+      "outside-in",
+      "force"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "force",
+    "term": "Force",
+    "aliases": [
+      "Force Flick",
+      "Force Backhand",
+      "Force Home",
+      "Force Away"
+    ],
+    "category": "Defense",
+    "level": "Beginner",
+    "definition": "The side of the field the defense allows the thrower to throw toward (usually Force Flick or Force Backhand) while blocking throws to the opposite break side.",
+    "onFieldTip": "Stand at a 45-degree angle on the break side of the thrower—never give up the break side cleanly!",
+    "relatedTerms": [
+      "mark",
+      "break-throw",
+      "force-middle",
+      "around-and-inside"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "force-middle",
+    "term": "Force Middle",
+    "aliases": [
+      "FM",
+      "Sideline Trap"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "A defensive strategy where marks on the sideline force the thrower back toward the middle of the field and switch force on swings to shut down sideline strike cuts.",
+    "onFieldTip": "When the disc is near a sideline, set your body to push the thrower inward—never let them throw straight up the line.",
+    "relatedTerms": [
+      "force",
+      "switch",
+      "taco",
+      "strike-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "foul",
+    "term": "Foul",
+    "aliases": [
+      "Receiving Foul",
+      "Throwing Foul",
+      "Blocking Foul"
+    ],
+    "category": "Rules & Calls",
+    "level": "Beginner",
+    "definition": "Non-incidental physical contact between opposing players that affects the play or interferes with a throw or catch.",
+    "onFieldTip": "Ultimate is non-contact—if contact happened, call 'foul' loudly right away and stop play to resolve it calmly.",
+    "relatedTerms": [
+      "contest",
+      "strip",
+      "pick",
+      "spirit-of-the-game"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "front-pocket",
+    "term": "Front Pocket",
+    "aliases": [
+      "Play Under"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "Defensive positioning slightly in front (underneath) of a cutter to deny easy under passes while staying ready to sprint and contest deep throws.",
+    "onFieldTip": "Use front pocket when your mark is tight or when a teammate yells 'Over the top!' to help deep.",
+    "relatedTerms": [
+      "back-pocket",
+      "over-the-top",
+      "lock",
+      "backing-and-fronting"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "hammer",
+    "term": "Hammer",
+    "aliases": [
+      "Overhead"
+    ],
+    "category": "Throws",
+    "level": "Intermediate",
+    "definition": "An upside-down overhead throw released with a flick grip that arcs high over defenders and drops into open break-side or endzone space.",
+    "onFieldTip": "Release it high above your shoulder with plenty of tilt so it flattens out softly at your receiver's chest.",
+    "relatedTerms": [
+      "scoober",
+      "flick",
+      "break-throw"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "handler",
+    "term": "Handler",
+    "aliases": [
+      "Thrower",
+      "Reset"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Beginner",
+    "definition": "An offensive player who stays near the disc to move it safely with swings, dumps, and break throws, and directs the offense.",
+    "onFieldTip": "As an off-handler, stay ready to cut for a reset or swing every time the disc pauses for more than two counts.",
+    "relatedTerms": [
+      "cutter",
+      "dump",
+      "swing",
+      "hitch",
+      "reset-box"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "handler-clear-to-continuation",
+    "term": "Handler Clear to Continuation",
+    "aliases": [
+      "Clear Upline"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "When a handler realizes they are blocking a throwing lane or stuck in a stagnant spot, they immediately clear upline to open space for a continuation throw.",
+    "onFieldTip": "After you throw, don't stand and watch—either cut upline or clear cleanly out of the lane.",
+    "relatedTerms": [
+      "clear",
+      "continuation-cut",
+      "aggressive-uplines"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "hitch",
+    "term": "Hitch",
+    "aliases": [
+      "Quick Handler Pass"
+    ],
+    "category": "Throws",
+    "level": "Intermediate",
+    "definition": "A short, fast handler-to-handler pass used to pull the disc off a trapped sideline or break a defensive sag during a pull play.",
+    "onFieldTip": "Hit the hitch cleanly on count 1 or 2 before the sag defender can close the throwing window.",
+    "relatedTerms": [
+      "bump",
+      "swing",
+      "defensive-sag",
+      "handler"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "ho-stack",
+    "term": "Ho Stack",
+    "aliases": [
+      "Horizontal Stack",
+      "H-Stack",
+      "Figure 8",
+      "Pistons",
+      "Egg Beaters"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Beginner",
+    "definition": "An offensive formation with four cutters lined up horizontally 12–15 yards downfield and three handlers behind, opening wide lanes for everyone to cut under and deep. Common flows include Figure 8, Pistons, and Egg Beaters.",
+    "onFieldTip": "Keep your horizontal spacing wide (about 10 yards apart) so two cutters never run into the same lane.",
+    "relatedTerms": [
+      "vert-stack",
+      "split-stack",
+      "cutter",
+      "handler"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "house-cut",
+    "term": "House Cut",
+    "aliases": [
+      "Back-of-Stack Break Deep"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "A deep cut starting from the back of the stack toward the break-side endzone, calling for a big around huck.",
+    "onFieldTip": "Give a clear step to the open side first, then sprint hard across to the break-side back cone.",
+    "relatedTerms": [
+      "huck",
+      "break-throw",
+      "vert-stack"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "huck",
+    "term": "Huck",
+    "aliases": [
+      "Deep Shot",
+      "Bomb"
+    ],
+    "category": "Throws",
+    "level": "Beginner",
+    "definition": "A long, high-power pass thrown deep downfield toward a sprinting receiver—often into or near the endzone.",
+    "onFieldTip": "Throw out in front of your cutter into open turf so they can run onto the disc at full speed.",
+    "relatedTerms": [
+      "house-cut",
+      "power-cuts",
+      "yo-yo"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "in-it",
+    "term": "In It",
+    "aliases": [
+      "Active Reset Call"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Intermediate",
+    "definition": "Loud communication between handlers letting everyone know who is actively initiating the reset cut so two handlers don't cut into the same space.",
+    "onFieldTip": "Yell 'I'm in it!' as you step toward the reset box so the other handler stays clear.",
+    "relatedTerms": [
+      "dump-driven-reset",
+      "reset-box",
+      "handler"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "inside-out",
+    "term": "Inside-Out",
+    "aliases": [
+      "IO"
+    ],
+    "category": "Throws",
+    "level": "Intermediate",
+    "definition": "A throw tilted downward on the release side so it curves from the inside edge out across the field—great for threading tight lanes past a mark.",
+    "onFieldTip": "Drop the outside edge slightly and snap hard with plenty of spin so the disc doesn't turn over early.",
+    "relatedTerms": [
+      "outside-in",
+      "flick",
+      "backhand",
+      "break-throw"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "last-back",
+    "term": "Last Back",
+    "aliases": [
+      "Deepest Defender"
+    ],
+    "category": "Defense",
+    "level": "Beginner",
+    "definition": "A sideline and field call alerting the deepest defender that they are guarding the backmost offensive threat and have no help behind them.",
+    "onFieldTip": "When you hear 'Last back!', immediately check over your shoulder and protect the deep endzone first.",
+    "relatedTerms": [
+      "back-pocket",
+      "backing-and-fronting",
+      "over-the-top"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "layout",
+    "term": "Layout",
+    "aliases": [
+      "Horizontal Dive"
+    ],
+    "category": "Spirit & Culture",
+    "level": "Intermediate",
+    "definition": "Diving horizontally through the air with your body parallel to the turf to make an extraordinary catch or defensive block.",
+    "onFieldTip": "Extend your arms out flat and land smoothly on your chest and stomach—never stick straight hands into the ground.",
+    "relatedTerms": [
+      "bid",
+      "spirit-of-the-game"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "left-hand-right-hand",
+    "term": "Left Hand / Right Hand",
+    "aliases": [
+      "Reset Hand Call"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "Calls from the reset defender or sideline telling the mark which side (from the defender's perspective) the thrower is looking to throw the reset.",
+    "onFieldTip": "Shout 'Left hand!' or 'Right hand!' clearly so the mark can lean toward the dump lane at high stall.",
+    "relatedTerms": [
+      "around-and-inside",
+      "mark",
+      "flat-mark"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "lock",
+    "term": "Lock",
+    "aliases": [
+      "Orbit to Front"
+    ],
+    "category": "Defense",
+    "level": "Advanced",
+    "definition": "A defensive call made when handlers are separated from the downfield stack, signaling downfield defenders to orbit into the front pocket and deny easy under throws.",
+    "onFieldTip": "When 'Lock!' is called, tighten up underneath your cutter and force the thrower into a tough high-stall look.",
+    "relatedTerms": [
+      "front-pocket",
+      "orbit",
+      "fire"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "mark",
+    "term": "Mark",
+    "aliases": [
+      "Marker"
+    ],
+    "category": "Defense",
+    "level": "Beginner",
+    "definition": "The single defender guarding the player holding the disc, responsible for setting the force, blocking break throws, and counting the stall aloud.",
+    "onFieldTip": "Keep an active athletic stance—arms out wide, knees bent, and stay one disc-diameter back so you don't foul.",
+    "relatedTerms": [
+      "force",
+      "stall-count",
+      "break-throw",
+      "flat-mark"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "option-cut",
+    "term": "Option Cut",
+    "aliases": [
+      "Read Cut"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "A cut inside a set play where the cutter reads their defender and chooses whether to attack deep or under rather than following one fixed route.",
+    "onFieldTip": "Read your defender’s hips—if they back you, snap hard under; if they crowd underneath, burn them deep.",
+    "relatedTerms": [
+      "cutter",
+      "ho-stack",
+      "split-stack"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "orbit",
+    "term": "Orbit",
+    "aliases": [
+      "Shade Shift"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "Smoothly adjusting your defensive position around your matchup whenever the disc swings across the field so you stay on the proper force side.",
+    "onFieldTip": "Move while the disc is in the air—don't wait until the new thrower catches it to change your angle.",
+    "relatedTerms": [
+      "back-pocket",
+      "front-pocket",
+      "lock",
+      "force-middle"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "outside-in",
+    "term": "Outside-In",
+    "aliases": [
+      "OI"
+    ],
+    "category": "Throws",
+    "level": "Intermediate",
+    "definition": "A throw tilted upward on the outside edge so it curves smoothly around a defender or floats gently into space for a running cutter.",
+    "onFieldTip": "Use an outside-in curve when throwing wide around the mark or leading a receiver toward the sideline.",
+    "relatedTerms": [
+      "inside-out",
+      "flick",
+      "backhand",
+      "swing"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "over-the-top",
+    "term": "Over the Top",
+    "aliases": [
+      "Deep Help"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "A communication call from a teammate letting you know they are helping protect the deep space behind your matchup.",
+    "onFieldTip": "If you hear 'I've got over the top!', clamp down tightly on the under cut.",
+    "relatedTerms": [
+      "front-pocket",
+      "last-back",
+      "with-me",
+      "poach"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "pick",
+    "term": "Pick",
+    "aliases": [
+      "Screen"
+    ],
+    "category": "Rules & Calls",
+    "level": "Beginner",
+    "definition": "When a defender is blocked from chasing their matchup because another player gets in their path; the defender yells 'Pick!' to stop play and catch up.",
+    "onFieldTip": "You can only call a pick if you were actually guarding your person closely (within about 10 feet) and trying to follow them.",
+    "relatedTerms": [
+      "foul",
+      "switch",
+      "vert-stack"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "pioneer-cut",
+    "term": "Pioneer Cut",
+    "aliases": [
+      "20 Series Cut"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "A deceptive cut that starts toward the break side to make the defender overcommit, then cuts back through the middle to the force side or clears deep.",
+    "onFieldTip": "Really sell the break-side jab step for 2–3 strides before planting and accelerating across the open lane.",
+    "relatedTerms": [
+      "power-cuts",
+      "wide-cut",
+      "slash-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "poach",
+    "term": "Poach",
+    "aliases": [
+      "Help D",
+      "Lane Poach"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "Leaving your assigned matchup temporarily to clog a dangerous open throwing lane or help double-team a threat when your own person isn't active.",
+    "onFieldTip": "Poach with a purpose and keep your head on a swivel—if your player cuts into space, yell 'Poach!' or recover right away.",
+    "relatedTerms": [
+      "defensive-sag",
+      "over-the-top",
+      "scram",
+      "switch"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "positive-reset-position",
+    "term": "Positive Reset Position",
+    "aliases": [
+      "Standard Reset Angle"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Intermediate",
+    "definition": "The ideal starting spot for a reset handler based on field location: in the middle, handlers choose direction; on the break sideline, the dump takes whatever space the defender gives.",
+    "onFieldTip": "Line up slightly behind and open-side of the thrower unless trapped on the sideline.",
+    "relatedTerms": [
+      "reset-corner",
+      "reset-box",
+      "dump-driven-reset"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "power-cuts",
+    "term": "Power Cuts",
+    "aliases": [
+      "Power Deep",
+      "Power Under"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Beginner",
+    "definition": "Hard, straight-line open-side cuts: a 'Power Deep' uses 3 hard steps deep and 3 steps looking back, while a 'Power Under' attacks straight toward the disc before clearing deep or dragging across.",
+    "onFieldTip": "Commit 100% to three explosive steps before peeking back at the thrower.",
+    "relatedTerms": [
+      "cutter",
+      "pioneer-cut",
+      "clear"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "primary-cut",
+    "term": "Primary Cut",
+    "aliases": [
+      "Primary Call"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "The first horizontal reset cut across the Reset Box (or the verbal call asking a handler to run that horizontal cut).",
+    "onFieldTip": "Run your primary cut flat across behind the thrower so you stay visible and easy to lead.",
+    "relatedTerms": [
+      "secondary-cut",
+      "reset-box",
+      "counters-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "pull",
+    "term": "Pull",
+    "aliases": [
+      "Kickoff"
+    ],
+    "category": "Throws",
+    "level": "Beginner",
+    "definition": "The long opening throw from one endzone to the other that begins every point in Ultimate, just like a kickoff.",
+    "onFieldTip": "Aim high with plenty of hangtime so your defense can sprint downfield and trap the offense before they get moving.",
+    "relatedTerms": [
+      "brick",
+      "defensive-sag",
+      "stack-movements"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "rail-cutter",
+    "term": "Rail Cutter",
+    "aliases": [
+      "Outside Ho Cutter",
+      "Wing Cutter"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Beginner",
+    "definition": "A cutter in a Horizontal Stack who lines up near either sideline (the outer rails).",
+    "onFieldTip": "Hold your width near the sideline until it is your turn to attack so the middle lanes stay uncluttered.",
+    "relatedTerms": [
+      "ho-stack",
+      "attack-the-edges",
+      "last-back"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "reset-box",
+    "term": "Reset Box",
+    "aliases": [
+      "Alpha",
+      "Beta",
+      "Bernie",
+      "Trail"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Advanced",
+    "definition": "The structured grid of four reset corners around the thrower—Alpha, Beta, Bernie, and Trail (adjusted for the force)—used to organize handler cuts.",
+    "onFieldTip": "Know which corner of the Reset Box you occupy before the disc reaches stall 3.",
+    "relatedTerms": [
+      "reset-corner",
+      "primary-cut",
+      "secondary-cut",
+      "dump-driven-reset"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "reset-corner",
+    "term": "Reset Corner",
+    "aliases": [
+      "Reset Angle"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Intermediate",
+    "definition": "The smartest angle relative to the thrower and defensive force from which a handler starts their reset cut.",
+    "onFieldTip": "Adjust your reset corner every time the mark changes force or the disc moves toward a sideline.",
+    "relatedTerms": [
+      "reset-box",
+      "positive-reset-position",
+      "force"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "scoober",
+    "term": "Scoober",
+    "aliases": [
+      "Upside-Down Flick"
+    ],
+    "category": "Throws",
+    "level": "Advanced",
+    "definition": "A short, quick upside-down throw released from the backhand side using a flick grip to pop over a cup or hit a tight break-side window.",
+    "onFieldTip": "Keep your wrist relaxed and snap quickly—great for popping the disc right over a defender's head in the endzone.",
+    "relatedTerms": [
+      "hammer",
+      "flick",
+      "zone"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "scram",
+    "term": "Scram",
+    "aliases": [
+      "Lane Double"
+    ],
+    "category": "Defense",
+    "level": "Advanced",
+    "definition": "Positioning a free defender directly in the open-side lane or handler space to double-team the thrower's easiest passing options.",
+    "onFieldTip": "Keep your arms wide and eyes on the thrower's shoulders when scramming the open lane.",
+    "relatedTerms": [
+      "cover-3",
+      "taco",
+      "poach"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "secondary-cut",
+    "term": "Secondary Cut",
+    "aliases": [
+      "Vertical Reset Cut"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "The vertical cut inside the Reset Box (usually upline or straight back) made right after or off the Primary Cut.",
+    "onFieldTip": "If the defender overplays the horizontal primary cut, plant hard and take the vertical secondary cut upline.",
+    "relatedTerms": [
+      "primary-cut",
+      "reset-box",
+      "aggressive-uplines"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "shown-space",
+    "term": "Shown Space",
+    "aliases": [
+      "Open Window"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "Open turf that a thrower can lead a moving cutter into right away without needing an extra reset cut—only works when cutters stay in motion.",
+    "onFieldTip": "Keep moving into open grass so your thrower can throw you into shown space before a defender arrives.",
+    "relatedTerms": [
+      "shrimp-in-motion",
+      "continuation-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "shrimp-in-motion",
+    "term": "A Shrimp in Motion",
+    "aliases": [
+      "Keep Moving"
+    ],
+    "category": "Spirit & Culture",
+    "level": "Beginner",
+    "definition": "Our offensive identity: staying constantly active through aggressive uplines, decisive primary cuts, and hard clears so the defense never gets to rest.",
+    "onFieldTip": "Never stand flat-footed watching the disc—move with purpose or clear out fast.",
+    "relatedTerms": [
+      "cfos",
+      "aggressive-uplines",
+      "shown-space",
+      "fastbreak"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "slash-cut",
+    "term": "Slash Cut",
+    "aliases": [
+      "Second Break Cut"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "The second break-side cut made after a Wide Cut clears out space, slicing diagonally across the inside lane at a flatter angle.",
+    "onFieldTip": "Time your slash cut as the wide cutter draws their defender deep toward the sideline.",
+    "relatedTerms": [
+      "wide-cut",
+      "sweep-cut",
+      "butterfly-cut",
+      "color-call"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "slot-down",
+    "term": "Slot Down",
+    "aliases": [
+      "Red Zone Double"
+    ],
+    "category": "Defense",
+    "level": "Advanced",
+    "definition": "A red-zone defensive tactic where a free defender drops down to double-team the front of the stack after setting up Cover 3.",
+    "onFieldTip": "Use Slot Down near the endzone line to take away easy front-of-stack iso scores.",
+    "relatedTerms": [
+      "cover-3",
+      "taco",
+      "endzone-concept"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "speed-cut",
+    "term": "Speed Cut",
+    "aliases": [
+      "Back-Hip Upline"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Advanced",
+    "definition": "In a blasting reset, attacking your defender's back hip to win a longer, faster upline pass along the sideline or open lane.",
+    "onFieldTip": "Use a speed cut when your defender cheats toward the middle—burn past their back shoulder up the line.",
+    "relatedTerms": [
+      "blasting",
+      "burrow",
+      "aggressive-uplines"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "spirit-circle",
+    "term": "Spirit Circle",
+    "aliases": [
+      "Post-Game Circle"
+    ],
+    "category": "Spirit & Culture",
+    "level": "Beginner",
+    "definition": "A post-game tradition where both teams mix together in one circle to celebrate great plays, give shout-outs, and reflect on Spirit of the Game.",
+    "onFieldTip": "Shout out specific moments where an opponent showed great hustle, fairness, or sportsmanship.",
+    "relatedTerms": [
+      "spirit-of-the-game"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "spirit-of-the-game",
+    "term": "Spirit of the Game",
+    "aliases": [
+      "SOTG",
+      "Spirit"
+    ],
+    "category": "Spirit & Culture",
+    "level": "Beginner",
+    "definition": "The foundational rule of Ultimate: because players self-officiate without referees, everyone is responsible for fair play, knowing the rules, avoiding dangerous contact, and respecting opponents.",
+    "onFieldTip": "Play hard, compete fiercely, and treat every opponent and call with honesty and respect.",
+    "relatedTerms": [
+      "contest",
+      "foul",
+      "spirit-circle"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "split-stack",
+    "term": "Split Stack",
+    "aliases": [
+      "3-2 Side Stack",
+      "Split Stack Flood"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Intermediate",
+    "definition": "An offensive set that splits cutters into two groups (often a 3-2 side stack) to isolate 1-on-1 matchups and stretch poach defenders. Includes Flood and Deep Flood variations.",
+    "onFieldTip": "Keep the middle lane completely empty until the isolated cutter makes their move.",
+    "relatedTerms": [
+      "vert-stack",
+      "ho-stack",
+      "attack-the-edges"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "stack-movements",
+    "term": "Stack Movements (Pull / Push / Tokyo)",
+    "aliases": [
+      "Pull Stack",
+      "Push Stack",
+      "Tokyo"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Intermediate",
+    "definition": "Team adjustments to move the entire stack together: 'Pull' brings the stack closer to the disc, 'Push' moves it deeper away from the disc, and 'Tokyo' drifts the stack sideways away from the disc.",
+    "onFieldTip": "Listen to the front of the stack or handlers so everyone shifts together and keeps cutting lanes clean.",
+    "relatedTerms": [
+      "vert-stack",
+      "clear",
+      "reset-box"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "stall-count",
+    "term": "Stall Count",
+    "aliases": [
+      "Stall",
+      "Stalling"
+    ],
+    "category": "Rules & Calls",
+    "level": "Beginner",
+    "definition": "The marker's loud 1-to-10 second count ('Stalling one, two...'). If the marker reaches 'ten' before the thrower releases the disc, it is a stall turnover.",
+    "onFieldTip": "Count evenly at one-second intervals ('stalling one, two...')—never rush a fast count, and reset the disc cleanly by stall 5.",
+    "relatedTerms": [
+      "mark",
+      "disc-moves-in-5",
+      "travel"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "strike-cut",
+    "term": "Strike Cut",
+    "aliases": [
+      "Upline Strike"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "A fast, diagonal upline cut made by an off-handler right after a swing or dump pass to receive a forward pass and keep the offense attacking downfield.",
+    "onFieldTip": "As soon as you dump the disc to a teammate, burst forward immediately for the give-and-go strike!",
+    "relatedTerms": [
+      "aggressive-uplines",
+      "swing",
+      "dump",
+      "force-middle"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "strip",
+    "term": "Strip",
+    "aliases": [
+      "Strip Call"
+    ],
+    "category": "Rules & Calls",
+    "level": "Beginner",
+    "definition": "A defensive foul call when a defender knocks or pulls the disc out of a receiver's hands after the receiver has already secured control of the catch.",
+    "onFieldTip": "If you knock the disc out before they stop its spin, it's a clean D; if they already caught it, they keep possession.",
+    "relatedTerms": [
+      "foul",
+      "contest",
+      "spirit-of-the-game"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "sweep-cut",
+    "term": "Sweep Cut",
+    "aliases": [
+      "Open-Side Slash"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "Similar to a slash cut, slicing diagonally across the field toward the open side to catch a pass in stride.",
+    "onFieldTip": "Use a sweep cut when a teammate clears out the open side and leaves the middle wide open.",
+    "relatedTerms": [
+      "slash-cut",
+      "wide-cut",
+      "continuation-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "swing",
+    "term": "Swing",
+    "aliases": [
+      "Swing Pass"
+    ],
+    "category": "Throws",
+    "level": "Beginner",
+    "definition": "A lateral pass from one side of the field to the other—usually between handlers—to change the point of attack and force the defense to shift.",
+    "onFieldTip": "Swing the disc early instead of forcing a throw into a crowded sideline.",
+    "relatedTerms": [
+      "dump",
+      "bump",
+      "hitch",
+      "strike-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "switch",
+    "term": "Switch",
+    "aliases": [
+      "Roll",
+      "Kill"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "When two defenders trade matchups on the fly (using calls like 'Switch!', 'Roll!', or 'Kill!') to stop a crossing cut, pick, or handler strike.",
+    "onFieldTip": "Both defenders must yell 'Switch!' loudly and point so nobody gets left completely uncovered.",
+    "relatedTerms": [
+      "pick",
+      "force-middle",
+      "poach"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "taco",
+    "term": "Taco",
+    "aliases": [
+      "Horizontal Taco",
+      "Vertical Taco"
+    ],
+    "category": "Defense",
+    "level": "Advanced",
+    "definition": "A coordinated handler-trap defense that doubles the primary handler or traps the sideline at stall 2–3, using Horizontal Taco or Vertical Taco setups to shut down easy resets.",
+    "onFieldTip": "Stay disciplined on your assignment—one defender shuts down the upline while the helper pressures the dump.",
+    "relatedTerms": [
+      "flash-and-recover",
+      "cover-3",
+      "scram",
+      "force-middle"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "tos-gos-tad-bad",
+    "term": "TOS GOS / TAD BAD",
+    "aliases": [
+      "Dominator Principle",
+      "Throw Open Go Open",
+      "Throw a Dump Become a Dump"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Advanced",
+    "definition": "The core Dominator weave principle: throw open side, go open side (TOS GOS) and throw a dump, become a dump (TAD BAD) to keep defenders chasing.",
+    "onFieldTip": "Never admire your pass in a dominator weave—sprint into your next spot the instant the disc leaves your hand.",
+    "relatedTerms": [
+      "handler",
+      "dump",
+      "strike-cut",
+      "endzone-concept"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "travel",
+    "term": "Travel",
+    "aliases": [
+      "Pivot Violation"
+    ],
+    "category": "Rules & Calls",
+    "level": "Beginner",
+    "definition": "A violation called when the thrower slides or lifts their pivot foot before releasing the disc, or fails to slow down smoothly after catching on the run.",
+    "onFieldTip": "Plant one pivot foot firmly on the turf before winding up for a big huck or break throw.",
+    "relatedTerms": [
+      "stall-count",
+      "mark"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "universe-point",
+    "term": "Universe Point",
+    "aliases": [
+      "Double Game Point",
+      "DGP"
+    ],
+    "category": "Rules & Calls",
+    "level": "Beginner",
+    "definition": "The final tie-breaker point of a game when both teams are one goal away from winning—whoever scores wins the game.",
+    "onFieldTip": "Take a deep breath, trust your teammates, and play clean fundamentals—don't force risky throws!",
+    "relatedTerms": [
+      "spirit-of-the-game",
+      "disc-moves-in-5"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "up-call",
+    "term": "UP",
+    "aliases": [
+      "Disc Is Up"
+    ],
+    "category": "Defense",
+    "level": "Beginner",
+    "definition": "A loud sideline and field shout made the instant a thrower releases the disc so defenders know to turn and hunt for a block or box out.",
+    "onFieldTip": "Yell 'UP!' immediately on every pass, especially hucks and zone swings.",
+    "relatedTerms": [
+      "last-back",
+      "around-and-inside"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "vert-stack",
+    "term": "Vert Stack",
+    "aliases": [
+      "Vertical Stack"
+    ],
+    "category": "Formations & Strategy",
+    "level": "Beginner",
+    "definition": "A classic offensive formation where five cutters line up in a single vertical line down the middle of the field, leaving wide open-side and break-side lanes for cuts.",
+    "onFieldTip": "Keep the stack straight and about 3–5 yards apart so lanes stay wide open on both sides.",
+    "relatedTerms": [
+      "ho-stack",
+      "split-stack",
+      "stack-movements",
+      "clear"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "wide-cut",
+    "term": "Wide Cut",
+    "aliases": [
+      "First Break Cut"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "The first break-side cut designed to stretch the defense horizontally toward the sideline and clear deep afterward to open inside space.",
+    "onFieldTip": "Push all the way toward the sideline edge—even if you don't get the disc, you open the inside lane for the slash cut.",
+    "relatedTerms": [
+      "slash-cut",
+      "attack-the-edges",
+      "color-call"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "with-me",
+    "term": "With Me",
+    "aliases": [
+      "Bracket Call"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "A call between two defenders setting up a bracket where one takes deep threats and the other takes under cuts across a shared pair of cutters.",
+    "onFieldTip": "Point to your partner and call 'With me!' so both of you know who has deep and who has under.",
+    "relatedTerms": [
+      "over-the-top",
+      "switch",
+      "poach"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "yo-yo",
+    "term": "Yo-Yo",
+    "aliases": [
+      "Give-and-Go Score"
+    ],
+    "category": "Offense & Cuts",
+    "level": "Intermediate",
+    "definition": "A call made by a trailing teammate when a cutter catches a huck just outside the endzone ('warning track'), asking for an immediate quick dish back into space to score.",
+    "onFieldTip": "If you catch a deep huck inches short of the goal line and hear 'Yo-yo!', dish it right away to your trailing cutter instead of forcing a throw into a crowded endzone.",
+    "relatedTerms": [
+      "huck",
+      "endzone-concept",
+      "continuation-cut"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "zone",
+    "term": "Zone",
+    "aliases": [
+      "3-3-1",
+      "2-3-2",
+      "Zone Defense"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "A defensive system (such as 3-3-1 or 2-3-2) where defenders guard areas of the field—like a cup, wings, and deep-deep—instead of following individual players.",
+    "onFieldTip": "Communicate loudly when cutters cross from one zone area into another so nobody runs free.",
+    "relatedTerms": [
+      "cup",
+      "poach",
+      "defensive-sag"
+    ],
+    "videoUrl": ""
+  }
+]

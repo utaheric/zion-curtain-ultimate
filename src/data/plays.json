@@ -1,0 +1,567 @@
+[
+  {
+    "id": "rope-a-dope",
+    "name": "Rope-a-Dope",
+    "situation": "Pull Play",
+    "formation": "Vert Stack",
+    "level": "Beginner",
+    "summary": "A classic Vert Stack pull play where the pull catcher centers the disc and immediately streaks deep while the front of the stack fills underneath.",
+    "setupHistory": "Vertical Stack with 2 Handlers and 5 Cutters in the stack. Popularized by Colorado Mamabird during the 2014 championship run.",
+    "steps": [
+      "Pull catcher fields the pull and centers the disc cleanly to the second handler.",
+      "Immediately after releasing the centering pass, the pull catcher sprints straight deep into the open lane.",
+      "The front of the stack (1) fills the vacated handler/under space for an easy gain.",
+      "If the pull catcher isn't thrown deep, they curl back under for a quick continuation catch."
+    ],
+    "whenToUse": [
+      "Against handler sags to pull poaching defenders out of the lane.",
+      "Against teams that send handler defenders down in waves to hunt for a favorable matchup."
+    ],
+    "variations": [
+      "Give-and-Go Variation: Have the pull catcher center the disc and immediately attack upline for a quick give-and-go pass."
+    ],
+    "coachingKeys": [
+      "Pull catcher must sprint immediately after centering—never pause to watch the pass.",
+      "Keep the Vert Stack tight and centered so both open and break lanes stay clean."
+    ],
+    "relatedTerms": ["vert-stack", "pull", "defensive-sag", "continuation-cut", "aggressive-uplines"],
+    "diagramUrl": "diagrams/rope-a-dope-1.png",
+    "diagrams": [
+      { "label": "Base Action", "url": "diagrams/rope-a-dope-1.png" },
+      { "label": "Give & Go Variation", "url": "diagrams/rope-a-dope-2.png" }
+    ],
+    "videoUrl": "https://youtu.be/dSwHp9ozCBk?t=2371",
+    "filmExamples": [
+      { "label": "Colorado v. North Carolina (2014 Men's)", "url": "https://youtu.be/dSwHp9ozCBk?t=2371" },
+      { "label": "AMP v. DRAGN (2022 Mixed)", "url": "https://www.youtube.com/watch?v=8eD3u6KiRsY&t=2978s" },
+      { "label": "Canada v. Germany (2022 World Games)", "url": "https://www.youtube.com/watch?v=9kKzGS6r0wE&list=PLj_ZDJqkcLU8vtLH7E3oe5i5QKlhawIKh&t=3762s" }
+    ]
+  },
+  {
+    "id": "epsilon-broken-epsilon",
+    "name": "Epsilon / Broken Epsilon",
+    "situation": "Pull Play",
+    "formation": "Vert Stack",
+    "level": "Beginner",
+    "summary": "A two-threat Vert Stack opener sending the front of the stack deep to clear space for the back of the stack to cut under on the opposite side.",
+    "setupHistory": "Vertical Stack with 2 Handlers and 5 Cutters. Run for decades by top club programs including Johnny Bravo and Colony.",
+    "steps": [
+      "Front of stack (1) explodes straight deep to stretch the deepest defenders.",
+      "Back of stack (5) reads their defender—waiting a beat if their defender helps deep, then cutting hard under to the opposite lane.",
+      "Alternatively, Cutter 5 cuts immediately to open up massive deep space for Cutter 1.",
+      "Remaining stack cutters stay patient and time continuation cuts off whichever throw goes up."
+    ],
+    "whenToUse": [
+      "Early in games to test whether the defense is backing the back of the stack or helping deep.",
+      "To generate quick yards without asking handlers to force tight reset throws."
+    ],
+    "variations": [
+      "Broken Epsilon: Front of stack (1) sells the deep sprint, then button-hooks sharply back under toward the disc.",
+      "Send Cutter 2 or 3 deep instead of 1 to keep the front of the stack available as a secondary reset."
+    ],
+    "coachingKeys": [
+      "Cutter 1 must sprint 100% full speed deep so the last-back defender is forced to respect the huck.",
+      "Cutter 5: time your under cut off your defender's hips, not too early."
+    ],
+    "relatedTerms": ["vert-stack", "huck", "last-back", "clear", "continuation-cut"],
+    "diagramUrl": "diagrams/epsilon-1.png",
+    "diagrams": [
+      { "label": "Epsilon Base", "url": "diagrams/epsilon-1.png" },
+      { "label": "Broken Epsilon", "url": "diagrams/epsilon-2.png" }
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=ho2QN2Kd3Nc&t=951s",
+    "filmExamples": [
+      { "label": "Ring of Fire v. Colony (2018 WUCC)", "url": "https://www.youtube.com/watch?v=ho2QN2Kd3Nc&t=951s" },
+      { "label": "Machine v. PoNY (2019 Semifinals)", "url": "https://youtu.be/k6LRV8zBA78?t=822" },
+      { "label": "AMP v. DRAGN (2022 Pro Champs)", "url": "https://www.youtube.com/watch?v=8eD3u6KiRsY&t=1369s" }
+    ]
+  },
+  {
+    "id": "32-twist",
+    "name": "32 Twist",
+    "situation": "Pull Play",
+    "formation": "Split Stack",
+    "level": "Intermediate",
+    "summary": "A 3-2 Split Stack action where two isolated cutters cross—one slashing deep across the middle while the other fills underneath—and a Fill Cutter reloads from the 3-side.",
+    "setupHistory": "Split Stack (3 cutters on the reset side, 2 isolated cutters on the active side). Popularized by GOAT and North Carolina teams.",
+    "steps": [
+      "Pull catcher or primary reset sets up on the 3-side and slightly offsets the centering pass toward the active 2-side.",
+      "Cutter 4 (shallow iso) slashes diagonally toward the middle of the field and deep.",
+      "Cutter 5 (deep iso) fills cleanly into the underneath space vacated by Cutter 4.",
+      "The Fill Cutter at the top of the 3-side Side Stack stays ready to engage the lane and fill open space for continuation."
+    ],
+    "whenToUse": [
+      "Against tight person-to-person matchup defense to create clean, isolated 1v1 looks deep and under."
+    ],
+    "variations": [
+      "Against a Bracket: If defenses bracket the 2 isolated cutters, Cutter 4 button-hooks back to split the underneath defender while the Fill Cutter attacks the vacated lane."
+    ],
+    "coachingKeys": [
+      "Keep the center lane empty until Cutters 4 and 5 trigger their Twist.",
+      "Fill Cutter must stay patient at the top of the 3-side until space opens."
+    ],
+    "relatedTerms": ["split-stack", "fill-cutter", "slash-cut", "with-me", "continuation-cut"],
+    "diagramUrl": "diagrams/32-twist-1.png",
+    "diagrams": [
+      { "label": "32 Twist Action", "url": "diagrams/32-twist-1.png" }
+    ],
+    "videoUrl": "https://youtu.be/UOq79c85FuU?t=1209",
+    "filmExamples": [
+      { "label": "Molly Brown v. 6ixers (2022 Semis)", "url": "https://youtu.be/UOq79c85FuU?t=1209" },
+      { "label": "UNC v. Brown (2024 College)", "url": "https://youtu.be/IJP_HMjwUMI?t=1123" }
+    ]
+  },
+  {
+    "id": "32-fill",
+    "name": "32 Fill",
+    "situation": "Midfield Offense",
+    "formation": "Split Stack",
+    "level": "Intermediate",
+    "summary": "Both isolated cutters clear deep together to pull deep help away, letting the Fill Cutter from the top of the 3-side Side Stack sprint into wide-open under space.",
+    "setupHistory": "3-person Side Stack with 2 isolated Cutters (stacked horizontally or in a Split Stack). Frequently featured by UNC Pleiades and Truck Stop.",
+    "steps": [
+      "Align 3 cutters in a Side Stack on one sideline and 2 isolated cutters stacked horizontally in the active half.",
+      "Both isolated cutters sprint deep together, demanding deep bracket and last-back attention.",
+      "The Fill Cutter (top of the Side Stack) reads the defenders clearing out and cuts sharply under into the vacated middle lane.",
+      "If the Fill Cutter receives the under, the deep isolated pair stays active for continuation."
+    ],
+    "whenToUse": [
+      "Against defenses playing heavy 'over the top' or 'last back' deep help.",
+      "Against teams keying in on or bracketing your isolated cutters out of a Side Stack."
+    ],
+    "coachingKeys": [
+      "Both isolated cutters must genuinely threaten deep to pull defenders with them.",
+      "Fill Cutter: drive hard into the middle lane at an angle easy for the thrower to lead."
+    ],
+    "relatedTerms": ["split-stack", "fill-cutter", "over-the-top", "last-back", "clear"],
+    "diagramUrl": "diagrams/32-fill-1.png",
+    "diagrams": [
+      { "label": "32 Fill Action", "url": "diagrams/32-fill-1.png" }
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=1013s",
+    "filmExamples": [
+      { "label": "Truck Stop v. PoNY (2022 Final #1)", "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=1013s" },
+      { "label": "Truck Stop v. PoNY (2022 Final #2)", "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=6187s" },
+      { "label": "PuTi v. Red Flag (2022 WUCC)", "url": "https://youtu.be/fX4CDCjGg90?t=2339" }
+    ]
+  },
+  {
+    "id": "32-flood",
+    "name": "32 Flood (Sidestack Flood)",
+    "situation": "Midfield Offense",
+    "formation": "Side Stack",
+    "level": "Intermediate",
+    "summary": "Isolated cutter clears deep while the Side Stack floods across the middle—freeing the deepest Fill Cutter to slice back under into an empty lane.",
+    "setupHistory": "Side Stack with at least 1 isolated cutter acting as a deep decoy. Used at the highest club levels by Machine and Brute Squad.",
+    "steps": [
+      "The isolated cutter(s) streak deep to stretch the back of the field.",
+      "Players in the Side Stack flood across toward the middle of the field in a coordinated wave.",
+      "The Fill Cutter (usually the deepest player in the Side Stack) loops back underneath into the space vacated by the stack.",
+      "Original isolated cutter stays in motion to attack the newly opened continuation lane."
+    ],
+    "whenToUse": [
+      "Against defenses playing over-the-top, last-back help.",
+      "When opponents key in on your isolated cutters in a Side Stack."
+    ],
+    "variations": [
+      "Deep Fake Flood: If the last-back defender chases the Fill Cutter hard underneath, the Fill Cutter jab-steps and goes deep while the next deepest cutter fills underneath.",
+      "Beat-the-Bracket Read: If your defender abandons you while clearing, find open grass immediately and call for the disc."
+    ],
+    "coachingKeys": [
+      "Space the flood wave cleanly so defenders cannot guard two cutters at once.",
+      "Keep eyes on the thrower as you clear—defenders often lose vision during a flood."
+    ],
+    "relatedTerms": ["split-stack", "fill-cutter", "over-the-top", "last-back", "shown-space"],
+    "diagramUrl": "diagrams/32-flood-1.png",
+    "diagrams": [
+      { "label": "Sidestack Flood", "url": "diagrams/32-flood-1.png" }
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=SQXx2fxQQx8&t=5764s",
+    "filmExamples": [
+      { "label": "Machine v. Ring of Fire (2018 Nationals)", "url": "https://www.youtube.com/watch?v=SQXx2fxQQx8&t=5764s" },
+      { "label": "6ixers v. Brute Squad (2019 Nationals)", "url": "https://vimeo.com/839862956" },
+      { "label": "Truck Stop v. PoNY (2024 College/Pro)", "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=4676s" }
+    ]
+  },
+  {
+    "id": "reverse-flood",
+    "name": "Reverse Flood",
+    "situation": "Midfield Offense",
+    "formation": "Side Stack",
+    "level": "Intermediate",
+    "summary": "A misdirection Side Stack counter where the deepest cutters flood across the middle while the shallowest Side Stack player streaks deep behind sleepy defenders.",
+    "setupHistory": "Side Stack with 1+ isolated decoy cutter in the lane. Run effectively by Johnny Bravo against tight lane-clogging defenses.",
+    "steps": [
+      "Set a Side Stack with an isolated cutter in the lane acting as a decoy.",
+      "The deepest players in the Side Stack flood across to the middle of the field.",
+      "The shallowest player in the Side Stack (nearest the line of scrimmage) bursts straight deep into vacated space.",
+      "One of the clearing cutters loops back into the vacated lane as a safe secondary under option."
+    ],
+    "whenToUse": [
+      "Against teams ignoring 'inactive' front-of-stack players or trying to poach lanes from that spot."
+    ],
+    "variations": [
+      "Button Hook Variation: As defenses key in on the shallow cutter going deep, that cutter button-hooks back toward the disc just like Broken Epsilon."
+    ],
+    "coachingKeys": [
+      "Defenders near the line of scrimmage rarely expect an immediate deep sprint—burst on the first step.",
+      "Always leave one clearing cutter ready to fill underneath if the huck is covered."
+    ],
+    "relatedTerms": ["split-stack", "fill-cutter", "poach", "huck", "clear"],
+    "diagramUrl": "diagrams/reverse-flood-1.png",
+    "diagrams": [
+      { "label": "Reverse Flood Base", "url": "diagrams/reverse-flood-1.png" },
+      { "label": "Button Hook Variation", "url": "diagrams/reverse-flood-2.png" }
+    ],
+    "videoUrl": "https://youtu.be/YArKGIFYbI4?t=798",
+    "filmExamples": [
+      { "label": "Johnny Bravo v. Truck Stop (2022 Nationals)", "url": "https://youtu.be/YArKGIFYbI4?t=798" }
+    ]
+  },
+  {
+    "id": "23-split-ace",
+    "name": "23 Split Ace",
+    "situation": "Midfield Offense",
+    "formation": "Split Stack",
+    "level": "Advanced",
+    "summary": "Activates the Ace (front of the 3-side) to slash across the middle soft spot before connecting into a 32 Twist / Wave from the isolated pair.",
+    "setupHistory": "3-person Side Stack with 2 vertically stacked isolated cutters. Popularized by Cal Poly SLO.",
+    "steps": [
+      "The Ace (front of the 3-side Side Stack) slashes laterally into the soft middle space between handlers and isolated cutters.",
+      "As the Ace engages the middle, the isolated pair runs a Twist (or Wave): shallow Cutter 4 slashes middle and deep while deep Cutter 5 comes under.",
+      "Thrower hits the Ace in soft space for a quick gain or looks directly to the Twist continuation.",
+      "If the Ace catches, they immediately look upfield to Cutter 5 under or Cutter 4 deep."
+    ],
+    "whenToUse": [
+      "As a change-of-pace look against teams prepared for standard Side Stack or Split Stack.",
+      "When wind or poaches require a shorter initial pass to connect backfield to downfield."
+    ],
+    "variations": [
+      "Connect through the pull-catcher (Rope-a-Dope style) instead of the Ace, or let isolated cutters run an Option Cut."
+    ],
+    "coachingKeys": [
+      "The Ace acts as a problem-solver—attack soft poached grass without drifting into the Twist lane.",
+      "Keep timing sharp so the Twist develops just as the Ace catches or clears."
+    ],
+    "relatedTerms": ["ace", "split-stack", "option-cut", "poach", "continuation-cut"],
+    "diagramUrl": "diagrams/23-split-ace-1.png",
+    "diagrams": [
+      { "label": "23 Split Ace + Wave", "url": "diagrams/23-split-ace-1.png" }
+    ],
+    "videoUrl": "https://youtu.be/hA9UvP5Natc?t=435",
+    "filmExamples": [
+      { "label": "Cal Poly SLO v. UNC (2019 Semifinal)", "url": "https://youtu.be/hA9UvP5Natc?t=435" },
+      { "label": "Canada v. Germany (2022 World Games)", "url": "https://youtu.be/9kKzGS6r0wE?list=PLj_ZDJqkcLU8vtLH7E3oe5i5QKlhawIKh&t=2278" }
+    ]
+  },
+  {
+    "id": "diamond-tornado",
+    "name": "Diamond (Tornado)",
+    "situation": "Midfield Offense",
+    "formation": "Ho Stack",
+    "level": "Beginner",
+    "summary": "A vintage Horizontal Stack play pairing the two middle cutters (2 & 3) in the center of the field to create immediate under and deep continuation threats.",
+    "setupHistory": "Horizontal Stack with 4 Cutters and 3 Handlers. A staple taught to youth and pro teams alike.",
+    "steps": [
+      "Set 3 handlers behind the disc and 4 cutters spaced horizontally across the field.",
+      "Middle cutters 2 and 3 work together: Cutter 2 cuts deep then hard under, while Cutter 3 slashes across toward the break side and turns deep.",
+      "Thrower looks first to the slashing/under options in the middle lane.",
+      "Outside Rail Cutters hold width to stretch defenders and stay ready for continuation."
+    ],
+    "whenToUse": [
+      "When you have two strong middle cutters or when your team wants to attack and control the middle of the field."
+    ],
+    "variations": [
+      "Run the Diamond action shifted toward one side of the field to beat handler sag/poach defenders clogging the dead center."
+    ],
+    "coachingKeys": [
+      "Prefer the initial slash toward the break side—it creates cascading continuation angles.",
+      "Rail cutters must stay wide so the middle two have room to cross cleanly."
+    ],
+    "relatedTerms": ["ho-stack", "rail-cutter", "slash-cut", "butterfly-cut", "continuation-cut"],
+    "diagramUrl": "diagrams/diamond-tornado-1.png",
+    "diagrams": [
+      { "label": "Diamond / Tornado Action", "url": "diagrams/diamond-tornado-1.png" }
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=-G7ptQu4tak&t=478s",
+    "filmExamples": [
+      { "label": "Brute Squad v. Fury (2023 Semifinal)", "url": "https://www.youtube.com/watch?v=-G7ptQu4tak&t=478s" },
+      { "label": "Bravo v. Truck Stop (2022 Nationals)", "url": "https://www.youtube.com/watch?v=YArKGIFYbI4&t=1137s" },
+      { "label": "DC Breeze v. Salt Lake Shred (2024 UFA)", "url": "https://www.youtube.com/watch?v=b34gto0fEGY&t=2589s" }
+    ]
+  },
+  {
+    "id": "fury",
+    "name": "Fury",
+    "situation": "Pull Play",
+    "formation": "Ho Stack",
+    "level": "Intermediate",
+    "summary": "A Horizontal Stack pull play where a handler clears upline after centering to clear space for the same-side Rail Cutter to slash under on the break side.",
+    "setupHistory": "Horizontal Stack with 4 Cutters and 3 Handlers. Named after San Francisco Fury and frequently used across women's, mixed, and open divisions.",
+    "steps": [
+      "Center the pull cleanly to the middle handler.",
+      "The centering/side handler immediately attacks upline to pull their defender out of the throwing lane.",
+      "The same-side Rail Cutter (usually break-side Cutter 1) fills straight under into the vacated rail lane.",
+      "Adjacent Cutter 2 maintains lateral depth to attack the open continuation space or go deep."
+    ],
+    "whenToUse": [
+      "Against teams playing aggressive deep help on a Rail Cutter.",
+      "Against teams actively poaching handlers off the pull."
+    ],
+    "variations": [
+      "Rail Deep: If the Rail Cutter's defender pursues hard underneath, send the Rail Cutter deep and have Cutter 2 fill underneath.",
+      "Send the clearing handler deep to bait deep help or become the second continuation target."
+    ],
+    "coachingKeys": [
+      "Attack the break side whenever possible—the break-side rail defender is usually shading last-back deep help.",
+      "Cutter 2 must hold depth so they don't clog the Rail Cutter's lane."
+    ],
+    "relatedTerms": ["ho-stack", "rail-cutter", "aggressive-uplines", "last-back", "break-throw"],
+    "diagramUrl": "diagrams/fury-1.png",
+    "diagrams": [
+      { "label": "Fury Base", "url": "diagrams/fury-1.png" },
+      { "label": "Rail Deep Counter", "url": "diagrams/fury-2.png" },
+      { "label": "Handler Deep Bait", "url": "diagrams/fury-3.png" }
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=-G7ptQu4tak&t=304s",
+    "filmExamples": [
+      { "label": "Brute Squad v. Fury (2023 Semifinal)", "url": "https://www.youtube.com/watch?v=-G7ptQu4tak&t=304s" },
+      { "label": "Buzz Bullets v. PoNY (2019 US Open)", "url": "https://www.youtube.com/watch?v=8n5wmX73X7w&t=1820s" },
+      { "label": "shame. v. AMP (2022 Club Champs)", "url": "https://www.youtube.com/watch?v=3P5JBjujxcM&t=1236s" }
+    ]
+  },
+  {
+    "id": "horizontal-sweep",
+    "name": "Horizontal Sweep",
+    "situation": "Midfield Offense",
+    "formation": "Ho Stack",
+    "level": "Intermediate",
+    "summary": "Misdirection Horizontal Stack play where two cutters clear deep while an isolated Rail Cutter sweeps horizontally across the width of the field.",
+    "setupHistory": "Horizontal Stack with 4 Cutters and 3 Handlers. Run at the highest level by DC Breeze, Canada Mixed, and Brute Squad.",
+    "steps": [
+      "Two cutters in the stack make synchronized hard clear cuts deep, pulling defenders downfield.",
+      "An isolated cutter (typically a Rail Cutter whose defender is playing last-back deep help) sweeps horizontally across the open turf.",
+      "The deep-clearing pair works together to continue deep or fill back into the vacated rail space.",
+      "As the sweeping cutter catches with lateral momentum, handlers streak upline for power-position continuation."
+    ],
+    "whenToUse": [
+      "When defenders lock into matchups and can be ushered away from the horizontal middle space.",
+      "When you want your cutter catching on the move with easy looks to streaking handlers."
+    ],
+    "variations": [
+      "Reverse Sweep: Have the initial pair clear under and out while the isolated cutter attacks deep then fills underneath.",
+      "Option Cut Sweep: Give the isolated cutter freedom to cut deep or under based on defender leverage."
+    ],
+    "coachingKeys": [
+      "Sweep horizontally into open turf—don't drift too close to the thrower.",
+      "Handlers: read the lateral catch and burst immediately for power position."
+    ],
+    "relatedTerms": ["ho-stack", "rail-cutter", "option-cut", "sweep-cut", "last-back"],
+    "diagramUrl": "diagrams/horizontal-sweep-1.png",
+    "diagrams": [
+      { "label": "Sweep Base", "url": "diagrams/horizontal-sweep-1.png" },
+      { "label": "Reverse Sweep", "url": "diagrams/horizontal-sweep-2.png" },
+      { "label": "Option Cut Read", "url": "diagrams/horizontal-sweep-3.png" }
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=b34gto0fEGY&t=3742s",
+    "filmExamples": [
+      { "label": "DC Breeze v. Salt Lake Shred (2024 UFA)", "url": "https://www.youtube.com/watch?v=b34gto0fEGY&t=3742s" },
+      { "label": "Canada v. Germany (2022 World Games)", "url": "https://www.youtube.com/watch?v=9kKzGS6r0wE&list=PLj_ZDJqkcLU8vtLH7E3oe5i5QKlhawIKh&t=3953s" },
+      { "label": "Brute Squad v. Fury (2023 Semifinal)", "url": "https://www.youtube.com/watch?v=8uw_eDeOQlE&t=5065s" }
+    ]
+  },
+  {
+    "id": "zipper",
+    "name": "Zipper",
+    "situation": "Pull Play",
+    "formation": "Vert Stack",
+    "level": "Beginner",
+    "summary": "A timeless 3-threat Vert Stack opener where Cutters 5 and 4 split under to opposite sides while Cutter 3 attacks deep from mid-stack.",
+    "setupHistory": "Vertical Stack with 5 Cutters and 2 Handlers. One of the oldest and most effective pull plays in Ultimate.",
+    "steps": [
+      "Align 5 cutters in a centered Vert Stack with 2 handlers behind the disc.",
+      "Cutter 4 cuts under to one side and Cutter 5 cuts under to the opposite side (or vice versa, letting Cutter 5 read Cutter 4).",
+      "Simultaneously, Cutter 3 bursts deep from mid-stack—catching defenders off guard since mid-stack defenders rarely back them.",
+      "Thrower hits either clean under cut or launches deep to an isolated Cutter 3."
+    ],
+    "whenToUse": [
+      "When you want to attack three lanes simultaneously right off the pull.",
+      "To isolate your mid-stack Cutter 3 deep after clearing out Cutters 4 and 5."
+    ],
+    "variations": [
+      "Full Zipper: Cutters 2 through 5 all split in alternating opposite directions while Cutter 1 cuts deep.",
+      "Butterfly Zipper: Cutter 4 starts cutting under toward the break side, then plants hard and curves deep away from the thrower's vertical plane."
+    ],
+    "coachingKeys": [
+      "Cutters 4 and 5 must split cleanly to opposite sides so they never cross into the same throwing lane.",
+      "If the defense brackets the back of the stack, overload one bracketing defender."
+    ],
+    "relatedTerms": ["vert-stack", "butterfly-cut", "huck", "power-cuts"],
+    "diagramUrl": "diagrams/zipper-1.png",
+    "diagrams": [
+      { "label": "Classic Zipper", "url": "diagrams/zipper-1.png" },
+      { "label": "Full Zipper", "url": "diagrams/zipper-2.png" },
+      { "label": "Butterfly Zipper", "url": "diagrams/zipper-3.png" }
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=5623s",
+    "filmExamples": [
+      { "label": "Truck Stop v. PoNY (2022 Club Final)", "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=5623s" },
+      { "label": "Machine v. PoNY (2019 Semifinal)", "url": "https://www.youtube.com/watch?v=k6LRV8zBA78&t=4913s" },
+      { "label": "shame. v. AMP (2022 Club Champs)", "url": "https://www.youtube.com/watch?v=3P5JBjujxcM&t=1454s" }
+    ]
+  },
+  {
+    "id": "dominator",
+    "name": "Dominator",
+    "situation": "Endzone",
+    "formation": "Split Stack",
+    "level": "Advanced",
+    "summary": "A high-tempo 3-person backfield weave (TOS GOS / TAD BAD) operating at staggered vertical depths to isolate your quickest players in open space or near the endzone.",
+    "setupHistory": "3-person triangle weave with downfield cutters pushed deeper to give space. Refined by North Carolina club/college teams and Brown BMo.",
+    "steps": [
+      "Push the downfield stack deeper to create a wide isolation zone for 3 active handlers/hybrids in a staggered triangle.",
+      "Follow TOS GOS: When you throw to the open side, immediately sprint upline to the open side for a give-and-go.",
+      "Follow TAD BAD: When you throw a dump, immediately sprint to become the new dump/reset angle.",
+      "Attack with quick pace and sharp angle changes until a clean break, strike, or endzone score opens—or fall back into structure if nothing opens."
+    ],
+    "whenToUse": [
+      "Near the endzone to score with quick handler motion.",
+      "Late in the stall count or when downfield cutters are locked down and you want to isolate your quickest throwers."
+    ],
+    "coachingKeys": [
+      "Run off every single throw immediately—standing still kills a Dominator.",
+      "Downfield players: stay out of the Dominator space until called upon or a shot goes deep."
+    ],
+    "relatedTerms": ["tos-gos-tad-bad", "strike-cut", "dump", "aggressive-uplines", "endzone-concept"],
+    "diagramUrl": "diagrams/dominator-1.png",
+    "diagrams": [
+      { "label": "Triangle Setup", "url": "diagrams/dominator-1.png" },
+      { "label": "TOS GOS Motion", "url": "diagrams/dominator-2.png" },
+      { "label": "TAD BAD Reset", "url": "diagrams/dominator-3.png" },
+      { "label": "Endzone Finish", "url": "diagrams/dominator-4.png" }
+    ],
+    "videoUrl": "https://www.youtube.com/watch?v=gBZfep7aSMk&t=2784s",
+    "filmExamples": [
+      { "label": "Ring of Fire v. Doublewide (2019 Semi)", "url": "https://www.youtube.com/watch?v=gBZfep7aSMk&t=2784s" },
+      { "label": "AMP v. Drag'n (2022 Mixed Semi)", "url": "https://www.youtube.com/watch?v=8eD3u6KiRsY&t=2454s" }
+    ]
+  },
+  {
+    "id": "10-series-pull-play",
+    "name": "10 Series (Ollie / Fabulous)",
+    "situation": "Pull Play",
+    "formation": "Vert Stack",
+    "level": "Beginner",
+    "summary": "Our team's foundational Vert Stack pull play attacking the open side deep-and-under—or flipping break side when a COLOR call is given.",
+    "setupHistory": "Zion Curtain / Shrimp Vert Stack Pull Series with numbered cutters 1–5.",
+    "steps": [
+      "Handlers set up off the pull with cutters aligned in a tight Vert Stack down the middle of the field.",
+      "Base 10 Series: Cutter 1 (front of stack) initiates deep on the open side while Cutter 5 attacks open side under.",
+      "If 10 COLOR (Ollie / Fabulous) is called in the huddle, Cutter 1 cuts deep to the break side and Cutter 5 cuts open under.",
+      "Cutter 4 times a continuation cut either to the break side or back under into shown space.",
+      "If initial looks are covered by stall 4, dump-driven reset takes over cleanly."
+    ],
+    "coachingKeys": [
+      "Cut vertically on the open side on standard 10—don't drift horizontally into the sideline too early.",
+      "Clear hard out of the lane if the thrower looks you off (CFOS).",
+      "Watch for a Defensive SAG and use a quick Hitch if needed to break the sag."
+    ],
+    "relatedTerms": ["vert-stack", "color-call", "cfos", "hitch", "defensive-sag", "dump-driven-reset"],
+    "diagramUrl": "",
+    "videoUrl": ""
+  },
+  {
+    "id": "20-series-pioneer",
+    "name": "20 Series (Pioneer & Wizards Quest)",
+    "situation": "Pull Play",
+    "formation": "Vert Stack",
+    "level": "Intermediate",
+    "summary": "Deceptive Vert Stack pull play using a Pioneer cut fake to open vertical Power Cuts or flip into a break-side deep attack on 20 COLOR.",
+    "setupHistory": "Zion Curtain / Shrimp Vert Stack Pull Series.",
+    "steps": [
+      "Start in a standard Vert Stack with handlers ready to move the disc in 5 counts or less.",
+      "Base 20 Series: Initiator drives a Pioneer Cut—stepping hard break side to force the defender to overcommit, then cutting back through the middle into a Power Cut.",
+      "On 20 COLOR (Wizards Quest / Purple), Cutter 2 fakes the Pioneer cut and explodes deep toward the break side.",
+      "Cutter 5 attacks under for the first look while Cutter 4 times a trailing break-side under cut.",
+      "Off-handler stays ready in Positive Reset Position if the deep shot isn't there."
+    ],
+    "coachingKeys": [
+      "Sell the initial break-side jab step for 2–3 full strides before turning upfield.",
+      "Power Deep cutters: 3 hard steps deep, 3 steps looking back—commit or clear.",
+      "Handlers: look for Shown Space while cutters are moving at full speed."
+    ],
+    "relatedTerms": ["pioneer-cut", "power-cuts", "color-call", "shown-space", "positive-reset-position"],
+    "diagramUrl": "",
+    "videoUrl": ""
+  },
+  {
+    "id": "endzone-side-stack",
+    "name": "Endzone Concept & Calls (1–5)",
+    "situation": "Endzone",
+    "formation": "Side Stack",
+    "level": "Intermediate",
+    "summary": "High-percentage endzone offense separating Blue handlers and Green scorers with quick numbered calls (1–5) to punch in the goal.",
+    "setupHistory": "Zion Curtain / Shrimp Endzone Offense system separating Blue (handler) and Green (scorer) zones.",
+    "steps": [
+      "Organize into Blue players (handlers working laterally outside the goal line) and Green players (scorers lined up to attack the endzone).",
+      "Handler calls the play by number: '1' = open-side handler cut, '2' = break-side handler cut, '3' = front zipper, '4 / Fork' = handler zipper.",
+      "A '5' call identifies a specific cutter for isolation (e.g., '51', '54 Orange', or '52 Pioneer').",
+      "Rule of thumb: when the disc is thrown to the handler zone, the next cut comes from a handler; when thrown to the scoring zone, the next cut comes from a scorer.",
+      "Look immediately for quick Flick/Backhand strikes or a soft Hammer/Scoober over a poaching mark."
+    ],
+    "coachingKeys": [
+      "Keep the front of the endzone clean—don't crowd the goal line.",
+      "Handlers: stay active with Aggressive Uplines and '1'/'2' cuts so the disc never stalls at count 7.",
+      "If you catch outside the line, check your feet and look for the quick Yo-Yo dish."
+    ],
+    "relatedTerms": ["endzone-concept", "aggressive-uplines", "pioneer-cut", "scoober", "hammer", "check-feet"],
+    "diagramUrl": "",
+    "videoUrl": ""
+  },
+  {
+    "id": "zone-offense-cup-breaker",
+    "name": "Cup Breaker (Hitch, Crash & Swing)",
+    "situation": "Zone Offense",
+    "formation": "Ho Stack",
+    "level": "Intermediate",
+    "summary": "Patient zone offense using three handlers and active poppers to move the disc around or through a 3-3-1 / 2-3-2 cup in under 5 counts.",
+    "steps": [
+      "Set three handlers behind the cup with two poppers flashing into the soft middle pockets behind the cup and two wings holding sideline depth.",
+      "Swing the disc rapidly between handlers using short Hitch and Bump passes before the cup can slide and trap.",
+      "When the cup shifts late, hit a fast Inside-Out or flat pass into the flashing popper right behind the cup.",
+      "Once the popper catches behind the cup, wings attack deep or down the sideline into Shown Space before the zone recovers.",
+      "If trapped on a sideline by a cup, never force a high-stall throw over three defenders—reset backward and swing immediately."
+    ],
+    "coachingKeys": [
+      "Disc moves in 5 counts or less—make the cup sprint side-to-side until gaps open.",
+      "Poppers: flash into an open window, then clear out if you don't get the disc in 2 seconds.",
+      "Use controlled Overheads (Hammer/Scoober) only to safe open wings, never into crowded deep zones."
+    ],
+    "relatedTerms": ["zone", "cup", "hitch", "bump", "inside-out", "disc-moves-in-5", "shown-space"],
+    "diagramUrl": "",
+    "videoUrl": ""
+  },
+  {
+    "id": "defense-taco-cover-3",
+    "name": "Force Middle, Sag & Taco / Cover 3",
+    "situation": "Defense",
+    "formation": "Cup Zone",
+    "level": "Advanced",
+    "summary": "Coordinated team defense combining Force Middle discipline, opening Defensive SAG, and Taco/Cover 3 traps to force high-stall turnovers.",
+    "steps": [
+      "Off the pull, handler defenders apply Defensive SAG into throwing lanes to take away easy opening hitches.",
+      "On sideline catches, the mark sets Force Middle to push throws inward and prevent straight up-the-line strikes.",
+      "When 'Fire!' is called or stall hits 2–3 on the sideline, handlers activate Horizontal or Vertical Taco (Flash and Recover) to trap the dump.",
+      "Downfield defenders communicate 'Cover 3' or 'With me' brackets, shifting between Front Pocket, Back Pocket, and Slot Down near the endzone.",
+      "Sideline players call 'Around', 'Inside', 'Flat', 'UP', and 'Last Back' continuously so on-field defenders can react early."
+    ],
+    "coachingKeys": [
+      "Call 'Switch / Roll / Kill!' immediately on handler swings to eliminate strike cuts.",
+      "Use 'Lock!' when handlers are separated from cutters so downfield defenders orbit to front pocket.",
+      "Loud sideline voices are our 8th defender on the field."
+    ],
+    "relatedTerms": ["force-middle", "defensive-sag", "taco", "flash-and-recover", "cover-3", "fire", "switch", "lock"],
+    "diagramUrl": "",
+    "videoUrl": ""
+  }
+]
