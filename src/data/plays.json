@@ -38,8 +38,8 @@
     ]
   },
   {
-    "id": "epsilon-broken-epsilon",
-    "name": "Epsilon / Broken Epsilon",
+    "id": "wizards-quest",
+    "name": "Wizards Quest",
     "situation": "Pull Play",
     "formation": "Vert Stack",
     "level": "Beginner",
@@ -56,7 +56,7 @@
       "To generate quick yards without asking handlers to force tight reset throws."
     ],
     "variations": [
-      "Broken Epsilon: Front of stack (1) sells the deep sprint, then button-hooks sharply back under toward the disc.",
+      "Broken Wizards Quest (Broken Epsilon): Front of stack (1) sells the deep sprint, then button-hooks sharply back under toward the disc.",
       "Send Cutter 2 or 3 deep instead of 1 to keep the front of the stack available as a secondary reset."
     ],
     "coachingKeys": [
@@ -66,8 +66,8 @@
     "relatedTerms": ["vert-stack", "huck", "last-back", "clear", "continuation-cut"],
     "diagramUrl": "diagrams/epsilon-1.png",
     "diagrams": [
-      { "label": "Epsilon Base", "url": "diagrams/epsilon-1.png" },
-      { "label": "Broken Epsilon", "url": "diagrams/epsilon-2.png" }
+      { "label": "Wizards Quest Base", "url": "diagrams/epsilon-1.png" },
+      { "label": "Broken Wizards Quest", "url": "diagrams/epsilon-2.png" }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=ho2QN2Kd3Nc&t=951s",
     "filmExamples": [
