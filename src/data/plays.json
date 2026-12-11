@@ -598,6 +598,47 @@
     ]
   },
   {
+    "id": "jet-sweep",
+    "name": "Jet Sweep",
+    "situation": "Midfield Offense",
+    "formation": "Ho Stack",
+    "level": "Intermediate",
+    "summary": "A Coston-style Horizontal Stack play built around a handler swing from 2 to 1, a butterfly slash-and-deep cut by cutter c down the left rail, and a fast under sweep across the field by cutter a.",
+    "setupHistory": "Horizontal Stack with 3 Handlers (1, 2, 3) and 4 Cutters (a, b, c, d). Combines Coston handler swing flow with a butterfly cut to stretch the defense horizontally and deep.",
+    "steps": [
+      "Align three handlers across the backfield (1, 2, 3) with Handler 2 holding the disc, and four cutters spaced horizontally downfield (a, b, c, d).",
+      "Handler 2 swings the disc left to Handler 1 to shift the mark and open the left rail.",
+      "Cutter c initiates a butterfly cut—slashing horizontally left behind the stack before turning deep up the left rail.",
+      "Cutter b drops underneath into the middle lane to threaten the immediate reset/under window.",
+      "Left Rail Cutter (a) drops straight under and jets horizontally across to the right, attacking wide-open turf underneath the clearing cuts."
+    ],
+    "whenToUse": [
+      "As a counter off Coston when defenses overplay the right side or sag off handler swings.",
+      "To pair a deep left-rail butterfly threat with a high-speed horizontal sweep across the middle."
+    ],
+    "coachingKeys": [
+      "Time the swing pass from 2 to 1 cleanly as Cutter c begins the horizontal slash behind the stack.",
+      "Cutter a must drop clearly underneath Cutter b's window before jetting across so the two under paths stay separated.",
+      "Cutter c: sell the horizontal slash first so your defender widens before you sprint straight up the left rail."
+    ],
+    "relatedTerms": [
+      "butterfly-cut",
+      "swing",
+      "sweep-cut",
+      "rail-cutter",
+      "slash-cut",
+      "continuation-cut"
+    ],
+    "diagramUrl": "diagrams/jet-sweep-1.png",
+    "diagrams": [
+      {
+        "label": "Jet Sweep Base",
+        "url": "diagrams/jet-sweep-1.png"
+      }
+    ],
+    "videoUrl": ""
+  },
+  {
     "id": "zipper",
     "name": "Zipper",
     "situation": "Pull Play",
