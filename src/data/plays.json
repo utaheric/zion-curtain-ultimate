@@ -550,26 +550,25 @@
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Intermediate",
-    "summary": "A coordinated Horizontal Stack play where left rail cutter a clears deep, cutter b runs a deep-and-under peak cut to the right, and cutters c and d layer sweeping under cuts across to the left (call 'Coston' to flip sides).",
+    "summary": "A coordinated Horizontal Stack play where cutters c and d move first—sweeping underneath to the left to clear out the right side—while left rail cutter a stretches deep and cutter b attacks the vacated space with a deep-and-under peak cut (call 'Coston' to flip sides).",
     "setupHistory": "Horizontal Stack with 3 Handlers (1, 2, 3) and 4 Cutters (a, b, c, d). Named team Ho Stack play designed to flood the underneath lanes in waves while stretching deep; Coston mirrors the entire action to the opposite side.",
     "steps": [
       "Align three handlers evenly across the backfield (1, 2, 3) and four cutters spaced horizontally downfield (a, b, c, d).",
-      "Left Rail Cutter (a) explodes straight deep up the left sideline to clear space and pull deep help.",
-      "Cutter b cuts diagonally deep-right toward the middle, plants hard, and comes back under toward the right-center lane.",
-      "Cutter c sweeps underneath diagonally across to the left into the open lane vacated by Cutter a.",
-      "Right Rail Cutter (d) loops underneath behind Cutter c, sweeping horizontally left as a layered second under option."
+      "Cutters c and d initiate first: Cutter c sweeps diagonally underneath to the left and Cutter d loops underneath behind c, pulling their defenders left to clear out the entire right-center space for Cutter b.",
+      "Left Rail Cutter (a) explodes straight deep up the left sideline to pull deep help and keep the left lane clear for the sweeping cutters.",
+      "Once c and d clear the right side, Cutter b attacks the vacated space—driving diagonally deep-right to the peak, planting hard, and snapping back under toward the open right-center lane."
     ],
     "whenToUse": [
       "Against tight matchup defense when you want layered horizontal under cuts paired with deep sideline pressure.",
       "When defenders overplay the first under cut, opening up Cutter d's deeper sweep or Cutter b's cutback."
     ],
     "variations": [
-      "Coston (Flipped): Mirror the play across the field—Right Rail Cutter (d) clears straight deep up the right sideline, Cutter c runs the deep-left peak cutback, Cutter b sweeps diagonally under to the right, and Left Rail Cutter (a) layers the deeper sweep underneath to the right."
+      "Coston (Flipped): Mirror the play across the field—Cutters b and a move first, sweeping underneath to the right to clear out the left side; Right Rail Cutter (d) clears straight deep up the right sideline; and Cutter c attacks the vacated left-center space with the deep-left peak cutback."
     ],
     "coachingKeys": [
-      "Cutter a (or d in Coston) must sprint hard straight up the rail so their defender cannot poach into the vacated under lane.",
-      "The two sweeping cutters (c and d in Boston; b and a in Coston) should stagger their depth so both under cuts stay in separate, clean throwing windows.",
-      "The peak cutter (b in Boston; c in Coston): sell the deep diagonal cut before planting sharply back under."
+      "Cutters c and d (b and a in Coston) must clear first and decisively across the field so their defenders cannot poach Cutter b's (or c's) peak cutback lane.",
+      "Cutter b (or c in Coston): be patient for half a beat until c and d clear your lane, then sell the diagonal deep cut before planting sharply back under.",
+      "Cutter a (or d in Coston) must sprint hard straight up the rail to hold deep help and give the sweeping cutters clean space underneath."
     ],
     "relatedTerms": [
       "rail-cutter",
@@ -609,8 +608,8 @@
           "mirrorLabel": "d",
           "x": 56,
           "y": 352,
-          "role": "Cutter a (Left Rail): Explode straight deep up the left sideline right off the snap to pull deep help and open the left-under window.",
-          "mirrorRole": "Cutter d (Right Rail): Explode straight deep up the right sideline right off the snap to pull deep help and open the right-under window.",
+          "role": "Cutter a (Left Rail): Explode straight deep up the left sideline to pull deep help and keep the left-under lane open as c and d sweep across.",
+          "mirrorRole": "Cutter d (Right Rail): Explode straight deep up the right sideline to pull deep help and keep the right-under lane open as b and a sweep across.",
           "route": {
             "color": "cyan",
             "curve": "bezier",
@@ -628,8 +627,8 @@
                 138
               ]
             ],
-            "startAt": 0.04,
-            "endAt": 0.44
+            "startAt": 0.24,
+            "endAt": 0.62
           }
         },
         {
@@ -638,8 +637,8 @@
           "mirrorLabel": "c",
           "x": 156,
           "y": 352,
-          "role": "Cutter b (Left Mid): Drive diagonally deep-right to sell the huck, plant hard at the peak, and snap back under toward right-center.",
-          "mirrorRole": "Cutter c (Right Mid): Drive diagonally deep-left to sell the huck, plant hard at the peak, and snap back under toward left-center.",
+          "role": "Cutter b (Left Mid — Payoff Cut): Wait a beat as c and d clear the right side, then drive diagonally deep-right to sell the huck, plant hard at the peak, and snap back under into wide-open space.",
+          "mirrorRole": "Cutter c (Right Mid — Payoff Cut): Wait a beat as b and a clear the left side, then drive diagonally deep-left to sell the huck, plant hard at the peak, and snap back under into wide-open space.",
           "route": {
             "color": "gold",
             "curve": "polyline",
@@ -657,8 +656,8 @@
                 314
               ]
             ],
-            "startAt": 0.18,
-            "endAt": 0.72
+            "startAt": 0.46,
+            "endAt": 0.96
           }
         },
         {
@@ -667,8 +666,8 @@
           "mirrorLabel": "b",
           "x": 272,
           "y": 352,
-          "role": "Cutter c (Right Mid): Sweep diagonally under across to the left into the exact lane vacated by Cutter a—primary under target.",
-          "mirrorRole": "Cutter b (Left Mid): Sweep diagonally under across to the right into the exact lane vacated by Cutter d—primary under target.",
+          "role": "Cutter c (Right Mid — Moves 1st): Initiate first by sweeping diagonally underneath across to the left, pulling Dc out of the right-center lane to clear space for Cutter b.",
+          "mirrorRole": "Cutter b (Left Mid — Moves 1st): Initiate first by sweeping diagonally underneath across to the right, pulling Db out of the left-center lane to clear space for Cutter c.",
           "route": {
             "color": "magenta",
             "curve": "bezier",
@@ -686,8 +685,8 @@
                 434
               ]
             ],
-            "startAt": 0.36,
-            "endAt": 0.8
+            "startAt": 0.04,
+            "endAt": 0.42
           }
         },
         {
@@ -696,8 +695,8 @@
           "mirrorLabel": "a",
           "x": 372,
           "y": 352,
-          "role": "Cutter d (Right Rail): Stay patient and loop underneath behind Cutter c as a cleanly staggered second-wave sweeping under option.",
-          "mirrorRole": "Cutter a (Left Rail): Stay patient and loop underneath behind Cutter b as a cleanly staggered second-wave sweeping under option.",
+          "role": "Cutter d (Right Rail — Moves 1st): Break right behind Cutter c, looping underneath across to the left so the entire right half of the field clears open for Cutter b.",
+          "mirrorRole": "Cutter a (Left Rail — Moves 1st): Break right behind Cutter b, looping underneath across to the right so the entire left half of the field clears open for Cutter c.",
           "route": {
             "color": "sky",
             "curve": "bezier",
@@ -715,8 +714,8 @@
                 486
               ]
             ],
-            "startAt": 0.48,
-            "endAt": 0.94
+            "startAt": 0.1,
+            "endAt": 0.5
           }
         },
         {
@@ -734,8 +733,8 @@
           "mirrorLabel": "2",
           "x": 214,
           "y": 602,
-          "role": "Handler 2 (Center Thrower): Eye Cutter a's rail clear, look off Cutter b's peak cut, and step cleanly into Cutter c's left-under sweep (or hit d behind).",
-          "mirrorRole": "Handler 2 (Center Thrower): Eye Cutter d's rail clear, look off Cutter c's peak cut, and step cleanly into Cutter b's right-under sweep (or hit a behind)."
+          "role": "Handler 2 (Center Thrower): Watch c and d clear the right side first (hitting an open sweep if uncovered), then eye Cutter b's peak cutback into the vacated right-center window.",
+          "mirrorRole": "Handler 2 (Center Thrower): Watch b and a clear the left side first (hitting an open sweep if uncovered), then eye Cutter c's peak cutback into the vacated left-center window."
         },
         {
           "id": "3",
@@ -756,25 +755,27 @@
           "mirrorNote": "Coston (Mirrored) Ho Stack setup against Force Backhand. Tap any coral defender bar or teal O to spotlight roles."
         },
         {
+          "id": "cd-clear",
+          "label": "1. c & d Clear",
+          "mirrorLabel": "1. b & a Clear",
+          "t": 0.44,
+          "note": "Cutters c and d move first—sweeping underneath across to the left and pulling Dc & Dd with them to clear out the entire right side for Cutter b.",
+          "mirrorNote": "Cutters b and a move first—sweeping underneath across to the right and pulling Db & Da with them to clear out the entire left side for Cutter c."
+        },
+        {
           "id": "rail-clear",
-          "label": "1. Rail Clear",
-          "t": 0.34,
-          "note": "Left Rail Cutter a explodes straight deep up the left sideline, forcing Da to turn and chase so the left-under lane opens up.",
-          "mirrorNote": "Right Rail Cutter d explodes straight deep up the right sideline, forcing Dd to turn and chase so the right-under lane opens up."
+          "label": "2. Rail Clear",
+          "t": 0.64,
+          "note": "Left Rail Cutter a explodes straight deep up the left sideline, pulling Da deep so the left lane stays open for the clearing sweeps.",
+          "mirrorNote": "Right Rail Cutter d explodes straight deep up the right sideline, pulling Dd deep so the right lane stays open for the clearing sweeps."
         },
         {
           "id": "peak-cut",
-          "label": "2. Peak Cut",
-          "t": 0.66,
-          "note": "Cutter b drives deep-right to pull Db high before snapping back under, while Cutter c starts sweeping diagonally into the vacated left lane.",
-          "mirrorNote": "Cutter c drives deep-left to pull Dc high before snapping back under, while Cutter b starts sweeping diagonally into the vacated right lane."
-        },
-        {
-          "id": "sweeps",
-          "label": "3. Sweeps",
+          "label": "3. b Peak Cut",
+          "mirrorLabel": "3. c Peak Cut",
           "t": 1.0,
-          "note": "Cutter c sweeps into the open left-under window while Cutter d layers underneath behind c as a staggered second-wave option.",
-          "mirrorNote": "Cutter b sweeps into the open right-under window while Cutter a layers underneath behind b as a staggered second-wave option."
+          "note": "With c and d having cleared the right half, Cutter b drives deep-right to the peak and plants hard back under into the wide-open right-center window.",
+          "mirrorNote": "With b and a having cleared the left half, Cutter c drives deep-left to the peak and plants hard back under into the wide-open left-center window."
         }
       ],
       "shifts": [
@@ -851,8 +852,8 @@
                     162
                   ]
                 ],
-                "startAt": 0.08,
-                "endAt": 0.48,
+                "startAt": 0.28,
+                "endAt": 0.66,
                 "endFacing": 78
               }
             },
@@ -882,8 +883,8 @@
                     294
                   ]
                 ],
-                "startAt": 0.22,
-                "endAt": 0.74,
+                "startAt": 0.5,
+                "endAt": 0.98,
                 "endFacing": 110
               }
             },
@@ -913,8 +914,8 @@
                     414
                   ]
                 ],
-                "startAt": 0.4,
-                "endAt": 0.84,
+                "startAt": 0.08,
+                "endAt": 0.46,
                 "endFacing": 118
               }
             },
@@ -944,8 +945,8 @@
                     464
                   ]
                 ],
-                "startAt": 0.52,
-                "endAt": 0.96,
+                "startAt": 0.14,
+                "endAt": 0.54,
                 "endFacing": 122
               }
             }
