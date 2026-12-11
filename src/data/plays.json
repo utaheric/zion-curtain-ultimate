@@ -701,6 +701,46 @@
     ]
   },
   {
+    "id": "pioneer",
+    "name": "Pioneer",
+    "situation": "Midfield Offense",
+    "formation": "Vert Stack",
+    "level": "Intermediate",
+    "summary": "A Vertical Stack isolation cut where Cutter 2 jabs break side to draw their defender, then wraps cleanly in front of Cutter 1 back to the open side for an easy under pass from Handler 6.",
+    "setupHistory": "Vertical Stack with 5 Cutters (1–5, front to back) and 2 Handlers (6, 7). Named after the team's Pioneer Cut.",
+    "steps": [
+      "Align Cutters 1–5 in a centered Vertical Stack with Handler 6 holding the disc against a forehand force and Handler 7 in reset space.",
+      "Cutter 2 bursts diagonally toward the break (left) side for 2–3 hard strides to force their defender to turn or overcommit.",
+      "Plant sharply and wrap underneath in front of Cutter 1 across to the open (right) side.",
+      "Handler 6 leads Cutter 2 into open-side space with a crisp throw as Cutter 2 gains separation.",
+      "Cutter 1 holds stack discipline cleanly while Cutters 3–5 prepare for continuation or power cuts."
+    ],
+    "whenToUse": [
+      "Against defenders shading tightly to the open side who bite on a hard break-side jab step.",
+      "To generate a clean, reliable open-side gain right in front of the Vert Stack."
+    ],
+    "coachingKeys": [
+      "Cutter 2: really sell the break-side cut so your defender flips their hips before you wrap back in front of Cutter 1.",
+      "Cutter 1 must stay still at the front of the stack so Cutter 2 has a clean lane to wrap underneath.",
+      "Handler 6: throw out in front of Cutter 2 into open-side turf so they catch in stride."
+    ],
+    "relatedTerms": [
+      "pioneer-cut",
+      "vert-stack",
+      "power-cuts",
+      "continuation-cut",
+      "clear"
+    ],
+    "diagramUrl": "diagrams/pioneer-1.png",
+    "diagrams": [
+      {
+        "label": "Pioneer Base",
+        "url": "diagrams/pioneer-1.png"
+      }
+    ],
+    "videoUrl": ""
+  },
+  {
     "id": "dominator",
     "name": "Dominator",
     "situation": "Endzone",
