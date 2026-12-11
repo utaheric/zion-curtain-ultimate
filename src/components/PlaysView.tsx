@@ -513,21 +513,22 @@ export function PlaysView({
                             )}
 
                             {/* Chalkboard Ultimate Field Canvas */}
-                            <div className="relative mx-auto max-w-[300px] sm:max-w-[320px] py-2">
-                              {/* Subtle vertical Ultimate field markings behind transparent chalk PNG */}
+                            <div
+                              className="relative mx-auto w-full py-2 overflow-hidden"
+                              style={{
+                                background:
+                                  'radial-gradient(ellipse at 50% 40%, #1e293b 0%, #131c2e 65%, #0c1322 100%)',
+                              }}
+                            >
+                              {/* Subtle matte chalkboard dust grain */}
                               <svg
-                                viewBox="0 0 428 760"
-                                className="absolute inset-0 w-full h-full pointer-events-none opacity-25"
+                                className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.08] mix-blend-screen"
                                 aria-hidden="true"
                               >
-                                <rect x="14" y="14" width="400" height="732" rx="6" fill="none" stroke="#94a3b8" strokeWidth="2" />
-                                <line x1="14" y1="125" x2="414" y2="125" stroke="#94a3b8" strokeWidth="2" />
-                                <line x1="14" y1="635" x2="414" y2="635" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="6 6" />
-                                <path d="M206 235 L222 251 M222 235 L206 251" stroke="#94a3b8" strokeWidth="2" />
-                                <path d="M206 520 L222 536 M222 520 L206 536" stroke="#94a3b8" strokeWidth="2" />
-                                <text x="214" y="75" fill="#94a3b8" fontSize="14" fontWeight="700" textAnchor="middle" letterSpacing="3">
-                                  ENDZONE
-                                </text>
+                                <filter id={`chalk-grain-${play.id}`}>
+                                  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+                                </filter>
+                                <rect width="100%" height="100%" filter={`url(#chalk-grain-${play.id})`} />
                               </svg>
 
                               <img
@@ -536,13 +537,15 @@ export function PlaysView({
                                 onError={() =>
                                   setFailedImages((prev) => new Set(prev).add(imageKey))
                                 }
-                                className="relative z-10 w-full h-auto block mx-auto"
+                                className="relative z-10 w-full max-w-[320px] h-auto block mx-auto"
                               />
                             </div>
 
                             <div className="px-3 py-1.5 bg-slate-950/90 border-t border-slate-800 text-[11px] text-slate-300 flex items-center justify-between gap-2">
                               <span className="font-semibold text-white">{currentDiagram.label}</span>
-                              <span className="text-slate-400">Attacking ↑</span>
+                              <span className="text-slate-400">
+                                {play.situation === 'Defense' ? 'Offense Attacks ↑' : 'Attacking ↑'}
+                              </span>
                             </div>
                           </div>
                         ) : (
