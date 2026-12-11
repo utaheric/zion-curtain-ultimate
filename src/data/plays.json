@@ -1125,7 +1125,7 @@
     "setupHistory": "Split Stack (3 cutters on the reset side, 2 isolated cutters on the active side). Popularized by GOAT and North Carolina teams.",
     "steps": [
       "Pull catcher or primary reset sets up on the 3-side and slightly offsets the centering pass toward the active 2-side.",
-      "Cutter 4 (shallow iso) slashes diagonally toward the middle of the field and deep.",
+      "Cutter 4 (shallow iso) twists tightly inside past Cutter 5 and drives straight deep, staying clear of the 3-side stack defenders.",
       "Cutter 5 (deep iso) fills cleanly into the underneath space vacated by Cutter 4.",
       "The Fill Cutter at the top of the 3-side Side Stack stays ready to engage the lane and fill open space for continuation."
     ],
@@ -1197,7 +1197,7 @@
           "label": "4",
           "x": 336,
           "y": 444,
-          "role": "Shallow Iso Cutter (4 — Moves 1st): Slash sharply toward the middle lane then explode straight deep, dragging D4 out of the under space for Cutter 5.",
+          "role": "Shallow Iso Cutter (4 — Moves 1st): Twist tightly inside just past Cutter 5 and explode straight deep—staying clear of the 3-side stack defenders while vacating the under lane for Cutter 5.",
           "route": {
             "color": "gold",
             "curve": "bezier",
@@ -1207,15 +1207,15 @@
                 444
               ],
               [
-                212,
-                462
+                270,
+                448
               ],
               [
-                204,
-                382
+                268,
+                368
               ],
               [
-                202,
+                272,
                 184
               ]
             ],
@@ -1276,7 +1276,7 @@
           "id": "4-slash",
           "label": "1. 4 Slashes Deep",
           "t": 0.42,
-          "note": "Shallow iso Cutter 4 slashes across into the center lane and turns straight deep, clearing D4 out of the under window."
+          "note": "Shallow iso Cutter 4 twists tightly inside past Cutter 5 and drives straight deep—staying clear of the 3-side stack defenders while pulling D4 out of the under lane."
         },
         {
           "id": "5-under",
@@ -1360,7 +1360,7 @@
               "y": 416,
               "facing": 106,
               "length": 34,
-              "role": "Shallow Iso D (on 4): Stay hip-to-hip as 4 slashes into the middle and sprints deep—call 'Switch!' if bracketing with D5.",
+              "role": "Shallow Iso D (on 4): Fight tightly around the close twist past Cutter 5 as 4 explodes deep—communicate 'Switch!' quickly if bracketing with D5.",
               "track": {
                 "curve": "bezier",
                 "points": [
@@ -1369,15 +1369,15 @@
                     416
                   ],
                   [
-                    228,
-                    434
+                    284,
+                    418
                   ],
                   [
-                    220,
-                    360
+                    286,
+                    350
                   ],
                   [
-                    220,
+                    290,
                     198
                   ]
                 ],
