@@ -380,13 +380,13 @@
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Beginner",
-    "summary": "A vintage Horizontal Stack play pairing the two middle cutters (2 & 3) in the center of the field to create immediate under and deep continuation threats.",
-    "setupHistory": "Horizontal Stack with 4 Cutters and 3 Handlers. A staple taught to youth and pro teams alike.",
+    "summary": "A vintage Horizontal Stack play pairing the two middle cutters (b & c) in the center of the field to create immediate under and deep continuation threats.",
+    "setupHistory": "Horizontal Stack with 4 Cutters (a, b, c, d) and 3 Handlers (1, 2, 3). A staple taught to youth and pro teams alike.",
     "steps": [
-      "Set 3 handlers behind the disc and 4 cutters spaced horizontally across the field.",
-      "Middle cutters 2 and 3 work together: Cutter 2 cuts deep then hard under, while Cutter 3 slashes across toward the break side and turns deep.",
+      "Set handlers 1, 2, 3 behind the disc and cutters a, b, c, d spaced horizontally across the field.",
+      "Middle cutters b and c work together: Cutter b cuts deep then hard under, while Cutter c slashes across toward the break side and turns deep.",
       "Thrower looks first to the slashing/under options in the middle lane.",
-      "Outside Rail Cutters hold width to stretch defenders and stay ready for continuation."
+      "Outside Rail Cutters (a and d) hold width to stretch defenders and stay ready for continuation."
     ],
     "whenToUse": [
       "When you have two strong middle cutters or when your team wants to attack and control the middle of the field."
@@ -429,25 +429,25 @@
     "situation": "Pull Play",
     "formation": "Ho Stack",
     "level": "Intermediate",
-    "summary": "A Horizontal Stack pull play where a handler clears upline after centering to clear space for the same-side Rail Cutter to slash under on the break side.",
-    "setupHistory": "Horizontal Stack with 4 Cutters and 3 Handlers. Named after San Francisco Fury and frequently used across women's, mixed, and open divisions.",
+    "summary": "A Horizontal Stack pull play where a handler clears upline after centering to clear space for the same-side Rail Cutter (a) to slash under on the break side.",
+    "setupHistory": "Horizontal Stack with 4 Cutters (a, b, c, d) and 3 Handlers (1, 2, 3). Named after San Francisco Fury and frequently used across women's, mixed, and open divisions.",
     "steps": [
-      "Center the pull cleanly to the middle handler.",
-      "The centering/side handler immediately attacks upline to pull their defender out of the throwing lane.",
-      "The same-side Rail Cutter (usually break-side Cutter 1) fills straight under into the vacated rail lane.",
-      "Adjacent Cutter 2 maintains lateral depth to attack the open continuation space or go deep."
+      "Center the pull cleanly to Handler 2.",
+      "Handler 1 immediately attacks upline to pull their defender out of the throwing lane.",
+      "The same-side Rail Cutter (break-side Cutter a) fills straight under into the vacated rail lane.",
+      "Adjacent Cutter b maintains lateral depth to attack the open continuation space or go deep."
     ],
     "whenToUse": [
       "Against teams playing aggressive deep help on a Rail Cutter.",
       "Against teams actively poaching handlers off the pull."
     ],
     "variations": [
-      "Rail Deep: If the Rail Cutter's defender pursues hard underneath, send the Rail Cutter deep and have Cutter 2 fill underneath.",
-      "Send the clearing handler deep to bait deep help or become the second continuation target."
+      "Rail Deep: If Cutter a's defender pursues hard underneath, send Cutter a deep and have Cutter b fill underneath.",
+      "Send clearing Handler 1 deep to bait deep help or become the second continuation target."
     ],
     "coachingKeys": [
       "Attack the break side whenever possible—the break-side rail defender is usually shading last-back deep help.",
-      "Cutter 2 must hold depth so they don't clog the Rail Cutter's lane."
+      "Cutter b must hold depth so they don't clog Cutter a's lane."
     ],
     "relatedTerms": [
       "rail-cutter",
@@ -491,13 +491,13 @@
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Intermediate",
-    "summary": "Misdirection Horizontal Stack play where two cutters clear deep while an isolated Rail Cutter sweeps horizontally across the width of the field.",
-    "setupHistory": "Horizontal Stack with 4 Cutters and 3 Handlers. Run at the highest level by DC Breeze, Canada Mixed, and Brute Squad.",
+    "summary": "Misdirection Horizontal Stack play where two cutters (a & b) clear deep while an isolated cutter sweeps horizontally across the width of the field.",
+    "setupHistory": "Horizontal Stack with 4 Cutters (a, b, c, d) and 3 Handlers (1, 2, 3). Run at the highest level by DC Breeze, Canada Mixed, and Brute Squad.",
     "steps": [
-      "Two cutters in the stack make synchronized hard clear cuts deep, pulling defenders downfield.",
-      "An isolated cutter (typically a Rail Cutter whose defender is playing last-back deep help) sweeps horizontally across the open turf.",
-      "The deep-clearing pair works together to continue deep or fill back into the vacated rail space.",
-      "As the sweeping cutter catches with lateral momentum, handlers streak upline for power-position continuation."
+      "Cutters a and b make synchronized hard clear cuts deep, pulling defenders downfield (or Cutters b and c clear deep in variations).",
+      "An isolated cutter sweeps horizontally underneath across the open turf.",
+      "The deep-clearing pair works together to continue deep or fill back into the vacated space.",
+      "As the sweeping cutter catches with lateral momentum, Handlers 1 and 2 streak upline for power-position continuation."
     ],
     "whenToUse": [
       "When defenders lock into matchups and can be ushered away from the horizontal middle space.",
@@ -550,23 +550,23 @@
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Intermediate",
-    "summary": "A coordinated Horizontal Stack play where the left rail clears deep, cutter 2 runs a deep-and-under peak cut to the right, and cutters 3 and 4 layer sweeping under cuts across to the left.",
-    "setupHistory": "Horizontal Stack with 3 Handlers (5, 6, 7) and 4 Cutters (1, 2, 3, 4). Named team Ho Stack play designed to flood the underneath lanes in waves while stretching deep.",
+    "summary": "A coordinated Horizontal Stack play where left rail cutter a clears deep, cutter b runs a deep-and-under peak cut to the right, and cutters c and d layer sweeping under cuts across to the left.",
+    "setupHistory": "Horizontal Stack with 3 Handlers (1, 2, 3) and 4 Cutters (a, b, c, d). Named team Ho Stack play designed to flood the underneath lanes in waves while stretching deep.",
     "steps": [
-      "Align three handlers evenly across the backfield (5, 6, 7) and four cutters spaced horizontally downfield (1, 2, 3, 4).",
-      "Left Rail Cutter (1) explodes straight deep up the left sideline to clear space and pull deep help.",
-      "Cutter 2 cuts diagonally deep-right toward the middle, plants hard, and comes back under toward the right-center lane.",
-      "Cutter 3 sweeps underneath diagonally across to the left into the open lane vacated by Cutter 1.",
-      "Right Rail Cutter (4) loops underneath behind Cutter 3, sweeping horizontally left as a layered second under option."
+      "Align three handlers evenly across the backfield (1, 2, 3) and four cutters spaced horizontally downfield (a, b, c, d).",
+      "Left Rail Cutter (a) explodes straight deep up the left sideline to clear space and pull deep help.",
+      "Cutter b cuts diagonally deep-right toward the middle, plants hard, and comes back under toward the right-center lane.",
+      "Cutter c sweeps underneath diagonally across to the left into the open lane vacated by Cutter a.",
+      "Right Rail Cutter (d) loops underneath behind Cutter c, sweeping horizontally left as a layered second under option."
     ],
     "whenToUse": [
       "Against tight matchup defense when you want layered horizontal under cuts paired with deep sideline pressure.",
-      "When defenders overplay the first under cut, opening up Cutter 4's deeper sweep or Cutter 2's cutback."
+      "When defenders overplay the first under cut, opening up Cutter d's deeper sweep or Cutter b's cutback."
     ],
     "coachingKeys": [
-      "Cutter 1 must sprint hard straight up the rail so their defender cannot poach into the left under lane.",
-      "Cutters 3 and 4 should stagger their depth so both sweeping under cuts stay in separate, clean throwing windows.",
-      "Cutter 2: sell the deep diagonal cut before planting sharply back under to the right."
+      "Cutter a must sprint hard straight up the rail so their defender cannot poach into the left under lane.",
+      "Cutters c and d should stagger their depth so both sweeping under cuts stay in separate, clean throwing windows.",
+      "Cutter b: sell the deep diagonal cut before planting sharply back under to the right."
     ],
     "relatedTerms": [
       "rail-cutter",
