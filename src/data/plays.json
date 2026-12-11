@@ -366,8 +366,7 @@
     "videoUrl": "https://www.youtube.com/watch?v=b34gto0fEGY&t=3742s",
     "filmExamples": [
       { "label": "DC Breeze v. Salt Lake Shred (2024 UFA)", "url": "https://www.youtube.com/watch?v=b34gto0fEGY&t=3742s" },
-      { "label": "Canada v. Germany (2022 World Games)", "url": "https://www.youtube.com/watch?v=9kKzGS6r0wE&list=PLj_ZDJqkcLU8vtLH7E3oe5i5QKlhawIKh&t=3953s" },
-      { "label": "Brute Squad v. Fury (2023 Semifinal)", "url": "https://www.youtube.com/watch?v=8uw_eDeOQlE&t=5065s" }
+      { "label": "Canada v. Germany (2022 World Games)", "url": "https://www.youtube.com/watch?v=9kKzGS6r0wE&list=PLj_ZDJqkcLU8vtLH7E3oe5i5QKlhawIKh&t=3953s" }
     ]
   },
   {
@@ -399,7 +398,10 @@
     "diagrams": [
       { "label": "Boston Base", "url": "diagrams/boston-1.png" }
     ],
-    "videoUrl": ""
+    "videoUrl": "https://www.youtube.com/watch?v=8uw_eDeOQlE&t=5065s",
+    "filmExamples": [
+      { "label": "Brute Squad v. Fury (2023 Semifinal)", "url": "https://www.youtube.com/watch?v=8uw_eDeOQlE&t=5065s" }
+    ]
   },
   {
     "id": "zipper",
