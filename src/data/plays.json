@@ -711,5 +711,237 @@
         "url": "https://www.youtube.com/watch?v=8eD3u6KiRsY&t=2454s"
       }
     ]
+  },
+  {
+    "id": "defensive-sag",
+    "name": "Defensive SAG",
+    "situation": "Defense",
+    "formation": "Pull Play Sag",
+    "level": "Beginner",
+    "summary": "A pull-play disruption look where off-handler defenders fall back into throwing lanes behind a flat mark to shut down the opening 3–5 throws.",
+    "setupHistory": "ZCU 2026 Defensive Playbook — Pull Play Stopper used for the opening 3–5 throws before transitioning into secondary defense.",
+    "steps": [
+      "Center handler defender sets a Flat mark on Handler 2 to take away upfield and inside throwing lanes.",
+      "Handler 1 and Handler 3 defenders immediately sag off their matchups into the primary downfield throwing lanes behind the mark.",
+      "Cutter defenders hold tight matchup positioning on cutters a–d while keeping eyes on the disc.",
+      "Hold the sag for 3–5 throws to disrupt the scripted opener, then transition cleanly on the Fire or 2 call."
+    ],
+    "whenToUse": [
+      "Off the pull to break the rhythm of scripted Vert, Ho, or Split Stack openers.",
+      "Against teams relying on quick opening hitches or inside throws."
+    ],
+    "coachingKeys": [
+      "Sag with active hands in the throwing lanes—don’t just stand motionless near your handler.",
+      "Listen for the Fire / 2 call to lock back onto matchups or shift to secondary coverage."
+    ],
+    "relatedTerms": [
+      "defensive-sag",
+      "flat-mark",
+      "fire",
+      "press-defense"
+    ],
+    "diagramUrl": "diagrams/def-sag-1.png",
+    "diagrams": [
+      {
+        "label": "Defensive SAG Setup",
+        "url": "diagrams/def-sag-1.png"
+      }
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "diamond-zone",
+    "name": "Diamond Zone",
+    "situation": "Defense",
+    "formation": "Diamond Zone",
+    "level": "Intermediate",
+    "summary": "A structured 4-defender cup/diamond zone (Mark, Trap, Contain, Short Deep) backed by two wings and a deep, prioritizing nothing through the cup.",
+    "setupHistory": "ZCU 2026 Defensive Playbook — Core Zone Coverage (ex: Zone-TrapForehand-FireBackhand).",
+    "steps": [
+      "Cup sets a 4-point Diamond around the disc: Mark on the thrower, Trap sealing the around lane, Contain guarding the reset/dump lane, and Short Deep guarding the middle pocket.",
+      "Two second-level wings watch the outer cutters while one Deep Deep protects behind the stack.",
+      "Priority rule: NEVER allow a throw through the cup (e.g., between Home and 2nd base).",
+      "In the 2nd level, wings do NOT leave their primary threat until a swing throw actually happens—then the entire diamond shifts together."
+    ],
+    "whenToUse": [
+      "To slow down disc movement and force offenses to throw 20+ passes in wind or tight spaces.",
+      "Pair with a Fire call (e.g. Zone-TrapForehand-FireBackhand) to surprise offenses with a mid-point transition."
+    ],
+    "coachingKeys": [
+      "Priority #1: Nothing through the cup—Short Deep must plug the middle window behind Mark and Trap.",
+      "Contain stays disciplined on the swing/reset handler when the disc moves to the sideline."
+    ],
+    "relatedTerms": [
+      "zone",
+      "cup",
+      "trap-mark",
+      "fire",
+      "up-call"
+    ],
+    "diagramUrl": "diagrams/def-diamond-zone-1.png",
+    "diagrams": [
+      {
+        "label": "Center Field Diamond",
+        "url": "diagrams/def-diamond-zone-1.png"
+      },
+      {
+        "label": "Sideline Swing Shift",
+        "url": "diagrams/def-diamond-zone-2.png"
+      }
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "2-4-1-defense",
+    "name": "2-4-1 (Cup & Zone Wrinkles)",
+    "situation": "Defense",
+    "formation": "2-4-1",
+    "level": "Intermediate",
+    "summary": "A versatile pull-play stopper featuring 2 handler defenders, a 4-player fronting wall, and 1 deep helping over the top—with Loose Cup, Zone, and 2-3-2 wrinkles.",
+    "setupHistory": "ZCU 2026 Defensive Playbook — Multi-coverage pull-play stopper giving a different look from standard zone and sag.",
+    "steps": [
+      "Base Look: Two handler defenders match up and set a force, leaving the break-side handler uncovered; 4 cutter defenders form an aggressive fronting wall; 1 deep helps over the top.",
+      "Loose Cup Wrinkle: The two handler defenders sag off into a loose 2-person cup forcing middle or trapping a sideline.",
+      "Zone Wrinkle: Stack the two middle defenders vertically in the lane to morph into a zone, dropping one middle defender toward the cup if needed—or push a wing deep for a 2-3-2 look.",
+      "Transition Rule: Deep picks up the off-side cutter and pushes a cutter defender down into the handler set (or goes straight into the handler set—cutter must pass off or stay in the handler set)."
+    ],
+    "whenToUse": [
+      "As a Pull Play Stopper to show offenses something completely different from standard zone and sag.",
+      "When you want to disguise multiple coverages (matchup cup, loose cup, 2-3-2 zone) out of one alignment."
+    ],
+    "variations": [
+      "Loose Cup: Two handler defenders form a Force Middle / sideline trap cup while the 4-wall fronts aggressively.",
+      "2-4-1 Zone / 2-3-2: Stack two in the middle or push a wing deep to shift seamlessly into full zone."
+    ],
+    "coachingKeys": [
+      "The 4-wall can front aggressively ONLY because the 1 deep is helping over the top.",
+      "Talk loudly during the transition—a cutter must clearly pass off to the deep or you are going to the handler set."
+    ],
+    "relatedTerms": [
+      "2-4-1-defense",
+      "front-pocket",
+      "over-the-top",
+      "force-middle",
+      "zone"
+    ],
+    "diagramUrl": "diagrams/def-241-cup-1.png",
+    "diagrams": [
+      {
+        "label": "Base 2-4-1 Cup",
+        "url": "diagrams/def-241-cup-1.png"
+      },
+      {
+        "label": "Loose Cup Wrinkle",
+        "url": "diagrams/def-241-loose-cup-2.png"
+      },
+      {
+        "label": "2-4-1 Stacked Zone",
+        "url": "diagrams/def-241-zone-3.png"
+      },
+      {
+        "label": "2-3-2 Zone Shift",
+        "url": "diagrams/def-241-232-4.png"
+      }
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "2-4-1-bullet",
+    "name": "2-4-1 Bullet (No-Mark Zone)",
+    "situation": "Defense",
+    "formation": "2-4-1 Bullet",
+    "level": "Advanced",
+    "summary": "Our weirdest disruption look: a no-mark defense where handler defenders deny resets, the 4-wall fronts aggressively, and the team transitions at half field.",
+    "setupHistory": "ZCU 2026 Defensive Playbook — Unconventional no-mark changeup inspired by high-level double-handler-denial schemes (also runnable out of 2-3-2).",
+    "steps": [
+      "Leave the thrower completely unmarked; both handler defenders lock onto the off/reset handlers (1 & 3) and play tight deny defense.",
+      "The 4 cutter defenders form an aggressive fronting wall denying all easy under cuts, backed by 1 deep over the top.",
+      "On any completed pass, the nearest handler defender stays focused on denying the reset while the defense flusters the thrower.",
+      "Hold the Bullet look until half field, then transition sharply into secondary defense."
+    ],
+    "whenToUse": [
+      "Used selectively to disrupt offensive rhythm, fluster handlers, and bring heavy pressure on reset cutters.",
+      "Great setup to disguise a Snake-in-the-Grass poach because it looks like blown assignments."
+    ],
+    "variations": [
+      "Can also be run out of a 2-3-2 shell to protect deep against huck-heavy offenses."
+    ],
+    "coachingKeys": [
+      "Don’t chase the thrower—your job in the backfield is 100% reset denial.",
+      "Transition immediately once the disc crosses half field."
+    ],
+    "relatedTerms": [
+      "bullet-defense",
+      "2-4-1-defense",
+      "press-defense",
+      "front-pocket",
+      "over-the-top"
+    ],
+    "diagramUrl": "diagrams/def-241-bullet-1.png",
+    "diagrams": [
+      {
+        "label": "2-4-1 Bullet (No Mark)",
+        "url": "diagrams/def-241-bullet-1.png"
+      }
+    ],
+    "videoUrl": "https://ultiworld.com/2015/01/30/no-mark-zones-double-handler-coverage-unconventional-styles-2014-japan-open-final/",
+    "filmExamples": [
+      {
+        "label": "Ultiworld: No-Mark Zones & 2014 Japan Open Final",
+        "url": "https://ultiworld.com/2015/01/30/no-mark-zones-double-handler-coverage-unconventional-styles-2014-japan-open-final/"
+      }
+    ]
+  },
+  {
+    "id": "bracketing",
+    "name": "Bracketing (Inside, Outside, Vert & 3:2)",
+    "situation": "Defense",
+    "formation": "Bracket Defense",
+    "level": "Intermediate",
+    "summary": "Pattern-matched person defense where pairs of defenders share deep and underneath responsibility based on the offense’s stack formation.",
+    "setupHistory": "ZCU 2026 Defensive Playbook — Pull-play stopper into secondary matchup look across Ho, Vert, Side, and 3:2 Split Stack.",
+    "steps": [
+      "Pattern match the offensive stack and identify your bracket pair (e.g., a/b and c/d in Ho Stack) before the pull lands.",
+      "Inside Ho Bracket: Underneath defenders shade the inner cutters (b & c) while deep defenders watch outer cutters (a & d). If both cutters in a box go under, the deep defender must follow under.",
+      "Outside Ho Bracket: Underneath defenders shade the outside rail cutters (a & d) while deep defenders cap the inner cutters (b & c).",
+      "Vert & 3:2 Brackets: Against Vert Stack, under bracketers hold underneath lanes longer; against 3:2 Split Stack, leave a deep cap over the 2-side while the circled front under defender on the 3-side stays home even if Cutter 1 clears to stop a flood."
+    ],
+    "whenToUse": [
+      "As a pull-play stopper transitioning smoothly into person-matching secondary defense.",
+      "To shut down Flood plays in 3:2 Split Stack or isolated rail/middle cuts in Ho Stack."
+    ],
+    "coachingKeys": [
+      "Still a person-matching defense—avoid standing around in empty space; keep guarding a person.",
+      "DO NOT PASS OFF A CUTTER UNLESS COMMUNICATED loudly and clearly.",
+      "Both deep and under defenders keep eyes active to assist across boxes where possible."
+    ],
+    "relatedTerms": [
+      "bracketing",
+      "with-me",
+      "switch",
+      "front-pocket",
+      "back-pocket",
+      "split-stack"
+    ],
+    "diagramUrl": "diagrams/def-bracket-inside-1.png",
+    "diagrams": [
+      {
+        "label": "Inside Ho Bracket",
+        "url": "diagrams/def-bracket-inside-1.png"
+      },
+      {
+        "label": "Outside Ho Bracket",
+        "url": "diagrams/def-bracket-outside-2.png"
+      },
+      {
+        "label": "Vert Stack Bracket",
+        "url": "diagrams/def-bracket-vert-3.png"
+      },
+      {
+        "label": "3:2 Split Bracket",
+        "url": "diagrams/def-bracket-32-4.png"
+      }
+    ],
+    "videoUrl": ""
   }
 ]

@@ -1,5 +1,25 @@
 [
   {
+    "id": "2-4-1-defense",
+    "term": "2-4-1",
+    "aliases": [
+      "2-4-1 Cup",
+      "2-4-1 Zone"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "A versatile pull-play stopper coverage with 2 handler defenders, a 4-defender fronting wall across the cutters, and 1 deep defender helping over the top—capable of shifting into Loose Cup, Zone, 2-3-2, or Bullet.",
+    "onFieldTip": "Communicate loudly as the 4-wall transitions back into person defense or drops into a 2-3-2 zone.",
+    "relatedTerms": [
+      "defensive-sag",
+      "front-pocket",
+      "over-the-top",
+      "bullet-defense",
+      "zone"
+    ],
+    "videoUrl": ""
+  },
+  {
     "id": "ace",
     "term": "Ace",
     "aliases": [
@@ -121,6 +141,64 @@
       "speed-cut",
       "dump-driven-reset",
       "reset-box"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "blood-mark",
+    "term": "Blood",
+    "aliases": [
+      "Hard No-Around"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "An aggressive marking stunt playing a hard no-around mark to completely shut down around break throws.",
+    "onFieldTip": "Seal the around hip early on a Blood call so the thrower can only look inside or reset backward.",
+    "relatedTerms": [
+      "trap-mark",
+      "flat-mark",
+      "around-and-inside",
+      "force"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "bracketing",
+    "term": "Bracketing",
+    "aliases": [
+      "Inside Bracket",
+      "Outside Bracket",
+      "Switch Bracket"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "A person-matching defensive stunt where defenders share deep and underneath space across pairs of cutters (Inside, Outside, Vert, or 3:2) instead of chasing 1-on-1.",
+    "onFieldTip": "Know where your help is coming from and NEVER pass off a cutter unless you call it out loud.",
+    "relatedTerms": [
+      "with-me",
+      "over-the-top",
+      "switch",
+      "front-pocket",
+      "back-pocket"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "bullet-defense",
+    "term": "Bullet (No-Mark Zone)",
+    "aliases": [
+      "2-4-1 Bullet",
+      "No-Mark Defense"
+    ],
+    "category": "Defense",
+    "level": "Advanced",
+    "definition": "An unconventional no-mark defense (out of 2-4-1 or 2-3-2) where handler defenders deny reset handlers, cutter defenders front aggressively, and play shifts to secondary defense at half field.",
+    "onFieldTip": "Stay disciplined on reset denial until the disc crosses half field, then transition sharply on the call.",
+    "relatedTerms": [
+      "2-4-1-defense",
+      "press-defense",
+      "front-pocket",
+      "fire"
     ],
     "videoUrl": ""
   },
@@ -490,15 +568,17 @@
     "term": "Flat",
     "aliases": [
       "No Upfield",
-      "Stop the Huck"
+      "Stop the Huck",
+      "No Inside"
     ],
     "category": "Defense",
     "level": "Beginner",
-    "definition": "A mark instruction telling the marker to stand directly in front of the thrower to take away all upfield throws while allowing lateral or backward swings.",
+    "definition": "A marking stunt where the marker stands directly in front of the thrower to take away upfield and inside throwing lanes while allowing lateral or backfield resets.",
     "onFieldTip": "Call 'Flat!' at high stall counts or on the goal line so the thrower cannot punch a forward pass.",
     "relatedTerms": [
       "force",
-      "around-and-inside"
+      "around-and-inside",
+      "trap-mark"
     ],
     "videoUrl": ""
   },
@@ -844,6 +924,24 @@
     "videoUrl": ""
   },
   {
+    "id": "press-defense",
+    "term": "Press",
+    "aliases": [
+      "Press Break",
+      "Reset Deny"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "A handler defensive stunt applying tight, deny coverage directly on reset handlers to take away easy dump passes.",
+    "onFieldTip": "Keep a tight cushion on the break or open reset handler when Press is called so the thrower faces a high stall.",
+    "relatedTerms": [
+      "defensive-sag",
+      "taco",
+      "dump-driven-reset"
+    ],
+    "videoUrl": ""
+  },
+  {
     "id": "primary-cut",
     "term": "Primary Cut",
     "aliases": [
@@ -1177,6 +1275,25 @@
       "dump",
       "strike-cut",
       "endzone-concept"
+    ],
+    "videoUrl": ""
+  },
+  {
+    "id": "trap-mark",
+    "term": "Trap",
+    "aliases": [
+      "Trap Mark",
+      "No Around"
+    ],
+    "category": "Defense",
+    "level": "Intermediate",
+    "definition": "A marking stunt angled to take away the around throwing lane and funnel the thrower toward a sideline or zone trap.",
+    "onFieldTip": "In Diamond Zone or sideline traps, set your body to kill the around swing while your Contain defender seals the dump.",
+    "relatedTerms": [
+      "flat-mark",
+      "blood-mark",
+      "force-middle",
+      "around-and-inside"
     ],
     "videoUrl": ""
   },

@@ -65,6 +65,7 @@ export function PlaysView({
   const [situation, setSituation] = useState<'All' | PlaySituation>('All');
   const [level, setLevel] = useState<'All' | SkillLevel>('All');
   const [showPhilosophy, setShowPhilosophy] = useState(false);
+  const [philosophyTab, setPhilosophyTab] = useState<'offense' | 'defense'>('offense');
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => {
     return new Set(activePlayId ? [activePlayId] : plays[0]?.id ? [plays[0].id] : []);
   });
@@ -86,6 +87,9 @@ export function PlaysView({
     setSearch('');
     setSituation('All');
     setLevel('All');
+    if (target.situation === 'Defense') {
+      setPhilosophyTab('defense');
+    }
     setExpandedIds((prev) => {
       const next = new Set(prev);
       next.add(activePlayId);
@@ -100,6 +104,14 @@ export function PlaysView({
     }, 60);
     return () => window.clearTimeout(timer);
   }, [activePlayId, plays]);
+
+  useEffect(() => {
+    if (situation === 'Defense') {
+      setPhilosophyTab('defense');
+    } else if (situation !== 'All') {
+      setPhilosophyTab('offense');
+    }
+  }, [situation]);
 
   const filteredPlays = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -144,7 +156,7 @@ export function PlaysView({
 
   return (
     <section aria-label="Set Plays" className="space-y-4">
-      {/* Collapsible Playbook Philosophy Banner */}
+      {/* Collapsible Playbook Philosophy Banner (Offense & Defense) */}
       <div className="bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 px-4 py-3 shadow-xs">
         <button
           type="button"
@@ -155,7 +167,9 @@ export function PlaysView({
           <div className="flex items-center gap-2 min-w-0">
             <BookOpen className="w-4 h-4 text-[var(--accent)] shrink-0" />
             <span className="text-xs sm:text-sm font-bold truncate">
-              Playbook Philosophy: Clear Lanes, Motion &amp; Dump-Swing
+              {philosophyTab === 'defense'
+                ? 'Defensive Philosophy & Call Structure (2026)'
+                : 'Playbook Philosophy: Offense & Defense'}
             </span>
           </div>
           {showPhilosophy ? (
@@ -166,9 +180,94 @@ export function PlaysView({
         </button>
 
         {showPhilosophy && (
-          <p className="mt-2.5 pt-2.5 border-t border-slate-800 text-xs leading-relaxed text-slate-300">
-            A good play gets your team into motion with clear lanes, an immediate threat (often deep), and an easy counter (often under). Position off-handlers opposite the play side to keep defenders from poaching lanes—and remember: when defenses bracket or zone your opener, nothing is more reliable than <strong className="text-white">dump, swing</strong>.
-          </p>
+          <div className="mt-3 pt-3 border-t border-slate-800 space-y-3">
+            <div className="inline-flex items-center gap-1 bg-slate-800 p-1 rounded-xl">
+              <button
+                type="button"
+                onClick={() => setPhilosophyTab('offense')}
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                  philosophyTab === 'offense'
+                    ? 'bg-[var(--accent)] text-white'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                Offense Philosophy
+              </button>
+              <button
+                type="button"
+                onClick={() => setPhilosophyTab('defense')}
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                  philosophyTab === 'defense'
+                    ? 'bg-[var(--accent)] text-white'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                Defense Philosophy &amp; Calls
+              </button>
+            </div>
+
+            {philosophyTab === 'offense' ? (
+              <p className="text-xs leading-relaxed text-slate-300">
+                A good play gets your team into motion with clear lanes, an immediate threat (often deep), and an easy counter (often under). Position off-handlers opposite the play side to keep defenders from poaching lanes—and remember: when defenses bracket or zone your opener, nothing is more reliable than <strong className="text-white">dump, swing</strong>.
+              </p>
+            ) : (
+              <div className="space-y-3 text-xs text-slate-300">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div className="rounded-xl bg-slate-800/70 border border-slate-700/70 px-3 py-2 font-semibold text-white">
+                    1. Slow down / stop disc movement
+                  </div>
+                  <div className="rounded-xl bg-slate-800/70 border border-slate-700/70 px-3 py-2 font-semibold text-white">
+                    2. Push offenses to their 2nd or 3rd look
+                  </div>
+                  <div className="rounded-xl bg-slate-800/70 border border-slate-700/70 px-3 py-2 font-semibold text-white">
+                    3. Counterattack quickly on a turn
+                  </div>
+                </div>
+
+                <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3 space-y-2">
+                  <div className="font-bold text-white">In-Game Call Structure</div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-semibold">Coverage</span>
+                    <span>+</span>
+                    <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 font-semibold">Downfield Stunt</span>
+                    <span>+</span>
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-semibold">Handler Stunt</span>
+                    <span className="text-slate-400">→</span>
+                    <code className="text-[11px] text-slate-200 bg-slate-800 px-2 py-0.5 rounded">
+                      (Flat-)Forehand-Front-SagOpen-PressBreak
+                    </code>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-semibold">Zone</span>
+                    <span>+</span>
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-semibold">Marking Scheme</span>
+                    <span>+</span>
+                    <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 font-semibold">Secondary D</span>
+                    <span className="text-slate-400">→</span>
+                    <code className="text-[11px] text-slate-200 bg-slate-800 px-2 py-0.5 rounded">
+                      Zone-TrapForehand-FireBackhand
+                    </code>
+                    <span className="text-[11px] text-slate-400">(shift on &ldquo;Fire&rdquo; or &ldquo;2&rdquo;)</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5">
+                    <div className="font-bold text-white mb-1">Coverages</div>
+                    <p className="text-[11px] leading-relaxed text-slate-300">
+                      Forehand · Backhand · Force Middle · Zone · 2-4-1
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5">
+                    <div className="font-bold text-white mb-1">Stunts</div>
+                    <p className="text-[11px] leading-relaxed text-slate-300">
+                      Blood (no around) · Sag (lanes) · Press (tight reset) · Flat (no inside) · Trap (no around) · Fronting · Backing · Bracketing
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         )}
       </div>
 
