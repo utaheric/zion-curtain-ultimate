@@ -6445,23 +6445,22 @@
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Intermediate",
-    "summary": "A Coston-style Horizontal Stack play built around a handler swing from 2 to 1, a butterfly slash-and-deep cut by cutter c down the left rail, and a fast under sweep across the field by cutter a.",
+    "summary": "A Coston-style Horizontal Stack play built around a handler swing from 2 to 1 where cutters a and b initiate first—clearing underneath to the right to empty the entire left side for cutter c's butterfly slash-and-deep cut up the left rail.",
     "setupHistory": "Horizontal Stack with 3 Handlers (1, 2, 3) and 4 Cutters (a, b, c, d). Combines Coston handler swing flow with a butterfly cut to stretch the defense horizontally and deep.",
     "steps": [
-      "Align three handlers across the backfield (1, 2, 3) with Handler 2 holding the disc, and four cutters spaced horizontally downfield (a, b, c, d).",
-      "Handler 2 swings the disc left to Handler 1 to shift the mark and open the left rail.",
-      "Cutter c initiates a butterfly cut—slashing horizontally left behind the stack before turning deep up the left rail.",
-      "Cutter b drops underneath into the middle lane to threaten the immediate reset/under window.",
-      "Left Rail Cutter (a) drops straight under and jets horizontally across to the right, attacking wide-open turf underneath the clearing cuts."
+      "Align three handlers across the backfield (1, 2, 3) with Handler 2 swinging the disc left to Handler 1 to shift the mark and open the left rail.",
+      "Cutters a and b initiate first: Left Rail Cutter (a) drops straight under and jets horizontally across to the right, while Cutter b drops underneath into the middle—pulling both defenders right to clear out the left half of the field.",
+      "Once a and b clear the left side, Cutter c initiates the butterfly cut—slashing horizontally left behind the stack into the vacated space before turning straight deep up the open left rail.",
+      "Handler 1 reads the clearing jet sweep underneath first, then steps cleanly into Cutter c streaking deep up the emptied left rail."
     ],
     "whenToUse": [
       "As a counter off Coston when defenses overplay the right side or sag off handler swings.",
       "To pair a deep left-rail butterfly threat with a high-speed horizontal sweep across the middle."
     ],
     "coachingKeys": [
-      "Time the swing pass from 2 to 1 cleanly as Cutter c begins the horizontal slash behind the stack.",
-      "Cutter a must drop clearly underneath Cutter b's window before jetting across so the two under paths stay separated.",
-      "Cutter c: sell the horizontal slash first so your defender widens before you sprint straight up the left rail."
+      "Cutters a and b must initiate decisively first (staying cleanly separated in depth) to pull Da and Db right and leave the entire left rail empty for Cutter c.",
+      "Cutter c: stay patient for half a beat as a and b clear, sell the horizontal slash left so your defender widens, then explode straight deep up the empty rail.",
+      "Time the swing pass from 2 to 1 cleanly right as a and b trigger their clearing cuts."
     ],
     "relatedTerms": [
       "butterfly-cut",
@@ -6492,8 +6491,8 @@
           "mirrorLabel": "d",
           "x": 62,
           "y": 366,
-          "role": "Left Rail Cutter (a — Payoff Jet Sweep): Drop straight under below Cutter b's window, then burst horizontally across to the right into wide-open turf.",
-          "mirrorRole": "Right Rail Cutter (d — Payoff Jet Sweep): Drop straight under below Cutter c's window, then burst horizontally across to the left into wide-open turf.",
+          "role": "Left Rail Cutter (a — Clears 1st): Initiate first—drop straight under below Cutter b's window and jet horizontally across to the right, dragging Da completely out of the left rail to clear space for Cutter c.",
+          "mirrorRole": "Right Rail Cutter (d — Clears 1st): Initiate first—drop straight under below Cutter c's window and jet horizontally across to the left, dragging Dd completely out of the right rail to clear space for Cutter b.",
           "route": {
             "color": "sky",
             "curve": "polyline",
@@ -6511,8 +6510,8 @@
                 492
               ]
             ],
-            "startAt": 0.34,
-            "endAt": 0.96
+            "startAt": 0.04,
+            "endAt": 0.5
           }
         },
         {
@@ -6521,8 +6520,8 @@
           "mirrorLabel": "c",
           "x": 164,
           "y": 366,
-          "role": "Left-Mid Cutter (b): Drop underneath into the middle lane to threaten the short window and pull Db upward so Cutter a's deeper jet sweep stays clean.",
-          "mirrorRole": "Right-Mid Cutter (c): Drop underneath into the middle lane to threaten the short window and pull Dc upward so Cutter d's deeper jet sweep stays clean.",
+          "role": "Left-Mid Cutter (b — Clears 1st): Break underneath into the middle-right lane in sync with Cutter a to pull Db away from the left side while threatening the short reset window.",
+          "mirrorRole": "Right-Mid Cutter (c — Clears 1st): Break underneath into the middle-left lane in sync with Cutter d to pull Dc away from the right side while threatening the short reset window.",
           "route": {
             "color": "magenta",
             "curve": "bezier",
@@ -6540,8 +6539,8 @@
                 444
               ]
             ],
-            "startAt": 0.18,
-            "endAt": 0.58
+            "startAt": 0.06,
+            "endAt": 0.44
           }
         },
         {
@@ -6550,8 +6549,8 @@
           "mirrorLabel": "b",
           "x": 272,
           "y": 366,
-          "role": "Right-Mid Cutter (c — Butterfly 1st): Initiate first—slash horizontally left behind the stack to widen Dc, then turn sharply deep straight up the left rail.",
-          "mirrorRole": "Left-Mid Cutter (b — Butterfly 1st): Initiate first—slash horizontally right behind the stack to widen Db, then turn sharply deep straight up the right rail.",
+          "role": "Right-Mid Cutter (c — Payoff Butterfly): Stay patient half a beat as a & b clear out the left side, then slash horizontally left behind the stack and explode straight deep up the wide-open left rail!",
+          "mirrorRole": "Left-Mid Cutter (b — Payoff Butterfly): Stay patient half a beat as d & c clear out the right side, then slash horizontally right behind the stack and explode straight deep up the wide-open right rail!",
           "route": {
             "color": "gold",
             "curve": "polyline",
@@ -6573,8 +6572,8 @@
                 148
               ]
             ],
-            "startAt": 0.04,
-            "endAt": 0.72
+            "startAt": 0.36,
+            "endAt": 0.96
           }
         },
         {
@@ -6592,8 +6591,8 @@
           "mirrorLabel": "3",
           "x": 88,
           "y": 594,
-          "role": "Left Handler (1 — Trigger Thrower): Receive the swing from Handler 2, eye Cutter c's deep butterfly up the left rail, then hit Cutter b under or lead Cutter a's fast horizontal jet sweep.",
-          "mirrorRole": "Right Handler (3 — Trigger Thrower): Receive the swing from Handler 2, eye Cutter b's deep butterfly up the right rail, then hit Cutter c under or lead Cutter d's fast horizontal jet sweep."
+          "role": "Left Handler (1 — Trigger Thrower): Receive the swing from Handler 2, watch a & b clear out the left side (hitting a wide-open sweep if unguarded), then step into Cutter c's butterfly up the emptied left rail.",
+          "mirrorRole": "Right Handler (3 — Trigger Thrower): Receive the swing from Handler 2, watch d & c clear out the right side (hitting a wide-open sweep if unguarded), then step into Cutter b's butterfly up the emptied right rail."
         },
         {
           "id": "2",
@@ -6619,32 +6618,32 @@
           "id": "setup",
           "label": "Setup",
           "t": 0,
-          "note": "Disc swung to Handler 1 on the left rail to shift the mark and open the butterfly + jet sweep lanes.",
-          "mirrorNote": "Flipped Jet Sweep: disc swung to Handler 3 on the right rail to open the butterfly + jet sweep lanes."
+          "note": "Disc swung to Handler 1 on the left rail to shift the mark; Cutters a & b are coiled to clear out first for Cutter c.",
+          "mirrorNote": "Flipped Jet Sweep: disc swung to Handler 3 on the right rail; Cutters d & c are coiled to clear out first for Cutter b."
         },
         {
-          "id": "butterfly",
-          "label": "1. c Butterfly",
-          "mirrorLabel": "1. b Butterfly",
-          "t": 0.38,
-          "note": "Cutter c slashes horizontally behind the stack toward the left rail, widening Dc before turning straight deep.",
-          "mirrorNote": "Cutter b slashes horizontally behind the stack toward the right rail, widening Db before turning straight deep."
+          "id": "ab-clear",
+          "label": "1. a & b Clear",
+          "mirrorLabel": "1. d & c Clear",
+          "t": 0.46,
+          "note": "Cutters a and b move first—a jets horizontally across underneath to the right while b drops mid-under, pulling Da & Db right to empty the entire left side for Cutter c!",
+          "mirrorNote": "Cutters d and c move first—d jets horizontally across underneath to the left while c drops mid-under, pulling Dd & Dc left to empty the entire right side for Cutter b!"
         },
         {
-          "id": "b-under",
-          "label": "2. b Under",
-          "mirrorLabel": "2. c Under",
-          "t": 0.64,
-          "note": "Cutter b drops into the mid-under window while Cutter c sprints straight deep up the left rail, pulling deep help.",
-          "mirrorNote": "Cutter c drops into the mid-under window while Cutter b sprints straight deep up the right rail, pulling deep help."
+          "id": "c-slash",
+          "label": "2. c Slashes Left",
+          "mirrorLabel": "2. b Slashes Right",
+          "t": 0.74,
+          "note": "With the left half completely vacated by a and b, Cutter c slashes horizontally left behind the stack to widen Dc toward the empty rail.",
+          "mirrorNote": "With the right half completely vacated by d and c, Cutter b slashes horizontally right behind the stack to widen Db toward the empty rail."
         },
         {
-          "id": "jet",
-          "label": "3. a Jets Across",
-          "mirrorLabel": "3. d Jets Across",
+          "id": "c-deep",
+          "label": "3. c Deep Rail",
+          "mirrorLabel": "3. b Deep Rail",
           "t": 1.0,
-          "note": "Rail Cutter a drops cleanly underneath b's path and jets horizontally across wide-open turf to the right.",
-          "mirrorNote": "Rail Cutter d drops cleanly underneath c's path and jets horizontally across wide-open turf to the left."
+          "note": "Cutter c plants on the empty left sideline and explodes straight deep up the open rail with zero traffic!",
+          "mirrorNote": "Cutter b plants on the empty right sideline and explodes straight deep up the open rail with zero traffic!"
         }
       ],
       "shifts": [
@@ -6652,8 +6651,8 @@
           "id": "base",
           "label": "Base · Disc on 1",
           "mirrorLabel": "Base · Disc on 3",
-          "note": "Post-swing Jet Sweep look (Disc on 1). Press Play to watch c's butterfly and a's horizontal jet sweep, or tap Pre-Swing / Swing → 3 to shift defense.",
-          "mirrorNote": "Flipped Jet Sweep look (Disc on 3). Press Play to watch b's butterfly and d's horizontal jet sweep, or tap Pre-Swing / Swing → 1 to shift defense.",
+          "note": "Post-swing Jet Sweep look (Disc on 1). Press Play to watch a & b clear out first for c's deep butterfly, or tap Pre-Swing / Swing → 3 to shift defense.",
+          "mirrorNote": "Flipped Jet Sweep look (Disc on 3). Press Play to watch d & c clear out first for b's deep butterfly, or tap Pre-Swing / Swing → 1 to shift defense.",
           "discHolderId": "1",
           "discSide": "right",
           "defenders": [
@@ -6721,8 +6720,8 @@
                     474
                   ]
                 ],
-                "startAt": 0.38,
-                "endAt": 0.98,
+                "startAt": 0.08,
+                "endAt": 0.54,
                 "endFacing": 74
               }
             },
@@ -6752,8 +6751,8 @@
                     424
                   ]
                 ],
-                "startAt": 0.22,
-                "endAt": 0.62,
+                "startAt": 0.1,
+                "endAt": 0.48,
                 "endFacing": 80
               }
             },
@@ -6787,8 +6786,8 @@
                     166
                   ]
                 ],
-                "startAt": 0.08,
-                "endAt": 0.76,
+                "startAt": 0.4,
+                "endAt": 0.98,
                 "endFacing": 82
               }
             },
