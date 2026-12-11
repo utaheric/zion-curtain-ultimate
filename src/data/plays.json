@@ -255,8 +255,8 @@
     ]
   },
   {
-    "id": "diamond-tornado",
-    "name": "Diamond (Tornado)",
+    "id": "iron-diamond",
+    "name": "Iron (Diamond)",
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Beginner",
@@ -281,7 +281,7 @@
     "relatedTerms": ["ho-stack", "rail-cutter", "slash-cut", "butterfly-cut", "continuation-cut"],
     "diagramUrl": "diagrams/diamond-tornado-1.png",
     "diagrams": [
-      { "label": "Diamond / Tornado Action", "url": "diagrams/diamond-tornado-1.png" }
+      { "label": "Iron (Diamond) Action", "url": "diagrams/diamond-tornado-1.png" }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=-G7ptQu4tak&t=478s",
     "filmExamples": [
