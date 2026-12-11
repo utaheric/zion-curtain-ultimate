@@ -144,7 +144,7 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search terms, slang, or definitions (e.g. flick, taco, pioneer)..."
+            placeholder="Search terms, slang, or definitions (e.g. taco, pioneer, blasting)..."
             aria-label="Search glossary"
             className="w-full pl-10 pr-10 py-2.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
           />

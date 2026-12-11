@@ -24,17 +24,37 @@
       "Pull catcher must sprint immediately after centering—never pause to watch the pass.",
       "Keep the Vert Stack tight and centered so both open and break lanes stay clean."
     ],
-    "relatedTerms": ["vert-stack", "pull", "defensive-sag", "continuation-cut", "aggressive-uplines"],
+    "relatedTerms": [
+      "vert-stack",
+      "defensive-sag",
+      "continuation-cut",
+      "aggressive-uplines"
+    ],
     "diagramUrl": "diagrams/rope-a-dope-1.png",
     "diagrams": [
-      { "label": "Base Action", "url": "diagrams/rope-a-dope-1.png" },
-      { "label": "Give & Go Variation", "url": "diagrams/rope-a-dope-2.png" }
+      {
+        "label": "Base Action",
+        "url": "diagrams/rope-a-dope-1.png"
+      },
+      {
+        "label": "Give & Go Variation",
+        "url": "diagrams/rope-a-dope-2.png"
+      }
     ],
     "videoUrl": "https://youtu.be/dSwHp9ozCBk?t=2371",
     "filmExamples": [
-      { "label": "Colorado v. North Carolina (2014 Men's)", "url": "https://youtu.be/dSwHp9ozCBk?t=2371" },
-      { "label": "AMP v. DRAGN (2022 Mixed)", "url": "https://www.youtube.com/watch?v=8eD3u6KiRsY&t=2978s" },
-      { "label": "Canada v. Germany (2022 World Games)", "url": "https://www.youtube.com/watch?v=9kKzGS6r0wE&list=PLj_ZDJqkcLU8vtLH7E3oe5i5QKlhawIKh&t=3762s" }
+      {
+        "label": "Colorado v. North Carolina (2014 Men's)",
+        "url": "https://youtu.be/dSwHp9ozCBk?t=2371"
+      },
+      {
+        "label": "AMP v. DRAGN (2022 Mixed)",
+        "url": "https://www.youtube.com/watch?v=8eD3u6KiRsY&t=2978s"
+      },
+      {
+        "label": "Canada v. Germany (2022 World Games)",
+        "url": "https://www.youtube.com/watch?v=9kKzGS6r0wE&list=PLj_ZDJqkcLU8vtLH7E3oe5i5QKlhawIKh&t=3762s"
+      }
     ]
   },
   {
@@ -63,17 +83,37 @@
       "Cutter 1 must sprint 100% full speed deep so the last-back defender is forced to respect the huck.",
       "Cutter 5: time your under cut off your defender's hips, not too early."
     ],
-    "relatedTerms": ["vert-stack", "huck", "last-back", "clear", "continuation-cut"],
+    "relatedTerms": [
+      "vert-stack",
+      "last-back",
+      "clear",
+      "continuation-cut"
+    ],
     "diagramUrl": "diagrams/epsilon-1.png",
     "diagrams": [
-      { "label": "Wizards Quest Base", "url": "diagrams/epsilon-1.png" },
-      { "label": "Broken Wizards Quest", "url": "diagrams/epsilon-2.png" }
+      {
+        "label": "Wizards Quest Base",
+        "url": "diagrams/epsilon-1.png"
+      },
+      {
+        "label": "Broken Wizards Quest",
+        "url": "diagrams/epsilon-2.png"
+      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=ho2QN2Kd3Nc&t=951s",
     "filmExamples": [
-      { "label": "Ring of Fire v. Colony (2018 WUCC)", "url": "https://www.youtube.com/watch?v=ho2QN2Kd3Nc&t=951s" },
-      { "label": "Machine v. PoNY (2019 Semifinals)", "url": "https://youtu.be/k6LRV8zBA78?t=822" },
-      { "label": "AMP v. DRAGN (2022 Pro Champs)", "url": "https://www.youtube.com/watch?v=8eD3u6KiRsY&t=1369s" }
+      {
+        "label": "Ring of Fire v. Colony (2018 WUCC)",
+        "url": "https://www.youtube.com/watch?v=ho2QN2Kd3Nc&t=951s"
+      },
+      {
+        "label": "Machine v. PoNY (2019 Semifinals)",
+        "url": "https://youtu.be/k6LRV8zBA78?t=822"
+      },
+      {
+        "label": "AMP v. DRAGN (2022 Pro Champs)",
+        "url": "https://www.youtube.com/watch?v=8eD3u6KiRsY&t=1369s"
+      }
     ]
   },
   {
@@ -100,15 +140,30 @@
       "Keep the center lane empty until Cutters 4 and 5 trigger their Twist.",
       "Fill Cutter must stay patient at the top of the 3-side until space opens."
     ],
-    "relatedTerms": ["split-stack", "fill-cutter", "slash-cut", "with-me", "continuation-cut"],
+    "relatedTerms": [
+      "split-stack",
+      "fill-cutter",
+      "slash-cut",
+      "with-me",
+      "continuation-cut"
+    ],
     "diagramUrl": "diagrams/32-twist-1.png",
     "diagrams": [
-      { "label": "32 Twist Action", "url": "diagrams/32-twist-1.png" }
+      {
+        "label": "32 Twist Action",
+        "url": "diagrams/32-twist-1.png"
+      }
     ],
     "videoUrl": "https://youtu.be/UOq79c85FuU?t=1209",
     "filmExamples": [
-      { "label": "Molly Brown v. 6ixers (2022 Semis)", "url": "https://youtu.be/UOq79c85FuU?t=1209" },
-      { "label": "UNC v. Brown (2024 College)", "url": "https://youtu.be/IJP_HMjwUMI?t=1123" }
+      {
+        "label": "Molly Brown v. 6ixers (2022 Semis)",
+        "url": "https://youtu.be/UOq79c85FuU?t=1209"
+      },
+      {
+        "label": "UNC v. Brown (2024 College)",
+        "url": "https://youtu.be/IJP_HMjwUMI?t=1123"
+      }
     ]
   },
   {
@@ -133,16 +188,34 @@
       "Both isolated cutters must genuinely threaten deep to pull defenders with them.",
       "Fill Cutter: drive hard into the middle lane at an angle easy for the thrower to lead."
     ],
-    "relatedTerms": ["split-stack", "fill-cutter", "over-the-top", "last-back", "clear"],
+    "relatedTerms": [
+      "split-stack",
+      "fill-cutter",
+      "over-the-top",
+      "last-back",
+      "clear"
+    ],
     "diagramUrl": "diagrams/32-fill-1.png",
     "diagrams": [
-      { "label": "32 Fill Action", "url": "diagrams/32-fill-1.png" }
+      {
+        "label": "32 Fill Action",
+        "url": "diagrams/32-fill-1.png"
+      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=1013s",
     "filmExamples": [
-      { "label": "Truck Stop v. PoNY (2022 Final #1)", "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=1013s" },
-      { "label": "Truck Stop v. PoNY (2022 Final #2)", "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=6187s" },
-      { "label": "PuTi v. Red Flag (2022 WUCC)", "url": "https://youtu.be/fX4CDCjGg90?t=2339" }
+      {
+        "label": "Truck Stop v. PoNY (2022 Final #1)",
+        "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=1013s"
+      },
+      {
+        "label": "Truck Stop v. PoNY (2022 Final #2)",
+        "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=6187s"
+      },
+      {
+        "label": "PuTi v. Red Flag (2022 WUCC)",
+        "url": "https://youtu.be/fX4CDCjGg90?t=2339"
+      }
     ]
   },
   {
@@ -171,16 +244,34 @@
       "Space the flood wave cleanly so defenders cannot guard two cutters at once.",
       "Keep eyes on the thrower as you clear—defenders often lose vision during a flood."
     ],
-    "relatedTerms": ["split-stack", "fill-cutter", "over-the-top", "last-back", "shown-space"],
+    "relatedTerms": [
+      "split-stack",
+      "fill-cutter",
+      "over-the-top",
+      "last-back",
+      "shown-space"
+    ],
     "diagramUrl": "diagrams/32-flood-1.png",
     "diagrams": [
-      { "label": "Sidestack Flood", "url": "diagrams/32-flood-1.png" }
+      {
+        "label": "Sidestack Flood",
+        "url": "diagrams/32-flood-1.png"
+      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=SQXx2fxQQx8&t=5764s",
     "filmExamples": [
-      { "label": "Machine v. Ring of Fire (2018 Nationals)", "url": "https://www.youtube.com/watch?v=SQXx2fxQQx8&t=5764s" },
-      { "label": "6ixers v. Brute Squad (2019 Nationals)", "url": "https://vimeo.com/839862956" },
-      { "label": "Truck Stop v. PoNY (2024 College/Pro)", "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=4676s" }
+      {
+        "label": "Machine v. Ring of Fire (2018 Nationals)",
+        "url": "https://www.youtube.com/watch?v=SQXx2fxQQx8&t=5764s"
+      },
+      {
+        "label": "6ixers v. Brute Squad (2019 Nationals)",
+        "url": "https://vimeo.com/839862956"
+      },
+      {
+        "label": "Truck Stop v. PoNY (2024 College/Pro)",
+        "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=4676s"
+      }
     ]
   },
   {
@@ -207,15 +298,29 @@
       "Defenders near the line of scrimmage rarely expect an immediate deep sprint—burst on the first step.",
       "Always leave one clearing cutter ready to fill underneath if the huck is covered."
     ],
-    "relatedTerms": ["split-stack", "fill-cutter", "poach", "huck", "clear"],
+    "relatedTerms": [
+      "split-stack",
+      "fill-cutter",
+      "poach",
+      "clear"
+    ],
     "diagramUrl": "diagrams/reverse-flood-1.png",
     "diagrams": [
-      { "label": "Reverse Flood Base", "url": "diagrams/reverse-flood-1.png" },
-      { "label": "Button Hook Variation", "url": "diagrams/reverse-flood-2.png" }
+      {
+        "label": "Reverse Flood Base",
+        "url": "diagrams/reverse-flood-1.png"
+      },
+      {
+        "label": "Button Hook Variation",
+        "url": "diagrams/reverse-flood-2.png"
+      }
     ],
     "videoUrl": "https://youtu.be/YArKGIFYbI4?t=798",
     "filmExamples": [
-      { "label": "Johnny Bravo v. Truck Stop (2022 Nationals)", "url": "https://youtu.be/YArKGIFYbI4?t=798" }
+      {
+        "label": "Johnny Bravo v. Truck Stop (2022 Nationals)",
+        "url": "https://youtu.be/YArKGIFYbI4?t=798"
+      }
     ]
   },
   {
@@ -243,15 +348,30 @@
       "The Ace acts as a problem-solver—attack soft poached grass without drifting into the Twist lane.",
       "Keep timing sharp so the Twist develops just as the Ace catches or clears."
     ],
-    "relatedTerms": ["ace", "split-stack", "option-cut", "poach", "continuation-cut"],
+    "relatedTerms": [
+      "ace",
+      "split-stack",
+      "option-cut",
+      "poach",
+      "continuation-cut"
+    ],
     "diagramUrl": "diagrams/23-split-ace-1.png",
     "diagrams": [
-      { "label": "23 Split Ace + Wave", "url": "diagrams/23-split-ace-1.png" }
+      {
+        "label": "23 Split Ace + Wave",
+        "url": "diagrams/23-split-ace-1.png"
+      }
     ],
     "videoUrl": "https://youtu.be/hA9UvP5Natc?t=435",
     "filmExamples": [
-      { "label": "Cal Poly SLO v. UNC (2019 Semifinal)", "url": "https://youtu.be/hA9UvP5Natc?t=435" },
-      { "label": "Canada v. Germany (2022 World Games)", "url": "https://youtu.be/9kKzGS6r0wE?list=PLj_ZDJqkcLU8vtLH7E3oe5i5QKlhawIKh&t=2278" }
+      {
+        "label": "Cal Poly SLO v. UNC (2019 Semifinal)",
+        "url": "https://youtu.be/hA9UvP5Natc?t=435"
+      },
+      {
+        "label": "Canada v. Germany (2022 World Games)",
+        "url": "https://youtu.be/9kKzGS6r0wE?list=PLj_ZDJqkcLU8vtLH7E3oe5i5QKlhawIKh&t=2278"
+      }
     ]
   },
   {
@@ -278,15 +398,29 @@
       "Prefer the initial slash toward the break side—it creates cascading continuation angles.",
       "Rail cutters must stay wide so the middle two have room to cross cleanly."
     ],
-    "relatedTerms": ["ho-stack", "rail-cutter", "slash-cut", "butterfly-cut", "continuation-cut"],
+    "relatedTerms": [
+      "rail-cutter",
+      "slash-cut",
+      "butterfly-cut",
+      "continuation-cut"
+    ],
     "diagramUrl": "diagrams/diamond-tornado-1.png",
     "diagrams": [
-      { "label": "Iron (Diamond) Action", "url": "diagrams/diamond-tornado-1.png" }
+      {
+        "label": "Iron (Diamond) Action",
+        "url": "diagrams/diamond-tornado-1.png"
+      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=YArKGIFYbI4&t=1137s",
     "filmExamples": [
-      { "label": "Bravo v. Truck Stop (2022 Nationals)", "url": "https://www.youtube.com/watch?v=YArKGIFYbI4&t=1137s" },
-      { "label": "DC Breeze v. Salt Lake Shred (2024 UFA)", "url": "https://www.youtube.com/watch?v=b34gto0fEGY&t=2589s" }
+      {
+        "label": "Bravo v. Truck Stop (2022 Nationals)",
+        "url": "https://www.youtube.com/watch?v=YArKGIFYbI4&t=1137s"
+      },
+      {
+        "label": "DC Breeze v. Salt Lake Shred (2024 UFA)",
+        "url": "https://www.youtube.com/watch?v=b34gto0fEGY&t=2589s"
+      }
     ]
   },
   {
@@ -315,18 +449,40 @@
       "Attack the break side whenever possible—the break-side rail defender is usually shading last-back deep help.",
       "Cutter 2 must hold depth so they don't clog the Rail Cutter's lane."
     ],
-    "relatedTerms": ["ho-stack", "rail-cutter", "aggressive-uplines", "last-back", "break-throw"],
+    "relatedTerms": [
+      "rail-cutter",
+      "aggressive-uplines",
+      "last-back"
+    ],
     "diagramUrl": "diagrams/fury-1.png",
     "diagrams": [
-      { "label": "Buddy Base", "url": "diagrams/fury-1.png" },
-      { "label": "Rail Deep Counter", "url": "diagrams/fury-2.png" },
-      { "label": "Handler Deep Bait", "url": "diagrams/fury-3.png" }
+      {
+        "label": "Buddy Base",
+        "url": "diagrams/fury-1.png"
+      },
+      {
+        "label": "Rail Deep Counter",
+        "url": "diagrams/fury-2.png"
+      },
+      {
+        "label": "Handler Deep Bait",
+        "url": "diagrams/fury-3.png"
+      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=-G7ptQu4tak&t=304s",
     "filmExamples": [
-      { "label": "Brute Squad v. Fury (2023 Semifinal)", "url": "https://www.youtube.com/watch?v=-G7ptQu4tak&t=304s" },
-      { "label": "Buzz Bullets v. PoNY (2019 US Open)", "url": "https://www.youtube.com/watch?v=8n5wmX73X7w&t=1820s" },
-      { "label": "shame. v. AMP (2022 Club Champs)", "url": "https://www.youtube.com/watch?v=3P5JBjujxcM&t=1236s" }
+      {
+        "label": "Brute Squad v. Fury (2023 Semifinal)",
+        "url": "https://www.youtube.com/watch?v=-G7ptQu4tak&t=304s"
+      },
+      {
+        "label": "Buzz Bullets v. PoNY (2019 US Open)",
+        "url": "https://www.youtube.com/watch?v=8n5wmX73X7w&t=1820s"
+      },
+      {
+        "label": "shame. v. AMP (2022 Club Champs)",
+        "url": "https://www.youtube.com/watch?v=3P5JBjujxcM&t=1236s"
+      }
     ]
   },
   {
@@ -355,17 +511,37 @@
       "Sweep horizontally into open turf—don't drift too close to the thrower.",
       "Handlers: read the lateral catch and burst immediately for power position."
     ],
-    "relatedTerms": ["ho-stack", "rail-cutter", "option-cut", "sweep-cut", "last-back"],
+    "relatedTerms": [
+      "rail-cutter",
+      "option-cut",
+      "sweep-cut",
+      "last-back"
+    ],
     "diagramUrl": "diagrams/horizontal-sweep-1.png",
     "diagrams": [
-      { "label": "Millsap Base", "url": "diagrams/horizontal-sweep-1.png" },
-      { "label": "Reverse Sweep", "url": "diagrams/horizontal-sweep-2.png" },
-      { "label": "Option Cut Read", "url": "diagrams/horizontal-sweep-3.png" }
+      {
+        "label": "Millsap Base",
+        "url": "diagrams/horizontal-sweep-1.png"
+      },
+      {
+        "label": "Reverse Sweep",
+        "url": "diagrams/horizontal-sweep-2.png"
+      },
+      {
+        "label": "Option Cut Read",
+        "url": "diagrams/horizontal-sweep-3.png"
+      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=b34gto0fEGY&t=3742s",
     "filmExamples": [
-      { "label": "DC Breeze v. Salt Lake Shred (2024 UFA)", "url": "https://www.youtube.com/watch?v=b34gto0fEGY&t=3742s" },
-      { "label": "Canada v. Germany (2022 World Games)", "url": "https://www.youtube.com/watch?v=9kKzGS6r0wE&list=PLj_ZDJqkcLU8vtLH7E3oe5i5QKlhawIKh&t=3953s" }
+      {
+        "label": "DC Breeze v. Salt Lake Shred (2024 UFA)",
+        "url": "https://www.youtube.com/watch?v=b34gto0fEGY&t=3742s"
+      },
+      {
+        "label": "Canada v. Germany (2022 World Games)",
+        "url": "https://www.youtube.com/watch?v=9kKzGS6r0wE&list=PLj_ZDJqkcLU8vtLH7E3oe5i5QKlhawIKh&t=3953s"
+      }
     ]
   },
   {
@@ -392,14 +568,26 @@
       "Cutters 3 and 4 should stagger their depth so both sweeping under cuts stay in separate, clean throwing windows.",
       "Cutter 2: sell the deep diagonal cut before planting sharply back under to the right."
     ],
-    "relatedTerms": ["ho-stack", "rail-cutter", "sweep-cut", "slash-cut", "clear", "continuation-cut"],
+    "relatedTerms": [
+      "rail-cutter",
+      "sweep-cut",
+      "slash-cut",
+      "clear",
+      "continuation-cut"
+    ],
     "diagramUrl": "diagrams/boston-1.png",
     "diagrams": [
-      { "label": "Boston Base", "url": "diagrams/boston-1.png" }
+      {
+        "label": "Boston Base",
+        "url": "diagrams/boston-1.png"
+      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=8uw_eDeOQlE&t=5065s",
     "filmExamples": [
-      { "label": "Brute Squad v. Fury (2023 Semifinal)", "url": "https://www.youtube.com/watch?v=8uw_eDeOQlE&t=5065s" }
+      {
+        "label": "Brute Squad v. Fury (2023 Semifinal)",
+        "url": "https://www.youtube.com/watch?v=8uw_eDeOQlE&t=5065s"
+      }
     ]
   },
   {
@@ -428,18 +616,40 @@
       "Cutters 4 and 5 must split cleanly to opposite sides so they never cross into the same throwing lane.",
       "If the defense brackets the back of the stack, overload one bracketing defender."
     ],
-    "relatedTerms": ["vert-stack", "butterfly-cut", "huck", "power-cuts"],
+    "relatedTerms": [
+      "vert-stack",
+      "butterfly-cut",
+      "power-cuts"
+    ],
     "diagramUrl": "diagrams/zipper-1.png",
     "diagrams": [
-      { "label": "Classic Zipper", "url": "diagrams/zipper-1.png" },
-      { "label": "Full Zipper", "url": "diagrams/zipper-2.png" },
-      { "label": "Butterfly Zipper", "url": "diagrams/zipper-3.png" }
+      {
+        "label": "Classic Zipper",
+        "url": "diagrams/zipper-1.png"
+      },
+      {
+        "label": "Full Zipper",
+        "url": "diagrams/zipper-2.png"
+      },
+      {
+        "label": "Butterfly Zipper",
+        "url": "diagrams/zipper-3.png"
+      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=5623s",
     "filmExamples": [
-      { "label": "Truck Stop v. PoNY (2022 Club Final)", "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=5623s" },
-      { "label": "Machine v. PoNY (2019 Semifinal)", "url": "https://www.youtube.com/watch?v=k6LRV8zBA78&t=4913s" },
-      { "label": "shame. v. AMP (2022 Club Champs)", "url": "https://www.youtube.com/watch?v=3P5JBjujxcM&t=1454s" }
+      {
+        "label": "Truck Stop v. PoNY (2022 Club Final)",
+        "url": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=5623s"
+      },
+      {
+        "label": "Machine v. PoNY (2019 Semifinal)",
+        "url": "https://www.youtube.com/watch?v=k6LRV8zBA78&t=4913s"
+      },
+      {
+        "label": "shame. v. AMP (2022 Club Champs)",
+        "url": "https://www.youtube.com/watch?v=3P5JBjujxcM&t=1454s"
+      }
     ]
   },
   {
@@ -464,18 +674,42 @@
       "Run off every single throw immediately—standing still kills a Dominator.",
       "Downfield players: stay out of the Dominator space until called upon or a shot goes deep."
     ],
-    "relatedTerms": ["tos-gos-tad-bad", "strike-cut", "dump", "aggressive-uplines", "endzone-concept"],
+    "relatedTerms": [
+      "tos-gos-tad-bad",
+      "strike-cut",
+      "dump",
+      "aggressive-uplines",
+      "endzone-concept"
+    ],
     "diagramUrl": "diagrams/dominator-1.png",
     "diagrams": [
-      { "label": "Triangle Setup", "url": "diagrams/dominator-1.png" },
-      { "label": "TOS GOS Motion", "url": "diagrams/dominator-2.png" },
-      { "label": "TAD BAD Reset", "url": "diagrams/dominator-3.png" },
-      { "label": "Endzone Finish", "url": "diagrams/dominator-4.png" }
+      {
+        "label": "Triangle Setup",
+        "url": "diagrams/dominator-1.png"
+      },
+      {
+        "label": "TOS GOS Motion",
+        "url": "diagrams/dominator-2.png"
+      },
+      {
+        "label": "TAD BAD Reset",
+        "url": "diagrams/dominator-3.png"
+      },
+      {
+        "label": "Endzone Finish",
+        "url": "diagrams/dominator-4.png"
+      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=gBZfep7aSMk&t=2784s",
     "filmExamples": [
-      { "label": "Ring of Fire v. Doublewide (2019 Semi)", "url": "https://www.youtube.com/watch?v=gBZfep7aSMk&t=2784s" },
-      { "label": "AMP v. Drag'n (2022 Mixed Semi)", "url": "https://www.youtube.com/watch?v=8eD3u6KiRsY&t=2454s" }
+      {
+        "label": "Ring of Fire v. Doublewide (2019 Semi)",
+        "url": "https://www.youtube.com/watch?v=gBZfep7aSMk&t=2784s"
+      },
+      {
+        "label": "AMP v. Drag'n (2022 Mixed Semi)",
+        "url": "https://www.youtube.com/watch?v=8eD3u6KiRsY&t=2454s"
+      }
     ]
   }
 ]

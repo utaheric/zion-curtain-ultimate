@@ -12,8 +12,7 @@
     "onFieldTip": "As the Ace, stay alert to slash into soft middle space between handlers and isolated cutters when lanes get poached.",
     "relatedTerms": [
       "split-stack",
-      "fill-cutter",
-      "handler"
+      "fill-cutter"
     ],
     "videoUrl": ""
   },
@@ -47,8 +46,6 @@
     "definition": "Sideline calls telling the mark which throwing lane to protect more tightly: 'around' warns against the wide around break, while 'inside' warns against the inside-out lane.",
     "onFieldTip": "Listen to your sideline—they can see where the cutters are moving behind your back.",
     "relatedTerms": [
-      "mark",
-      "break-throw",
       "inside-out",
       "flat-mark"
     ],
@@ -91,24 +88,6 @@
     "videoUrl": ""
   },
   {
-    "id": "backhand",
-    "term": "Backhand",
-    "aliases": [
-      "BH"
-    ],
-    "category": "Throws",
-    "level": "Beginner",
-    "definition": "The classic frisbee throw where your throwing arm reaches across your body and releases forward with a wrist snap.",
-    "onFieldTip": "Step cleanly across with your pivot foot and follow through toward your target so the disc stays flat.",
-    "relatedTerms": [
-      "flick",
-      "inside-out",
-      "outside-in",
-      "break-throw"
-    ],
-    "videoUrl": ""
-  },
-  {
     "id": "backing-and-fronting",
     "term": "Backing & Fronting",
     "aliases": [
@@ -123,22 +102,6 @@
       "back-pocket",
       "front-pocket",
       "last-back"
-    ],
-    "videoUrl": ""
-  },
-  {
-    "id": "bid",
-    "term": "Bid",
-    "aliases": [
-      "Diving Play"
-    ],
-    "category": "Spirit & Culture",
-    "level": "Beginner",
-    "definition": "An all-out effort—often jumping or diving—to catch a tough pass or block the opponent's disc.",
-    "onFieldTip": "Always check the space ahead of you before diving so you never collide with another player's legs.",
-    "relatedTerms": [
-      "layout",
-      "spirit-of-the-game"
     ],
     "videoUrl": ""
   },
@@ -162,42 +125,6 @@
     "videoUrl": ""
   },
   {
-    "id": "break-throw",
-    "term": "Break Throw",
-    "aliases": [
-      "Break",
-      "Around",
-      "Inside"
-    ],
-    "category": "Throws",
-    "level": "Intermediate",
-    "definition": "Any pass thrown past the marker to the closed (break) side of the field where the defense is trying to stop you from throwing.",
-    "onFieldTip": "Use a big fake to the open side to move the mark's feet, then step out wide and snap the break throw.",
-    "relatedTerms": [
-      "force",
-      "mark",
-      "inside-out",
-      "swing"
-    ],
-    "videoUrl": ""
-  },
-  {
-    "id": "brick",
-    "term": "Brick",
-    "aliases": [
-      "Brick Mark"
-    ],
-    "category": "Rules & Calls",
-    "level": "Beginner",
-    "definition": "When a pull lands out of bounds without touching the playing field, the offense can call 'brick' and start play at the brick mark (20 yards in front of their endzone).",
-    "onFieldTip": "Signal 'brick' by raising one hand straight above your head before picking up the disc.",
-    "relatedTerms": [
-      "pull",
-      "check-feet"
-    ],
-    "videoUrl": ""
-  },
-  {
     "id": "bump",
     "term": "Bump",
     "aliases": [
@@ -210,8 +137,7 @@
     "relatedTerms": [
       "dump",
       "swing",
-      "hitch",
-      "handler"
+      "hitch"
     ],
     "videoUrl": ""
   },
@@ -250,22 +176,6 @@
     "videoUrl": ""
   },
   {
-    "id": "callahan",
-    "term": "Callahan",
-    "aliases": [
-      "Pick-Six"
-    ],
-    "category": "Rules & Calls",
-    "level": "Beginner",
-    "definition": "When a defender intercepts an opponent's pass inside the endzone they are attacking—scoring an instant point for the defense.",
-    "onFieldTip": "Never throw a lazy floaty pass near your own endzone line when defenders are lurking in the lanes.",
-    "relatedTerms": [
-      "endzone-concept",
-      "poach"
-    ],
-    "videoUrl": ""
-  },
-  {
     "id": "cfos",
     "term": "CFOS",
     "aliases": [
@@ -279,22 +189,6 @@
       "shrimp-in-motion",
       "clear",
       "continuation-cut"
-    ],
-    "videoUrl": ""
-  },
-  {
-    "id": "check-feet",
-    "term": "Check Feet",
-    "aliases": [
-      "In or Out"
-    ],
-    "category": "Rules & Calls",
-    "level": "Beginner",
-    "definition": "Asking players or sideline observers whether a receiver's first point of contact landed inside the field or endzone line for a legal catch or goal.",
-    "onFieldTip": "Drag your toes on sideline catches so your first ground contact is clearly inside the line.",
-    "relatedTerms": [
-      "contest",
-      "foul"
     ],
     "videoUrl": ""
   },
@@ -330,7 +224,6 @@
     "definition": "A play-call modifier (like '10 Orange' or '20 Purple') that flips the direction of a set play, triggering break-side cuts instead of open-side cuts.",
     "onFieldTip": "When you hear any color name in the huddle, flip the play in your head and prepare to attack the break side.",
     "relatedTerms": [
-      "break-throw",
       "wide-cut",
       "slash-cut"
     ],
@@ -346,11 +239,7 @@
     "level": "Beginner",
     "definition": "When a player disagrees with a foul, strip, or violation call made against them; the disc goes back to the previous thrower and the stall count resets or adjusts by rule.",
     "onFieldTip": "Stay calm, explain clearly what you saw in one sentence, and say 'contest' respectfully if you truly disagree.",
-    "relatedTerms": [
-      "foul",
-      "strip",
-      "spirit-of-the-game"
-    ],
+    "relatedTerms": [],
     "videoUrl": ""
   },
   {
@@ -418,7 +307,6 @@
     "onFieldTip": "Keep the cup tight—about an arm's length between each defender—and move together as a single unit on every swing.",
     "relatedTerms": [
       "zone",
-      "mark",
       "defensive-sag"
     ],
     "videoUrl": ""
@@ -434,9 +322,7 @@
     "definition": "An offensive player positioned downfield who makes sharp under and deep cuts to gain yards and score in the endzone.",
     "onFieldTip": "Always sell a hard fake in the opposite direction before planting and sprinting into your real cut.",
     "relatedTerms": [
-      "handler",
       "vert-stack",
-      "ho-stack",
       "power-cuts"
     ],
     "videoUrl": ""
@@ -471,7 +357,6 @@
     "definition": "Our team offensive tempo rule: look downfield immediately, and if nothing opens by stall 4 or 5, move the disc to a reset to keep the defense scrambling.",
     "onFieldTip": "By stall 3, your eyes should already be shifting from downfield cutters to your reset handler.",
     "relatedTerms": [
-      "stall-count",
       "dump-driven-reset",
       "continuation-cut"
     ],
@@ -525,7 +410,6 @@
     "definition": "Our endzone system dividing the team into Blue players (handlers moving laterally) and Green players (scorers attacking the endzone). Next cut comes from whichever zone catches the disc.",
     "onFieldTip": "If a Blue handler catches it, the next cut comes from the handler line; if a Green scorer catches it outside the line, a scorer attacks.",
     "relatedTerms": [
-      "handler",
       "cutter",
       "yo-yo"
     ],
@@ -613,28 +497,8 @@
     "definition": "A mark instruction telling the marker to stand directly in front of the thrower to take away all upfield throws while allowing lateral or backward swings.",
     "onFieldTip": "Call 'Flat!' at high stall counts or on the goal line so the thrower cannot punch a forward pass.",
     "relatedTerms": [
-      "mark",
       "force",
       "around-and-inside"
-    ],
-    "videoUrl": ""
-  },
-  {
-    "id": "flick",
-    "term": "Flick",
-    "aliases": [
-      "Forehand",
-      "Sidearm"
-    ],
-    "category": "Throws",
-    "level": "Beginner",
-    "definition": "A fundamental throw released from the open side of your body using a quick wrist snap, like skipping a stone across water.",
-    "onFieldTip": "Keep your elbow near your hip, lead with the edge slightly tilted, and snap your middle finger against the inside rim.",
-    "relatedTerms": [
-      "backhand",
-      "inside-out",
-      "outside-in",
-      "force"
     ],
     "videoUrl": ""
   },
@@ -652,8 +516,6 @@
     "definition": "The side of the field the defense allows the thrower to throw toward (usually Force Flick or Force Backhand) while blocking throws to the opposite break side.",
     "onFieldTip": "Stand at a 45-degree angle on the break side of the thrower—never give up the break side cleanly!",
     "relatedTerms": [
-      "mark",
-      "break-throw",
       "force-middle",
       "around-and-inside"
     ],
@@ -679,26 +541,6 @@
     "videoUrl": ""
   },
   {
-    "id": "foul",
-    "term": "Foul",
-    "aliases": [
-      "Receiving Foul",
-      "Throwing Foul",
-      "Blocking Foul"
-    ],
-    "category": "Rules & Calls",
-    "level": "Beginner",
-    "definition": "Non-incidental physical contact between opposing players that affects the play or interferes with a throw or catch.",
-    "onFieldTip": "Ultimate is non-contact—if contact happened, call 'foul' loudly right away and stop play to resolve it calmly.",
-    "relatedTerms": [
-      "contest",
-      "strip",
-      "pick",
-      "spirit-of-the-game"
-    ],
-    "videoUrl": ""
-  },
-  {
     "id": "front-pocket",
     "term": "Front Pocket",
     "aliases": [
@@ -713,43 +555,6 @@
       "over-the-top",
       "lock",
       "backing-and-fronting"
-    ],
-    "videoUrl": ""
-  },
-  {
-    "id": "hammer",
-    "term": "Hammer",
-    "aliases": [
-      "Overhead"
-    ],
-    "category": "Throws",
-    "level": "Intermediate",
-    "definition": "An upside-down overhead throw released with a flick grip that arcs high over defenders and drops into open break-side or endzone space.",
-    "onFieldTip": "Release it high above your shoulder with plenty of tilt so it flattens out softly at your receiver's chest.",
-    "relatedTerms": [
-      "scoober",
-      "flick",
-      "break-throw"
-    ],
-    "videoUrl": ""
-  },
-  {
-    "id": "handler",
-    "term": "Handler",
-    "aliases": [
-      "Thrower",
-      "Reset"
-    ],
-    "category": "Offense & Cuts",
-    "level": "Beginner",
-    "definition": "An offensive player who stays near the disc to move it safely with swings, dumps, and break throws, and directs the offense.",
-    "onFieldTip": "As an off-handler, stay ready to cut for a reset or swing every time the disc pauses for more than two counts.",
-    "relatedTerms": [
-      "cutter",
-      "dump",
-      "swing",
-      "hitch",
-      "reset-box"
     ],
     "videoUrl": ""
   },
@@ -783,30 +588,7 @@
     "relatedTerms": [
       "bump",
       "swing",
-      "defensive-sag",
-      "handler"
-    ],
-    "videoUrl": ""
-  },
-  {
-    "id": "ho-stack",
-    "term": "Ho Stack",
-    "aliases": [
-      "Horizontal Stack",
-      "H-Stack",
-      "Figure 8",
-      "Pistons",
-      "Egg Beaters"
-    ],
-    "category": "Formations & Strategy",
-    "level": "Beginner",
-    "definition": "An offensive formation with four cutters lined up horizontally 12–15 yards downfield and three handlers behind, opening wide lanes for everyone to cut under and deep. Common flows include Figure 8, Pistons, and Egg Beaters.",
-    "onFieldTip": "Keep your horizontal spacing wide (about 10 yards apart) so two cutters never run into the same lane.",
-    "relatedTerms": [
-      "vert-stack",
-      "split-stack",
-      "cutter",
-      "handler"
+      "defensive-sag"
     ],
     "videoUrl": ""
   },
@@ -821,27 +603,7 @@
     "definition": "A deep cut starting from the back of the stack toward the break-side endzone, calling for a big around huck.",
     "onFieldTip": "Give a clear step to the open side first, then sprint hard across to the break-side back cone.",
     "relatedTerms": [
-      "huck",
-      "break-throw",
       "vert-stack"
-    ],
-    "videoUrl": ""
-  },
-  {
-    "id": "huck",
-    "term": "Huck",
-    "aliases": [
-      "Deep Shot",
-      "Bomb"
-    ],
-    "category": "Throws",
-    "level": "Beginner",
-    "definition": "A long, high-power pass thrown deep downfield toward a sprinting receiver—often into or near the endzone.",
-    "onFieldTip": "Throw out in front of your cutter into open turf so they can run onto the disc at full speed.",
-    "relatedTerms": [
-      "house-cut",
-      "power-cuts",
-      "yo-yo"
     ],
     "videoUrl": ""
   },
@@ -857,8 +619,7 @@
     "onFieldTip": "Yell 'I'm in it!' as you step toward the reset box so the other handler stays clear.",
     "relatedTerms": [
       "dump-driven-reset",
-      "reset-box",
-      "handler"
+      "reset-box"
     ],
     "videoUrl": ""
   },
@@ -873,10 +634,7 @@
     "definition": "A throw tilted downward on the release side so it curves from the inside edge out across the field—great for threading tight lanes past a mark.",
     "onFieldTip": "Drop the outside edge slightly and snap hard with plenty of spin so the disc doesn't turn over early.",
     "relatedTerms": [
-      "outside-in",
-      "flick",
-      "backhand",
-      "break-throw"
+      "outside-in"
     ],
     "videoUrl": ""
   },
@@ -898,22 +656,6 @@
     "videoUrl": ""
   },
   {
-    "id": "layout",
-    "term": "Layout",
-    "aliases": [
-      "Horizontal Dive"
-    ],
-    "category": "Spirit & Culture",
-    "level": "Intermediate",
-    "definition": "Diving horizontally through the air with your body parallel to the turf to make an extraordinary catch or defensive block.",
-    "onFieldTip": "Extend your arms out flat and land smoothly on your chest and stomach—never stick straight hands into the ground.",
-    "relatedTerms": [
-      "bid",
-      "spirit-of-the-game"
-    ],
-    "videoUrl": ""
-  },
-  {
     "id": "left-hand-right-hand",
     "term": "Left Hand / Right Hand",
     "aliases": [
@@ -925,7 +667,6 @@
     "onFieldTip": "Shout 'Left hand!' or 'Right hand!' clearly so the mark can lean toward the dump lane at high stall.",
     "relatedTerms": [
       "around-and-inside",
-      "mark",
       "flat-mark"
     ],
     "videoUrl": ""
@@ -948,24 +689,6 @@
     "videoUrl": ""
   },
   {
-    "id": "mark",
-    "term": "Mark",
-    "aliases": [
-      "Marker"
-    ],
-    "category": "Defense",
-    "level": "Beginner",
-    "definition": "The single defender guarding the player holding the disc, responsible for setting the force, blocking break throws, and counting the stall aloud.",
-    "onFieldTip": "Keep an active athletic stance—arms out wide, knees bent, and stay one disc-diameter back so you don't foul.",
-    "relatedTerms": [
-      "force",
-      "stall-count",
-      "break-throw",
-      "flat-mark"
-    ],
-    "videoUrl": ""
-  },
-  {
     "id": "option-cut",
     "term": "Option Cut",
     "aliases": [
@@ -977,7 +700,6 @@
     "onFieldTip": "Read your defender’s hips—if they back you, snap hard under; if they crowd underneath, burn them deep.",
     "relatedTerms": [
       "cutter",
-      "ho-stack",
       "split-stack"
     ],
     "videoUrl": ""
@@ -1012,8 +734,6 @@
     "onFieldTip": "Use an outside-in curve when throwing wide around the mark or leading a receiver toward the sideline.",
     "relatedTerms": [
       "inside-out",
-      "flick",
-      "backhand",
       "swing"
     ],
     "videoUrl": ""
@@ -1047,7 +767,6 @@
     "definition": "When a defender is blocked from chasing their matchup because another player gets in their path; the defender yells 'Pick!' to stop play and catch up.",
     "onFieldTip": "You can only call a pick if you were actually guarding your person closely (within about 10 feet) and trying to follow them.",
     "relatedTerms": [
-      "foul",
       "switch",
       "vert-stack"
     ],
@@ -1142,23 +861,6 @@
     "videoUrl": ""
   },
   {
-    "id": "pull",
-    "term": "Pull",
-    "aliases": [
-      "Kickoff"
-    ],
-    "category": "Throws",
-    "level": "Beginner",
-    "definition": "The long opening throw from one endzone to the other that begins every point in Ultimate, just like a kickoff.",
-    "onFieldTip": "Aim high with plenty of hangtime so your defense can sprint downfield and trap the offense before they get moving.",
-    "relatedTerms": [
-      "brick",
-      "defensive-sag",
-      "stack-movements"
-    ],
-    "videoUrl": ""
-  },
-  {
     "id": "rail-cutter",
     "term": "Rail Cutter",
     "aliases": [
@@ -1170,7 +872,6 @@
     "definition": "A cutter in a Horizontal Stack who lines up near either sideline (the outer rails).",
     "onFieldTip": "Hold your width near the sideline until it is your turn to attack so the middle lanes stay uncluttered.",
     "relatedTerms": [
-      "ho-stack",
       "attack-the-edges",
       "last-back"
     ],
@@ -1211,23 +912,6 @@
       "reset-box",
       "positive-reset-position",
       "force"
-    ],
-    "videoUrl": ""
-  },
-  {
-    "id": "scoober",
-    "term": "Scoober",
-    "aliases": [
-      "Upside-Down Flick"
-    ],
-    "category": "Throws",
-    "level": "Advanced",
-    "definition": "A short, quick upside-down throw released from the backhand side using a flick grip to pop over a cup or hit a tight break-side window.",
-    "onFieldTip": "Keep your wrist relaxed and snap quickly—great for popping the disc right over a defender's head in the endzone.",
-    "relatedTerms": [
-      "hammer",
-      "flick",
-      "zone"
     ],
     "videoUrl": ""
   },
@@ -1352,39 +1036,6 @@
     "videoUrl": ""
   },
   {
-    "id": "spirit-circle",
-    "term": "Spirit Circle",
-    "aliases": [
-      "Post-Game Circle"
-    ],
-    "category": "Spirit & Culture",
-    "level": "Beginner",
-    "definition": "A post-game tradition where both teams mix together in one circle to celebrate great plays, give shout-outs, and reflect on Spirit of the Game.",
-    "onFieldTip": "Shout out specific moments where an opponent showed great hustle, fairness, or sportsmanship.",
-    "relatedTerms": [
-      "spirit-of-the-game"
-    ],
-    "videoUrl": ""
-  },
-  {
-    "id": "spirit-of-the-game",
-    "term": "Spirit of the Game",
-    "aliases": [
-      "SOTG",
-      "Spirit"
-    ],
-    "category": "Spirit & Culture",
-    "level": "Beginner",
-    "definition": "The foundational rule of Ultimate: because players self-officiate without referees, everyone is responsible for fair play, knowing the rules, avoiding dangerous contact, and respecting opponents.",
-    "onFieldTip": "Play hard, compete fiercely, and treat every opponent and call with honesty and respect.",
-    "relatedTerms": [
-      "contest",
-      "foul",
-      "spirit-circle"
-    ],
-    "videoUrl": ""
-  },
-  {
     "id": "split-stack",
     "term": "Split Stack",
     "aliases": [
@@ -1397,7 +1048,6 @@
     "onFieldTip": "Keep the middle lane completely empty until the isolated cutter makes their move.",
     "relatedTerms": [
       "vert-stack",
-      "ho-stack",
       "attack-the-edges"
     ],
     "videoUrl": ""
@@ -1422,24 +1072,6 @@
     "videoUrl": ""
   },
   {
-    "id": "stall-count",
-    "term": "Stall Count",
-    "aliases": [
-      "Stall",
-      "Stalling"
-    ],
-    "category": "Rules & Calls",
-    "level": "Beginner",
-    "definition": "The marker's loud 1-to-10 second count ('Stalling one, two...'). If the marker reaches 'ten' before the thrower releases the disc, it is a stall turnover.",
-    "onFieldTip": "Count evenly at one-second intervals ('stalling one, two...')—never rush a fast count, and reset the disc cleanly by stall 5.",
-    "relatedTerms": [
-      "mark",
-      "disc-moves-in-5",
-      "travel"
-    ],
-    "videoUrl": ""
-  },
-  {
     "id": "strike-cut",
     "term": "Strike Cut",
     "aliases": [
@@ -1454,23 +1086,6 @@
       "swing",
       "dump",
       "force-middle"
-    ],
-    "videoUrl": ""
-  },
-  {
-    "id": "strip",
-    "term": "Strip",
-    "aliases": [
-      "Strip Call"
-    ],
-    "category": "Rules & Calls",
-    "level": "Beginner",
-    "definition": "A defensive foul call when a defender knocks or pulls the disc out of a receiver's hands after the receiver has already secured control of the catch.",
-    "onFieldTip": "If you knock the disc out before they stop its spin, it's a clean D; if they already caught it, they keep possession.",
-    "relatedTerms": [
-      "foul",
-      "contest",
-      "spirit-of-the-game"
     ],
     "videoUrl": ""
   },
@@ -1559,7 +1174,6 @@
     "definition": "The core Dominator weave principle: throw open side, go open side (TOS GOS) and throw a dump, become a dump (TAD BAD) to keep defenders chasing.",
     "onFieldTip": "Never admire your pass in a dominator weave—sprint into your next spot the instant the disc leaves your hand.",
     "relatedTerms": [
-      "handler",
       "dump",
       "strike-cut",
       "endzone-concept"
@@ -1576,10 +1190,7 @@
     "level": "Beginner",
     "definition": "A violation called when the thrower slides or lifts their pivot foot before releasing the disc, or fails to slow down smoothly after catching on the run.",
     "onFieldTip": "Plant one pivot foot firmly on the turf before winding up for a big huck or break throw.",
-    "relatedTerms": [
-      "stall-count",
-      "mark"
-    ],
+    "relatedTerms": [],
     "videoUrl": ""
   },
   {
@@ -1594,7 +1205,6 @@
     "definition": "The final tie-breaker point of a game when both teams are one goal away from winning—whoever scores wins the game.",
     "onFieldTip": "Take a deep breath, trust your teammates, and play clean fundamentals—don't force risky throws!",
     "relatedTerms": [
-      "spirit-of-the-game",
       "disc-moves-in-5"
     ],
     "videoUrl": ""
@@ -1626,7 +1236,6 @@
     "definition": "A classic offensive formation where five cutters line up in a single vertical line down the middle of the field, leaving wide open-side and break-side lanes for cuts.",
     "onFieldTip": "Keep the stack straight and about 3–5 yards apart so lanes stay wide open on both sides.",
     "relatedTerms": [
-      "ho-stack",
       "split-stack",
       "stack-movements",
       "clear"
@@ -1678,7 +1287,6 @@
     "definition": "A call made by a trailing teammate when a cutter catches a huck just outside the endzone ('warning track'), asking for an immediate quick dish back into space to score.",
     "onFieldTip": "If you catch a deep huck inches short of the goal line and hear 'Yo-yo!', dish it right away to your trailing cutter instead of forcing a throw into a crowded endzone.",
     "relatedTerms": [
-      "huck",
       "endzone-concept",
       "continuation-cut"
     ],
