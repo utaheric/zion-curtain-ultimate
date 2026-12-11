@@ -773,23 +773,10 @@
           "id": "sweeps",
           "label": "3. Sweeps",
           "t": 1.0,
-          "note": "Handler 2 leads Cutter c into the left-under window while Cutter d layers underneath behind c for a second-wave continuation.",
-          "mirrorNote": "Handler 2 leads Cutter b into the right-under window while Cutter a layers underneath behind b for a second-wave continuation."
+          "note": "Cutter c sweeps into the open left-under window while Cutter d layers underneath behind c as a staggered second-wave option.",
+          "mirrorNote": "Cutter b sweeps into the open right-under window while Cutter a layers underneath behind b as a staggered second-wave option."
         }
       ],
-      "discThrow": {
-        "from": [
-          186,
-          604
-        ],
-        "to": [
-          148,
-          462
-        ],
-        "startAt": 0.7,
-        "endAt": 0.96,
-        "arc": 14
-      },
       "shifts": [
         {
           "id": "base-center",
