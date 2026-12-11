@@ -546,12 +546,12 @@
   },
   {
     "id": "boston",
-    "name": "Boston",
+    "name": "Boston / Coston",
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Intermediate",
-    "summary": "A coordinated Horizontal Stack play where left rail cutter a clears deep, cutter b runs a deep-and-under peak cut to the right, and cutters c and d layer sweeping under cuts across to the left.",
-    "setupHistory": "Horizontal Stack with 3 Handlers (1, 2, 3) and 4 Cutters (a, b, c, d). Named team Ho Stack play designed to flood the underneath lanes in waves while stretching deep.",
+    "summary": "A coordinated Horizontal Stack play where left rail cutter a clears deep, cutter b runs a deep-and-under peak cut to the right, and cutters c and d layer sweeping under cuts across to the left (call 'Coston' to flip sides).",
+    "setupHistory": "Horizontal Stack with 3 Handlers (1, 2, 3) and 4 Cutters (a, b, c, d). Named team Ho Stack play designed to flood the underneath lanes in waves while stretching deep; Coston mirrors the entire action to the opposite side.",
     "steps": [
       "Align three handlers evenly across the backfield (1, 2, 3) and four cutters spaced horizontally downfield (a, b, c, d).",
       "Left Rail Cutter (a) explodes straight deep up the left sideline to clear space and pull deep help.",
@@ -563,10 +563,13 @@
       "Against tight matchup defense when you want layered horizontal under cuts paired with deep sideline pressure.",
       "When defenders overplay the first under cut, opening up Cutter d's deeper sweep or Cutter b's cutback."
     ],
+    "variations": [
+      "Coston (Flipped): Mirror the play across the field—Right Rail Cutter (d) clears straight deep up the right sideline, Cutter c runs the deep-left peak cutback, Cutter b sweeps diagonally under to the right, and Left Rail Cutter (a) layers the deeper sweep underneath to the right."
+    ],
     "coachingKeys": [
-      "Cutter a must sprint hard straight up the rail so their defender cannot poach into the left under lane.",
-      "Cutters c and d should stagger their depth so both sweeping under cuts stay in separate, clean throwing windows.",
-      "Cutter b: sell the deep diagonal cut before planting sharply back under to the right."
+      "Cutter a (or d in Coston) must sprint hard straight up the rail so their defender cannot poach into the vacated under lane.",
+      "The two sweeping cutters (c and d in Boston; b and a in Coston) should stagger their depth so both under cuts stay in separate, clean throwing windows.",
+      "The peak cutter (b in Boston; c in Coston): sell the deep diagonal cut before planting sharply back under."
     ],
     "relatedTerms": [
       "rail-cutter",
@@ -580,6 +583,10 @@
       {
         "label": "Boston Base",
         "url": "diagrams/boston-1.png"
+      },
+      {
+        "label": "Coston (Flipped)",
+        "url": "diagrams/boston-2.png"
       }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=8uw_eDeOQlE&t=5065s",
