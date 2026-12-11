@@ -6618,81 +6618,121 @@
           "id": "setup",
           "label": "Setup",
           "t": 0,
-          "note": "Disc swung to Handler 1 on the left rail to shift the mark; Cutters a & b are coiled to clear out first for Cutter c.",
-          "mirrorNote": "Flipped Jet Sweep: disc swung to Handler 3 on the right rail; Cutters d & c are coiled to clear out first for Cutter b."
+          "note": "Disc starts in the middle with Handler 2; Cutters a & b are coiled to sweep right as 2 swings the disc to Handler 1.",
+          "mirrorNote": "Flipped Jet Sweep: disc starts in the middle with Handler 2; Cutters d & c are coiled to sweep left as 2 swings the disc to Handler 3."
         },
         {
           "id": "ab-clear",
-          "label": "1. a & b Clear",
-          "mirrorLabel": "1. d & c Clear",
-          "t": 0.46,
-          "note": "Cutters a and b move first—a jets horizontally across underneath to the right while b drops mid-under, pulling Da & Db right to empty the entire left side for Cutter c!",
-          "mirrorNote": "Cutters d and c move first—d jets horizontally across underneath to the left while c drops mid-under, pulling Dd & Dc left to empty the entire right side for Cutter b!"
+          "label": "1. Swing + a & b",
+          "mirrorLabel": "1. Swing + d & c",
+          "t": 0.44,
+          "note": "Handler 2 swings the disc left to Handler 1 right as Cutters a and b sweep across underneath to the right—emptying the entire left side for Cutter c!",
+          "mirrorNote": "Handler 2 swings the disc right to Handler 3 right as Cutters d and c sweep across underneath to the left—emptying the entire right side for Cutter b!"
         },
         {
           "id": "c-slash",
           "label": "2. c Slashes Left",
           "mirrorLabel": "2. b Slashes Right",
           "t": 0.74,
-          "note": "With the left half completely vacated by a and b, Cutter c slashes horizontally left behind the stack to widen Dc toward the empty rail.",
-          "mirrorNote": "With the right half completely vacated by d and c, Cutter b slashes horizontally right behind the stack to widen Db toward the empty rail."
+          "note": "With Handler 1 holding the disc and the left half vacated by a & b, Cutter c slashes horizontally left behind the stack toward the empty rail.",
+          "mirrorNote": "With Handler 3 holding the disc and the right half vacated by d & c, Cutter b slashes horizontally right behind the stack toward the empty rail."
         },
         {
           "id": "c-deep",
           "label": "3. c Deep Rail",
           "mirrorLabel": "3. b Deep Rail",
           "t": 1.0,
-          "note": "Cutter c plants on the empty left sideline and explodes straight deep up the open rail with zero traffic!",
-          "mirrorNote": "Cutter b plants on the empty right sideline and explodes straight deep up the open rail with zero traffic!"
+          "note": "Cutter c plants on the empty left sideline and explodes straight deep up the open rail with Handler 1 poised to launch!",
+          "mirrorNote": "Cutter b plants on the empty right sideline and explodes straight deep up the open rail with Handler 3 poised to launch!"
         }
       ],
       "shifts": [
         {
           "id": "base",
-          "label": "Base · Disc on 1",
-          "mirrorLabel": "Base · Disc on 3",
-          "note": "Post-swing Jet Sweep look (Disc on 1). Press Play to watch a & b clear out first for c's deep butterfly, or tap Pre-Swing / Swing → 3 to shift defense.",
-          "mirrorNote": "Flipped Jet Sweep look (Disc on 3). Press Play to watch d & c clear out first for b's deep butterfly, or tap Pre-Swing / Swing → 1 to shift defense.",
-          "discHolderId": "1",
-          "discSide": "right",
+          "label": "Base · Disc on 2",
+          "mirrorLabel": "Base · Disc on 2",
+          "note": "Disc starts in the middle with Handler 2. Press Play to watch 2 swing to 1 as a & b clear out for c's deep butterfly, or tap Swing buttons to inspect defensive shifts.",
+          "mirrorNote": "Flipped Jet Sweep: disc starts in the middle with Handler 2. Press Play to watch 2 swing to 3 as d & c clear out for b's deep butterfly.",
+          "discHolderId": "2",
+          "discSide": "left",
           "defenders": [
             {
-              "id": "d1",
-              "label": "Mark (D1)",
-              "mirrorLabel": "Mark (D3)",
-              "x": 76,
-              "y": 562,
-              "facing": 48,
-              "length": 38,
+              "id": "mark",
+              "label": "Mark (D2)",
+              "mirrorLabel": "Mark (D2)",
+              "x": 190,
+              "y": 566,
+              "facing": 42,
+              "length": 36,
               "showFieldLabel": true,
               "fieldLabelOffset": [
-                38,
+                -28,
                 -14
               ],
-              "role": "Mark on 1: Close quickly off the swing and take away the straight left-rail huck to Cutter c's butterfly.",
-              "mirrorRole": "Mark on 3: Close quickly off the swing and take away the straight right-rail huck to Cutter b's butterfly."
+              "role": "Force-Flick Mark (on 2): Try to take away the easy break swing to Handler 1—once the swing gets off, drop cleanly to guard the center reset.",
+              "mirrorRole": "Force-Backhand Mark (on 2): Try to take away the easy break swing to Handler 3—once the swing gets off, drop cleanly to guard the center reset.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    190,
+                    566
+                  ],
+                  [
+                    198,
+                    565
+                  ],
+                  [
+                    206,
+                    564
+                  ]
+                ],
+                "startAt": 0.16,
+                "endAt": 0.44,
+                "endFacing": 76
+              }
             },
             {
-              "id": "mark",
-              "label": "D2",
-              "mirrorLabel": "D2",
-              "x": 204,
+              "id": "d1",
+              "label": "D1",
+              "mirrorLabel": "D3",
+              "x": 110,
               "y": 564,
-              "facing": 76,
-              "length": 34,
-              "role": "Center Handler D (on 2): Drop off the mark cleanly to contest the give-and-go back to Handler 2.",
-              "mirrorRole": "Center Handler D (on 2): Drop off the mark cleanly to contest the give-and-go back to Handler 2."
+              "facing": 64,
+              "length": 36,
+              "role": "Break Handler D (on 1): Shade the swing lane—the instant Handler 2 releases to 1, close fast to become the new mark and deny the straight left-rail huck to c!",
+              "mirrorRole": "Break Handler D (on 3): Shade the swing lane—the instant Handler 2 releases to 3, close fast to become the new mark and deny the straight right-rail huck to b!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    110,
+                    564
+                  ],
+                  [
+                    92,
+                    562
+                  ],
+                  [
+                    76,
+                    562
+                  ]
+                ],
+                "startAt": 0.14,
+                "endAt": 0.42,
+                "endFacing": 48
+              }
             },
             {
               "id": "d3",
               "label": "D3",
               "mirrorLabel": "D1",
-              "x": 324,
+              "x": 328,
               "y": 560,
-              "facing": 106,
+              "facing": 110,
               "length": 34,
-              "role": "Weakside Handler D (on 3): Keep eyes upfield to help spot Cutter a jetting horizontally into your zone.",
-              "mirrorRole": "Weakside Handler D (on 1): Keep eyes upfield to help spot Cutter d jetting horizontally into your zone."
+              "role": "Open-Side Handler D (on 3): Hold tight on Handler 3 while keeping eyes upfield for Cutter a jetting horizontally across into your side.",
+              "mirrorRole": "Open-Side Handler D (on 1): Hold tight on Handler 1 while keeping eyes upfield for Cutter d jetting horizontally across into your side."
             },
             {
               "id": "da",
@@ -6702,8 +6742,8 @@
               "y": 342,
               "facing": 62,
               "length": 34,
-              "role": "Left Rail D (on a): Stay hip-to-hip as a drops straight under and explodes horizontally across the entire width of the field!",
-              "mirrorRole": "Right Rail D (on d): Stay hip-to-hip as d drops straight under and explodes horizontally across the entire width of the field!",
+              "role": "Left Rail D (on a): Stay hip-to-hip as a drops straight under and jets horizontally across the field—call out the vacated rail behind you!",
+              "mirrorRole": "Right Rail D (on d): Stay hip-to-hip as d drops straight under and jets horizontally across the field—call out the vacated rail behind you!",
               "track": {
                 "curve": "polyline",
                 "points": [
@@ -6733,8 +6773,8 @@
               "y": 342,
               "facing": 70,
               "length": 34,
-              "role": "Left-Mid D (on b): Match b's short under cut while calling out a's crossing jet sweep underneath you.",
-              "mirrorRole": "Right-Mid D (on c): Match c's short under cut while calling out d's crossing jet sweep underneath you.",
+              "role": "Left-Mid D (on b): Match b's early under cut while communicating loudly as Cutter c slashes behind the stack!",
+              "mirrorRole": "Right-Mid D (on c): Match c's early under cut while communicating loudly as Cutter b slashes behind the stack!",
               "track": {
                 "curve": "bezier",
                 "points": [
@@ -6764,8 +6804,8 @@
               "y": 340,
               "facing": 78,
               "length": 34,
-              "role": "Right-Mid D (on c): Track c's butterfly slash across behind the stack and turn hips early so you don't get burned straight up the left rail!",
-              "mirrorRole": "Left-Mid D (on b): Track b's butterfly slash across behind the stack and turn hips early so you don't get burned straight up the right rail!",
+              "role": "Right-Mid D (on c): Track c's delayed butterfly slash across behind the stack and turn hips early so you don't get burned straight up the empty left rail!",
+              "mirrorRole": "Left-Mid D (on b): Track b's delayed butterfly slash across behind the stack and turn hips early so you don't get burned straight up the empty right rail!",
               "track": {
                 "curve": "polyline",
                 "points": [
@@ -6799,112 +6839,107 @@
               "y": 340,
               "facing": 108,
               "length": 34,
-              "role": "Right Rail D (on d): Stay disciplined on d and communicate loudly if a jets into the right sideline.",
-              "mirrorRole": "Left Rail D (on a): Stay disciplined on a and communicate loudly if d jets into the left sideline."
+              "role": "Right Rail D (on d): Hold width on Cutter d and communicate loudly if Cutter a finishes in your sideline space.",
+              "mirrorRole": "Left Rail D (on a): Hold width on Cutter a and communicate loudly if Cutter d finishes in your sideline space."
             }
           ]
         },
         {
           "id": "swing-left",
-          "label": "Pre-Swing (on 2)",
-          "mirrorLabel": "Pre-Swing (on 2)",
-          "note": "Pre-swing look (Disc on 2): Force-Flick Mark sets on Handler 2 while D1 guards the break-side swing lane before Handler 2 swings to 1 to trigger Jet Sweep.",
-          "mirrorNote": "Pre-swing look (Disc on 2): Force-Backhand Mark sets on Handler 2 while D3 guards the break-side swing lane before Handler 2 swings to 3 to trigger Jet Sweep.",
-          "discHolderId": "2",
-          "discSide": "left",
+          "label": "Swing → 1 (Left)",
+          "mirrorLabel": "Swing → 3 (Right)",
+          "note": "Post-swing defensive shift on Handler 1: D1 clamps the left rail mark, former Mark (D2) fronts Handler 2's center reset, D3 sags inward, and weakside Dd drops into deep help!",
+          "mirrorNote": "Post-swing defensive shift on Handler 3: D3 clamps the right rail mark, former Mark (D2) fronts Handler 2's center reset, D1 sags inward, and weakside Da drops into deep help!",
+          "discHolderId": "1",
+          "discSide": "top",
           "discThrow": null,
           "defenders": [
             {
               "id": "d1",
-              "label": "D1",
-              "mirrorLabel": "D3",
-              "x": 110,
+              "label": "Mark (D1)",
+              "mirrorLabel": "Mark (D3)",
+              "x": 76,
               "y": 562,
-              "facing": 64,
-              "length": 34,
-              "showFieldLabel": false,
+              "facing": 48,
+              "length": 38,
+              "showFieldLabel": true,
               "fieldLabelOffset": [
                 38,
                 -14
               ],
-              "role": "Break-Side Handler D (on 1): Shade upline/inside to discourage the quick swing from 2 to 1.",
-              "mirrorRole": "Break-Side Handler D (on 3): Shade upline/inside to discourage the quick swing from 2 to 3."
+              "role": "New Mark (D1 on 1): Close fast off the swing and seal the straight left-rail huck—force throws back toward the middle.",
+              "mirrorRole": "New Mark (D3 on 3): Close fast off the swing and seal the straight right-rail huck—force throws back toward the middle."
             },
             {
               "id": "mark",
-              "label": "Mark (D2)",
-              "mirrorLabel": "Mark (D2)",
-              "x": 190,
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 200,
               "y": 564,
-              "facing": 42,
-              "length": 36,
-              "showFieldLabel": true,
-              "fieldLabelOffset": [
-                -28,
-                -14
-              ],
-              "role": "Force-Flick Mark (on 2): Seal the break-side swing pass to Handler 1 so the offense cannot easily initiate Jet Sweep.",
-              "mirrorRole": "Force-Backhand Mark (on 2): Seal the break-side swing pass to Handler 3 so the offense cannot easily initiate Jet Sweep."
+              "facing": 76,
+              "length": 34,
+              "role": "Off-Handler D (D2 on 2): Drop off the mark to front Handler 2's center reset lane.",
+              "mirrorRole": "Off-Handler D (D2 on 2): Drop off the mark to front Handler 2's center reset lane."
             },
             {
               "id": "d3",
-              "label": "D3",
-              "mirrorLabel": "D1",
-              "x": 330,
-              "y": 564,
-              "facing": 112,
+              "label": "D3 (Sag)",
+              "mirrorLabel": "D1 (Sag)",
+              "x": 294,
+              "y": 530,
+              "facing": 94,
               "length": 34,
-              "role": "Open-Side Handler D (on 3): Stay poised on the open side to deny an easy strike cut.",
-              "mirrorRole": "Open-Side Handler D (on 1): Stay poised on the open side to deny an easy strike cut."
+              "role": "Weakside Handler Sag (D3): Pinch inward off Handler 3 to clog middle sweeping lanes.",
+              "mirrorRole": "Weakside Handler Sag (D1): Pinch inward off Handler 1 to clog middle sweeping lanes."
             },
             {
               "id": "da",
               "label": "Da",
               "mirrorLabel": "Dd",
               "x": 68,
-              "y": 338,
+              "y": 400,
               "facing": 70,
               "length": 34,
-              "role": "Rail Clamp (Da on a): Tighten underneath on the left sideline to deny the quick rail hit after the swing.",
-              "mirrorRole": "Rail Clamp (Dd on d): Tighten underneath on the right sideline to deny the quick rail hit after the swing."
+              "role": "Rail Clamp (Da on a): Tighten underneath on the left sideline to contest a's quick drop-and-jet.",
+              "mirrorRole": "Rail Clamp (Dd on d): Tighten underneath on the right sideline to contest d's quick drop-and-jet."
             },
             {
               "id": "db",
               "label": "Db",
               "mirrorLabel": "Dc",
-              "x": 182,
-              "y": 338,
+              "x": 146,
+              "y": 392,
               "facing": 66,
               "length": 34,
-              "role": "Lane Shift (Db on b): Slide toward the active throwing lane to take away an easy diagonal under cut.",
-              "mirrorRole": "Lane Shift (Dc on c): Slide toward the active throwing lane to take away an easy diagonal under cut."
+              "role": "Lane Shift (Db on b): Slide left toward the active throwing lane.",
+              "mirrorRole": "Lane Shift (Dc on c): Slide right toward the active throwing lane."
             },
             {
               "id": "dc",
               "label": "Dc",
               "mirrorLabel": "Db",
-              "x": 288,
-              "y": 338,
+              "x": 246,
+              "y": 376,
               "facing": 76,
               "length": 34,
-              "role": "Middle Shift (Dc on c): Shade inside toward the disc to compress middle lanes.",
-              "mirrorRole": "Middle Shift (Db on b): Shade inside toward the disc to compress middle lanes."
+              "role": "Middle Shift (Dc on c): Shade inside-left toward the disc to stay on top of c's butterfly slash.",
+              "mirrorRole": "Middle Shift (Db on b): Shade inside-right toward the disc to stay on top of b's butterfly slash."
             },
             {
               "id": "dd",
-              "label": "Dd",
-              "mirrorLabel": "Da",
-              "x": 360,
-              "y": 338,
-              "facing": 108,
-              "length": 34,
-              "showFieldLabel": false,
+              "label": "Dd (Help)",
+              "mirrorLabel": "Da (Help)",
+              "x": 316,
+              "y": 292,
+              "facing": 94,
+              "length": 36,
+              "showFieldLabel": true,
               "fieldLabelOffset": [
                 0,
                 -18
               ],
-              "role": "Right Rail Defender (on d): Hold width and respect the deep rail look.",
-              "mirrorRole": "Left Rail Defender (on a): Hold width and respect the deep rail look."
+              "role": "Weakside Deep Help (Dd): Drop into deep-middle help to protect against any deep rail shot from Handler 1!",
+              "mirrorRole": "Weakside Deep Help (Da): Drop into deep-middle help to protect against any deep rail shot from Handler 3!"
             }
           ]
         },
@@ -7007,7 +7042,20 @@
             }
           ]
         }
-      ]
+      ],
+      "discThrow": {
+        "from": [
+          190,
+          596
+        ],
+        "to": [
+          116,
+          596
+        ],
+        "startAt": 0.08,
+        "endAt": 0.36,
+        "arc": -20
+      }
     }
   },
   {
