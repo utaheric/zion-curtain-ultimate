@@ -47,7 +47,7 @@ export interface PlayFilmExample {
   url: string;
 }
 
-export type ChalkArrowColor = 'cyan' | 'gold' | 'magenta' | 'sky';
+export type ChalkArrowColor = 'cyan' | 'gold' | 'magenta' | 'sky' | 'green';
 export type ChalkZoneColor = 'red' | 'green' | 'blue' | 'yellow';
 
 export interface InteractivePlayerRoute {
@@ -128,7 +128,17 @@ export interface InteractiveShiftState {
   discHolderId?: string;
   discSide?: 'left' | 'right' | 'top' | 'bottom';
   discPos?: [number, number];
-  playerOverrides?: Record<string, { x: number; y: number }>;
+  playerOverrides?: Record<
+    string,
+    {
+      x: number;
+      y: number;
+      label?: string;
+      mirrorLabel?: string;
+      role?: string;
+      mirrorRole?: string;
+    }
+  >;
   defenders: InteractiveDefender[];
   zones?: InteractiveZone[];
   discThrow?: InteractiveDiscThrow | null;
@@ -138,6 +148,8 @@ export interface InteractivePlaySpec {
   mode: 'offense' | 'defense';
   baseForceLabel?: string;
   mirrorForceLabel?: string;
+  shiftsTitle?: string;
+  shiftsHint?: string;
   defaultShowDefense?: boolean;
   durationMs?: number;
   players: InteractivePlayer[];

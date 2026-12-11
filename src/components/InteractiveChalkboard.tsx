@@ -33,6 +33,7 @@ const ARROW_HEX: Record<ChalkArrowColor, string> = {
   gold: '#e8cf38',
   magenta: '#d946a8',
   sky: '#56bdf4',
+  green: '#34d399',
 };
 
 const ZONE_HEX: Record<ChalkZoneColor, string> = {
@@ -372,7 +373,8 @@ export function InteractiveChalkboard({
   // Compute live positions for players at current timeline t (or morph snapshot when in swing shift)
   const renderedPlayers = useMemo(() => {
     return spec.players.map((p) => {
-      const basePos = morphSnap.players[p.id] ?? [p.x, p.y];
+      const ov = activeShift.playerOverrides?.[p.id];
+      const basePos = morphSnap.players[p.id] ?? [ov ? ov.x : p.x, ov ? ov.y : p.y];
       let cx = basePos[0];
       let cy = basePos[1];
       if (isBaseShift && p.route && t > 0) {
@@ -382,15 +384,19 @@ export function InteractiveChalkboard({
         cx = rx;
         cy = ry;
       }
+      const baseLabel = ov?.label ?? p.label;
+      const altMirrorLabel = ov?.mirrorLabel ?? p.mirrorLabel;
+      const baseRole = ov?.role ?? p.role;
+      const altMirrorRole = ov?.mirrorRole ?? p.mirrorRole;
       return {
         player: p,
         x: mirrorX(cx, mirrored),
         y: cy,
-        displayLabel: mirrored && p.mirrorLabel ? p.mirrorLabel : p.label,
-        displayRole: mirrored && p.mirrorRole ? p.mirrorRole : p.role,
+        displayLabel: mirrored && altMirrorLabel ? altMirrorLabel : baseLabel,
+        displayRole: mirrored && altMirrorRole ? altMirrorRole : baseRole,
       };
     });
-  }, [spec.players, morphSnap.players, isBaseShift, t, mirrored]);
+  }, [spec.players, activeShift.playerOverrides, morphSnap.players, isBaseShift, t, mirrored]);
 
   // Compute live positions & angles for defenders
   const renderedDefenders = useMemo(() => {
@@ -1032,14 +1038,23 @@ export function InteractiveChalkboard({
           </div>
         )}
 
-        {/* 2. Defensive Swing Shifts */}
+        {/* 2. Defensive Swing Shifts / Wrinkles */}
         {shifts.length > 1 && (
-          <div className="space-y-1.5 pt-2 border-t border-slate-800/90">
+          <div className={`space-y-1.5 ${hasRoutes ? 'pt-2 border-t border-slate-800/90' : ''}`}>
             <div className="flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-              <span>Defensive Swing Shifts</span>
-              <span className="text-rose-300/90">Tap to Swing Disc</span>
+              <span>
+                {spec.shiftsTitle ??
+                  (spec.mode === 'defense' ? 'Defensive Shifts & Looks' : 'Defensive Swing Shifts')}
+              </span>
+              <span className="text-rose-300/90">
+                {spec.shiftsHint ?? (spec.mode === 'defense' ? 'Tap to Shift' : 'Tap to Swing Disc')}
+              </span>
             </div>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div
+              className={`grid gap-1.5 ${
+                shifts.length === 2 || shifts.length === 4 ? 'grid-cols-2' : 'grid-cols-3'
+              }`}
+            >
               {shifts.map((sh, idx) => {
                 const selected = idx === shiftIdx;
                 const lbl = mirrored && sh.mirrorLabel ? sh.mirrorLabel : sh.label;
