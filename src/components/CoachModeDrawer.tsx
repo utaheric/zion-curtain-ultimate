@@ -14,6 +14,7 @@ import {
   SKILL_LEVELS,
   type GlossaryCategory,
   type GlossaryTerm,
+  type InteractivePlaySpec,
   type PlayDiagram,
   type PlayFilmExample,
   type PlaySituation,
@@ -91,6 +92,7 @@ interface PlayDraft {
   diagrams?: PlayDiagram[];
   videoUrl: string;
   filmExamples?: PlayFilmExample[];
+  interactive?: InteractivePlaySpec;
 }
 
 const EMPTY_TERM_DRAFT: TermDraft = {
@@ -215,6 +217,7 @@ export function CoachModeDrawer({
       diagrams: p.diagrams,
       videoUrl: p.videoUrl || '',
       filmExamples: p.filmExamples,
+      interactive: p.interactive,
     });
   };
 
@@ -254,6 +257,7 @@ export function CoachModeDrawer({
         ...(playDraft.filmExamples && playDraft.filmExamples.length > 0
           ? { filmExamples: playDraft.filmExamples }
           : {}),
+        ...(playDraft.interactive ? { interactive: playDraft.interactive } : {}),
       },
       playDraft.originalId,
     );

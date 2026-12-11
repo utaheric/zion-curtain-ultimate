@@ -595,7 +595,575 @@
         "label": "Brute Squad v. Fury (2023 Semifinal)",
         "url": "https://www.youtube.com/watch?v=8uw_eDeOQlE&t=5065s"
       }
-    ]
+    ],
+    "interactive": {
+      "mode": "offense",
+      "baseForceLabel": "Force Flick · Boston",
+      "mirrorForceLabel": "Force Backhand · Coston",
+      "defaultShowDefense": true,
+      "durationMs": 4600,
+      "players": [
+        {
+          "id": "a",
+          "label": "a",
+          "mirrorLabel": "d",
+          "x": 56,
+          "y": 352,
+          "role": "Cutter a (Left Rail): Explode straight deep up the left sideline right off the snap to pull deep help and open the left-under window.",
+          "mirrorRole": "Cutter d (Right Rail): Explode straight deep up the right sideline right off the snap to pull deep help and open the right-under window.",
+          "route": {
+            "color": "cyan",
+            "curve": "bezier",
+            "points": [
+              [
+                56,
+                352
+              ],
+              [
+                48,
+                245
+              ],
+              [
+                52,
+                138
+              ]
+            ],
+            "startAt": 0.04,
+            "endAt": 0.44
+          }
+        },
+        {
+          "id": "b",
+          "label": "b",
+          "mirrorLabel": "c",
+          "x": 156,
+          "y": 352,
+          "role": "Cutter b (Left Mid): Drive diagonally deep-right to sell the huck, plant hard at the peak, and snap back under toward right-center.",
+          "mirrorRole": "Cutter c (Right Mid): Drive diagonally deep-left to sell the huck, plant hard at the peak, and snap back under toward left-center.",
+          "route": {
+            "color": "gold",
+            "curve": "polyline",
+            "points": [
+              [
+                156,
+                352
+              ],
+              [
+                228,
+                184
+              ],
+              [
+                294,
+                314
+              ]
+            ],
+            "startAt": 0.18,
+            "endAt": 0.72
+          }
+        },
+        {
+          "id": "c",
+          "label": "c",
+          "mirrorLabel": "b",
+          "x": 272,
+          "y": 352,
+          "role": "Cutter c (Right Mid): Sweep diagonally under across to the left into the exact lane vacated by Cutter a—primary under target.",
+          "mirrorRole": "Cutter b (Left Mid): Sweep diagonally under across to the right into the exact lane vacated by Cutter d—primary under target.",
+          "route": {
+            "color": "magenta",
+            "curve": "bezier",
+            "points": [
+              [
+                272,
+                352
+              ],
+              [
+                222,
+                424
+              ],
+              [
+                148,
+                434
+              ]
+            ],
+            "startAt": 0.36,
+            "endAt": 0.8
+          }
+        },
+        {
+          "id": "d",
+          "label": "d",
+          "mirrorLabel": "a",
+          "x": 372,
+          "y": 352,
+          "role": "Cutter d (Right Rail): Stay patient and loop underneath behind Cutter c as a cleanly staggered second-wave sweeping under option.",
+          "mirrorRole": "Cutter a (Left Rail): Stay patient and loop underneath behind Cutter b as a cleanly staggered second-wave sweeping under option.",
+          "route": {
+            "color": "sky",
+            "curve": "bezier",
+            "points": [
+              [
+                372,
+                352
+              ],
+              [
+                322,
+                476
+              ],
+              [
+                198,
+                486
+              ]
+            ],
+            "startAt": 0.48,
+            "endAt": 0.94
+          }
+        },
+        {
+          "id": "1",
+          "label": "1",
+          "mirrorLabel": "3",
+          "x": 84,
+          "y": 588,
+          "role": "Handler 1 (Left Sideline): Hold width to stretch the handler defense and offer an immediate break-side swing reset if under lanes clog.",
+          "mirrorRole": "Handler 3 (Right Sideline): Hold width to stretch the handler defense and offer an immediate break-side swing reset if under lanes clog."
+        },
+        {
+          "id": "2",
+          "label": "2",
+          "mirrorLabel": "2",
+          "x": 214,
+          "y": 602,
+          "role": "Handler 2 (Center Thrower): Eye Cutter a's rail clear, look off Cutter b's peak cut, and step cleanly into Cutter c's left-under sweep (or hit d behind).",
+          "mirrorRole": "Handler 2 (Center Thrower): Eye Cutter d's rail clear, look off Cutter c's peak cut, and step cleanly into Cutter b's right-under sweep (or hit a behind)."
+        },
+        {
+          "id": "3",
+          "label": "3",
+          "mirrorLabel": "1",
+          "x": 344,
+          "y": 588,
+          "role": "Handler 3 (Right Sideline): Stay poised on the open-side rail as the dump/swing release valve to reset stall count and force a defensive shift.",
+          "mirrorRole": "Handler 1 (Left Sideline): Stay poised on the open-side rail as the dump/swing release valve to reset stall count and force a defensive shift."
+        }
+      ],
+      "beats": [
+        {
+          "id": "setup",
+          "label": "Setup",
+          "t": 0,
+          "note": "Ho Stack setup with handlers 1, 2, 3 across the backfield and cutters a, b, c, d spaced evenly. Tap any coral defender bar or teal O to spotlight roles.",
+          "mirrorNote": "Coston (Mirrored) Ho Stack setup against Force Backhand. Tap any coral defender bar or teal O to spotlight roles."
+        },
+        {
+          "id": "rail-clear",
+          "label": "1. Rail Clear",
+          "t": 0.34,
+          "note": "Left Rail Cutter a explodes straight deep up the left sideline, forcing Da to turn and chase so the left-under lane opens up.",
+          "mirrorNote": "Right Rail Cutter d explodes straight deep up the right sideline, forcing Dd to turn and chase so the right-under lane opens up."
+        },
+        {
+          "id": "peak-cut",
+          "label": "2. Peak Cut",
+          "t": 0.66,
+          "note": "Cutter b drives deep-right to pull Db high before snapping back under, while Cutter c starts sweeping diagonally into the vacated left lane.",
+          "mirrorNote": "Cutter c drives deep-left to pull Dc high before snapping back under, while Cutter b starts sweeping diagonally into the vacated right lane."
+        },
+        {
+          "id": "sweeps",
+          "label": "3. Sweeps",
+          "t": 1.0,
+          "note": "Handler 2 leads Cutter c into the left-under window while Cutter d layers underneath behind c for a second-wave continuation.",
+          "mirrorNote": "Handler 2 leads Cutter b into the right-under window while Cutter a layers underneath behind b for a second-wave continuation."
+        }
+      ],
+      "discThrow": {
+        "from": [
+          186,
+          604
+        ],
+        "to": [
+          148,
+          462
+        ],
+        "startAt": 0.7,
+        "endAt": 0.96,
+        "arc": 14
+      },
+      "shifts": [
+        {
+          "id": "base-center",
+          "label": "Base · Disc on 2",
+          "mirrorLabel": "Base · Disc on 2",
+          "note": "Force-Flick matchup defense with disc centered on 2. Press Play to watch Boston's cuts develop against tracking defenders, or tap Swing to shift the defense.",
+          "mirrorNote": "Force-Backhand matchup defense with disc centered on 2 (Coston). Press Play to watch Coston's cuts develop, or tap Swing to shift the defense.",
+          "discHolderId": "2",
+          "discSide": "left",
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 184,
+              "y": 574,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 2): Seal the left/break side so Handler 2 cannot easily throw inside-left to Cutter c; stay low and avoid lunging on fakes.",
+              "mirrorRole": "Force-Backhand Mark (on 2): Seal the right/break side so Handler 2 cannot easily throw inside-right to Cutter b; stay low and avoid lunging on fakes."
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "mirrorLabel": "D3",
+              "x": 106,
+              "y": 560,
+              "facing": 62,
+              "length": 34,
+              "role": "Break-Side Handler D (on 1): Shade slightly inside/upline to discourage the easy around-break swing while staying ready to sprint on an upline strike.",
+              "mirrorRole": "Break-Side Handler D (on 3): Shade slightly inside/upline to discourage the easy around-break swing while staying ready to sprint on an upline strike."
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "mirrorLabel": "D1",
+              "x": 328,
+              "y": 558,
+              "facing": 112,
+              "length": 34,
+              "role": "Open-Side Handler D (on 3): Take away the strike cut up the right sideline and stay coiled to clamp a sideline trap if 2 dumps to 3.",
+              "mirrorRole": "Open-Side Handler D (on 1): Take away the strike cut up the left sideline and stay coiled to clamp a sideline trap if 2 dumps to 1."
+            },
+            {
+              "id": "da",
+              "label": "Da",
+              "mirrorLabel": "Dd",
+              "x": 76,
+              "y": 326,
+              "facing": 58,
+              "length": 34,
+              "role": "Left Rail Defender (on a): Turn hips immediately as a sprints deep up the left rail—stay on top of the deep look and communicate when a clears.",
+              "mirrorRole": "Right Rail Defender (on d): Turn hips immediately as d sprints deep up the right rail—stay on top of the deep look and communicate when d clears.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    76,
+                    326
+                  ],
+                  [
+                    74,
+                    240
+                  ],
+                  [
+                    74,
+                    162
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.48,
+                "endFacing": 78
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 176,
+              "y": 326,
+              "facing": 68,
+              "length": 34,
+              "role": "Left-Mid Defender (on b): Respect b's diagonal deep drive without over-pursuing past the peak; drop hips fast to contest the cutback under.",
+              "mirrorRole": "Right-Mid Defender (on c): Respect c's diagonal deep drive without over-pursuing past the peak; drop hips fast to contest the cutback under.",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    176,
+                    326
+                  ],
+                  [
+                    238,
+                    212
+                  ],
+                  [
+                    282,
+                    294
+                  ]
+                ],
+                "startAt": 0.22,
+                "endAt": 0.74,
+                "endFacing": 110
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 292,
+              "y": 326,
+              "facing": 76,
+              "length": 34,
+              "role": "Right-Mid Defender (on c): Fight underneath c's diagonal sweep across the middle—anticipate traffic and close the left-under throwing lane.",
+              "mirrorRole": "Left-Mid Defender (on b): Fight underneath b's diagonal sweep across the middle—anticipate traffic and close the right-under throwing lane.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    292,
+                    326
+                  ],
+                  [
+                    250,
+                    396
+                  ],
+                  [
+                    178,
+                    414
+                  ]
+                ],
+                "startAt": 0.4,
+                "endAt": 0.84,
+                "endFacing": 118
+              }
+            },
+            {
+              "id": "dd",
+              "label": "Dd",
+              "mirrorLabel": "Da",
+              "x": 356,
+              "y": 324,
+              "facing": 108,
+              "length": 34,
+              "role": "Right Rail Defender (on d): Stay disciplined on d's delayed loop underneath—do not ball-watch Cutter c and surrender the second wave.",
+              "mirrorRole": "Left Rail Defender (on a): Stay disciplined on a's delayed loop underneath—do not ball-watch Cutter b and surrender the second wave.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    356,
+                    324
+                  ],
+                  [
+                    326,
+                    444
+                  ],
+                  [
+                    228,
+                    464
+                  ]
+                ],
+                "startAt": 0.52,
+                "endAt": 0.96,
+                "endFacing": 122
+              }
+            }
+          ]
+        },
+        {
+          "id": "swing-left",
+          "label": "Swing → 1 (Left)",
+          "mirrorLabel": "Swing → 3 (Right)",
+          "note": "Swing to the break sideline (1): D1 closes to seal the left rail, former Mark (D2) drops to contest the center reset, D3 sags into the middle lane, and weakside Dd drops into deep help!",
+          "mirrorNote": "Swing to the break sideline (3): D3 closes to seal the right rail, former Mark (D2) drops to contest the center reset, D1 sags into the middle lane, and weakside Da drops into deep help!",
+          "discHolderId": "1",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d1",
+              "label": "Mark (D1)",
+              "mirrorLabel": "Mark (D3)",
+              "x": 74,
+              "y": 556,
+              "facing": 52,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                38,
+                -14
+              ],
+              "role": "New Mark (D1 on 1): Close fast on the swing and seal the left-sideline up-the-line backhand—force Handler 1 back toward the middle/right.",
+              "mirrorRole": "New Mark (D3 on 3): Close fast on the swing and seal the right-sideline up-the-line flick—force Handler 3 back toward the middle/left."
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 196,
+              "y": 566,
+              "facing": 76,
+              "length": 34,
+              "role": "Off-Handler D (D2 on 2): Transition cleanly off the mark to front the center reset lane and prevent an effortless give-and-go back to 2.",
+              "mirrorRole": "Off-Handler D (D2 on 2): Transition cleanly off the mark to front the center reset lane and prevent an effortless give-and-go back to 2."
+            },
+            {
+              "id": "d3",
+              "label": "D3 (Sag)",
+              "mirrorLabel": "D1 (Sag)",
+              "x": 290,
+              "y": 518,
+              "facing": 96,
+              "length": 34,
+              "role": "Weakside Handler Sag (D3): Pinch inward off Handler 3 to poach the middle throwing lane while keeping eyes on both disc and 3.",
+              "mirrorRole": "Weakside Handler Sag (D1): Pinch inward off Handler 1 to poach the middle throwing lane while keeping eyes on both disc and 1."
+            },
+            {
+              "id": "da",
+              "label": "Da",
+              "mirrorLabel": "Dd",
+              "x": 66,
+              "y": 386,
+              "facing": 72,
+              "length": 34,
+              "role": "Rail Clamp (Da on a): Tighten underneath on the left sideline to deny the quick rail under cut immediately after the swing.",
+              "mirrorRole": "Rail Clamp (Dd on d): Tighten underneath on the right sideline to deny the quick rail under cut immediately after the swing."
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 140,
+              "y": 378,
+              "facing": 64,
+              "length": 34,
+              "role": "Open-Lane Shift (Db on b): Slide left toward the active throwing lane so Handler 1 cannot hit an easy diagonal under cut.",
+              "mirrorRole": "Open-Lane Shift (Dc on c): Slide right toward the active throwing lane so Handler 3 cannot hit an easy diagonal under cut."
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 240,
+              "y": 356,
+              "facing": 72,
+              "length": 34,
+              "role": "Middle Shift (Dc on c): Shade inside-left toward the disc to compress the middle field and help bracket deep crossing cuts.",
+              "mirrorRole": "Middle Shift (Db on b): Shade inside-right toward the disc to compress the middle field and help bracket deep crossing cuts."
+            },
+            {
+              "id": "dd",
+              "label": "Dd (Help)",
+              "mirrorLabel": "Da (Help)",
+              "x": 312,
+              "y": 274,
+              "facing": 94,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                0,
+                -18
+              ],
+              "role": "Weakside Deep Help (Dd): Drop off Cutter d into the deep-middle help pocket to take away any huck launched from the break sideline.",
+              "mirrorRole": "Weakside Deep Help (Da): Drop off Cutter a into the deep-middle help pocket to take away any huck launched from the break sideline."
+            }
+          ]
+        },
+        {
+          "id": "swing-right",
+          "label": "Swing → 3 (Right)",
+          "mirrorLabel": "Swing → 1 (Left)",
+          "note": "Swing to the trap sideline (3): D3 sets a tight Force-Flick sideline trap, D2 pressures the dump-back, D1 sags into the break lane, and weakside Da drops into deep help!",
+          "mirrorNote": "Swing to the trap sideline (1): D1 sets a tight Force-Backhand sideline trap, D2 pressures the dump-back, D3 sags into the break lane, and weakside Dd drops into deep help!",
+          "discHolderId": "3",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d3",
+              "label": "Trap (D3)",
+              "mirrorLabel": "Trap (D1)",
+              "x": 318,
+              "y": 560,
+              "facing": 36,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -40,
+                -14
+              ],
+              "role": "Sideline Trap Mark (D3 on 3): Pin Handler 3 against the right sideline—NO around-backhand break back to the middle of the field!",
+              "mirrorRole": "Sideline Trap Mark (D1 on 1): Pin Handler 1 against the left sideline—NO around-flick break back to the middle of the field!"
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 236,
+              "y": 566,
+              "facing": 108,
+              "length": 34,
+              "role": "Dump Pressure (D2 on 2): Tighten up on Handler 2's upline and easy lateral dump to keep the disc trapped on the right sideline.",
+              "mirrorRole": "Dump Pressure (D2 on 2): Tighten up on Handler 2's upline and easy lateral dump to keep the disc trapped on the left sideline."
+            },
+            {
+              "id": "d1",
+              "label": "D1 (Sag)",
+              "mirrorLabel": "D3 (Sag)",
+              "x": 140,
+              "y": 514,
+              "facing": 86,
+              "length": 34,
+              "role": "Weakside Handler Sag (D1): Sag off Handler 1 into the break-side lane—if the trap holds, you can bait and poach any desperate floaty swing.",
+              "mirrorRole": "Weakside Handler Sag (D3): Sag off Handler 3 into the break-side lane—if the trap holds, you can bait and poach any desperate floaty swing."
+            },
+            {
+              "id": "dd",
+              "label": "Dd",
+              "mirrorLabel": "Da",
+              "x": 358,
+              "y": 386,
+              "facing": 112,
+              "length": 34,
+              "role": "Trap Rail Defender (Dd on d): Front tightly on the right sideline—deny the high-percentage upline continuation up the trap rail.",
+              "mirrorRole": "Trap Rail Defender (Da on a): Front tightly on the left sideline—deny the high-percentage upline continuation up the trap rail."
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 286,
+              "y": 376,
+              "facing": 108,
+              "length": 34,
+              "role": "Right-Lane Shift (Dc on c): Pinch right into the tight force-side under lane, trusting D3's sideline trap mark to stop the inside break.",
+              "mirrorRole": "Left-Lane Shift (Db on b): Pinch left into the tight force-side under lane, trusting D1's sideline trap mark to stop the inside break."
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 194,
+              "y": 346,
+              "facing": 98,
+              "length": 34,
+              "role": "Middle Shift (Db on b): Slide right-center to clog the middle under window and communicate switches if cutters cross.",
+              "mirrorRole": "Middle Shift (Dc on c): Slide left-center to clog the middle under window and communicate switches if cutters cross."
+            },
+            {
+              "id": "da",
+              "label": "Da (Help)",
+              "mirrorLabel": "Dd (Help)",
+              "x": 116,
+              "y": 266,
+              "facing": 88,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                0,
+                -18
+              ],
+              "role": "Weakside Deep Help (Da): Drop off weakside Cutter a into deep help so nobody gets beat over the top while the defense traps on the right rail.",
+              "mirrorRole": "Weakside Deep Help (Dd): Drop off weakside Cutter d into deep help so nobody gets beat over the top while the defense traps on the left rail."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "jet-sweep",

@@ -47,6 +47,105 @@ export interface PlayFilmExample {
   url: string;
 }
 
+export type ChalkArrowColor = 'cyan' | 'gold' | 'magenta' | 'sky';
+export type ChalkZoneColor = 'red' | 'green' | 'blue' | 'yellow';
+
+export interface InteractivePlayerRoute {
+  color: ChalkArrowColor;
+  curve: 'bezier' | 'polyline';
+  points: [number, number][];
+  startAt: number;
+  endAt: number;
+  dashed?: boolean;
+}
+
+export interface InteractivePlayer {
+  id: string;
+  label: string;
+  mirrorLabel?: string;
+  x: number;
+  y: number;
+  role: string;
+  mirrorRole?: string;
+  route?: InteractivePlayerRoute;
+}
+
+export interface InteractiveDefenderTrack {
+  curve: 'bezier' | 'polyline';
+  points: [number, number][];
+  startAt: number;
+  endAt: number;
+  endFacing?: number;
+}
+
+export interface InteractiveDefender {
+  id: string;
+  label: string;
+  mirrorLabel?: string;
+  x: number;
+  y: number;
+  facing: number;
+  length?: number;
+  role: string;
+  mirrorRole?: string;
+  showFieldLabel?: boolean;
+  fieldLabelOffset?: [number, number];
+  track?: InteractiveDefenderTrack;
+}
+
+export interface InteractiveZone {
+  shape: 'rect' | 'ellipse' | 'triangle';
+  color: ChalkZoneColor;
+  dashed?: boolean;
+  bounds?: [number, number, number, number];
+  points?: [number, number][];
+  label?: string;
+}
+
+export interface InteractiveBeat {
+  id: string;
+  label: string;
+  mirrorLabel?: string;
+  t: number;
+  note: string;
+  mirrorNote?: string;
+}
+
+export interface InteractiveDiscThrow {
+  from: [number, number];
+  to: [number, number];
+  startAt: number;
+  endAt: number;
+  arc?: number;
+}
+
+export interface InteractiveShiftState {
+  id: string;
+  label: string;
+  mirrorLabel?: string;
+  note: string;
+  mirrorNote?: string;
+  discHolderId?: string;
+  discSide?: 'left' | 'right' | 'top' | 'bottom';
+  discPos?: [number, number];
+  playerOverrides?: Record<string, { x: number; y: number }>;
+  defenders: InteractiveDefender[];
+  zones?: InteractiveZone[];
+  discThrow?: InteractiveDiscThrow | null;
+}
+
+export interface InteractivePlaySpec {
+  mode: 'offense' | 'defense';
+  baseForceLabel?: string;
+  mirrorForceLabel?: string;
+  defaultShowDefense?: boolean;
+  durationMs?: number;
+  players: InteractivePlayer[];
+  beats?: InteractiveBeat[];
+  discThrow?: InteractiveDiscThrow;
+  shifts: InteractiveShiftState[];
+}
+
 export interface SetPlay {
   id: string;
   name: string;
@@ -64,6 +163,7 @@ export interface SetPlay {
   diagrams?: PlayDiagram[];
   videoUrl?: string;
   filmExamples?: PlayFilmExample[];
+  interactive?: InteractivePlaySpec;
 }
 
 export const GLOSSARY_CATEGORIES: GlossaryCategory[] = [

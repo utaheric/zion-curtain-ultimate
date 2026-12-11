@@ -1,0 +1,1172 @@
+import { useState, useEffect, useRef, useMemo, useId } from 'react';
+import {
+  Play,
+  Pause,
+  RotateCcw,
+  FlipHorizontal2,
+  Shield,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import type {
+  ChalkArrowColor,
+  ChalkZoneColor,
+  InteractivePlaySpec,
+  InteractivePlayer,
+  InteractivePlayerRoute,
+  InteractiveShiftState,
+  InteractiveZone,
+} from '../types';
+
+interface InteractiveChalkboardProps {
+  playId: string;
+  playName: string;
+  spec: InteractivePlaySpec;
+}
+
+const CANVAS_W = 428;
+const CANVAS_H = 760;
+const FIELD_BG_URL = './diagrams/chalkboard-field.jpg';
+
+const ARROW_HEX: Record<ChalkArrowColor, string> = {
+  cyan: '#36c4cc',
+  gold: '#e8cf38',
+  magenta: '#d946a8',
+  sky: '#56bdf4',
+};
+
+const ZONE_HEX: Record<ChalkZoneColor, string> = {
+  red: '#ef5350',
+  green: '#34d399',
+  blue: '#60a5fa',
+  yellow: '#facc15',
+};
+
+function clamp01(v: number): number {
+  return Math.max(0, Math.min(1, v));
+}
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function mirrorX(x: number, mirrored: boolean): number {
+  return mirrored ? CANVAS_W - x : x;
+}
+
+function mirrorFacing(facing: number, mirrored: boolean): number {
+  return mirrored ? 180 - facing : facing;
+}
+
+function evalBezier(pts: [number, number][], u: number): [number, number] {
+  if (pts.length === 0) return [0, 0];
+  if (pts.length === 1) return pts[0];
+  if (pts.length === 2) {
+    return [
+      pts[0][0] + (pts[1][0] - pts[0][0]) * u,
+      pts[0][1] + (pts[1][1] - pts[0][1]) * u,
+    ];
+  }
+  if (pts.length === 3) {
+    const mt = 1 - u;
+    return [
+      mt * mt * pts[0][0] + 2 * mt * u * pts[1][0] + u * u * pts[2][0],
+      mt * mt * pts[0][1] + 2 * mt * u * pts[1][1] + u * u * pts[2][1],
+    ];
+  }
+  const mt = 1 - u;
+  return [
+    mt ** 3 * pts[0][0] +
+      3 * mt * mt * u * pts[1][0] +
+      3 * mt * u * u * pts[2][0] +
+      u ** 3 * pts[3][0],
+    mt ** 3 * pts[0][1] +
+      3 * mt * mt * u * pts[1][1] +
+      3 * mt * u * u * pts[2][1] +
+      u ** 3 * pts[3][1],
+  ];
+}
+
+function evalPolyline(pts: [number, number][], u: number): [number, number] {
+  if (pts.length === 0) return [0, 0];
+  if (pts.length === 1) return pts[0];
+  const segLengths: number[] = [];
+  let total = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const len = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+    segLengths.push(len);
+    total += len;
+  }
+  if (total === 0) return pts[0];
+  let dist = clamp01(u) * total;
+  for (let i = 0; i < segLengths.length; i++) {
+    const len = segLengths[i];
+    if (dist <= len || i === segLengths.length - 1) {
+      const localU = len === 0 ? 0 : clamp01(dist / len);
+      return [
+        pts[i][0] + (pts[i + 1][0] - pts[i][0]) * localU,
+        pts[i][1] + (pts[i + 1][1] - pts[i][1]) * localU,
+      ];
+    }
+    dist -= len;
+  }
+  return pts[pts.length - 1];
+}
+
+function evalCurve(
+  curve: 'bezier' | 'polyline',
+  pts: [number, number][],
+  u: number,
+): [number, number] {
+  return curve === 'polyline' ? evalPolyline(pts, u) : evalBezier(pts, u);
+}
+
+function buildRoutePath(route: InteractivePlayerRoute, mirrored: boolean): string {
+  const pts = route.points.map(([x, y]): [number, number] => [mirrorX(x, mirrored), y]);
+  if (pts.length < 2) return '';
+  if (route.curve === 'polyline' || pts.length === 2) {
+    return pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+  }
+  if (pts.length === 3) {
+    return `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} Q ${pts[1][0].toFixed(1)} ${pts[1][1].toFixed(1)} ${pts[2][0].toFixed(1)} ${pts[2][1].toFixed(1)}`;
+  }
+  return `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} C ${pts[1][0].toFixed(1)} ${pts[1][1].toFixed(1)} ${pts[2][0].toFixed(1)} ${pts[2][1].toFixed(1)} ${pts[3][0].toFixed(1)} ${pts[3][1].toFixed(1)}`;
+}
+
+function getDiscRestPosition(
+  shift: InteractiveShiftState,
+  players: InteractivePlayer[],
+): [number, number] {
+  if (shift.discPos) return shift.discPos;
+  const holder = players.find((p) => p.id === shift.discHolderId) ?? players[0];
+  if (!holder) return [CANVAS_W / 2, 600];
+  const ov = shift.playerOverrides?.[holder.id];
+  const hx = ov ? ov.x : holder.x;
+  const hy = ov ? ov.y : holder.y;
+  const side = shift.discSide ?? 'left';
+  const offset = 28;
+  if (side === 'right') return [hx + offset, hy + 2];
+  if (side === 'top') return [hx, hy - offset];
+  if (side === 'bottom') return [hx, hy + offset];
+  return [hx - offset, hy + 2];
+}
+
+interface MorphSnapshot {
+  disc: [number, number];
+  players: Record<string, [number, number]>;
+  defenders: Record<string, { x: number; y: number; facing: number }>;
+}
+
+function buildShiftSnapshot(
+  shift: InteractiveShiftState,
+  players: InteractivePlayer[],
+): MorphSnapshot {
+  const playerMap: Record<string, [number, number]> = {};
+  for (const p of players) {
+    const ov = shift.playerOverrides?.[p.id];
+    playerMap[p.id] = [ov ? ov.x : p.x, ov ? ov.y : p.y];
+  }
+  const defMap: Record<string, { x: number; y: number; facing: number }> = {};
+  for (const d of shift.defenders) {
+    defMap[d.id] = { x: d.x, y: d.y, facing: d.facing };
+  }
+  return {
+    disc: getDiscRestPosition(shift, players),
+    players: playerMap,
+    defenders: defMap,
+  };
+}
+
+type SpotlightTarget = { kind: 'offense' | 'defense'; id: string } | null;
+
+export function InteractiveChalkboard({
+  playId,
+  playName,
+  spec,
+}: InteractiveChalkboardProps) {
+  const uid = useId().replace(/:/g, '');
+  const shifts = spec.shifts;
+  const primaryShift = shifts[0];
+
+  const hasRoutes = useMemo(
+    () => spec.players.some((p) => Boolean(p.route)),
+    [spec.players],
+  );
+  const durationMs = spec.durationMs ?? 4600;
+
+  const [mirrored, setMirrored] = useState(false);
+  const [showDefense, setShowDefense] = useState(
+    spec.mode === 'defense' ? true : (spec.defaultShowDefense ?? true),
+  );
+  const [shiftIdx, setShiftIdx] = useState(0);
+  const [t, setT] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState<0.5 | 1>(1);
+  const [spotlight, setSpotlight] = useState<SpotlightTarget>(null);
+
+  // Morph interpolation state between defensive swing shifts
+  const initialSnap = useMemo(
+    () => buildShiftSnapshot(primaryShift, spec.players),
+    [primaryShift, spec.players],
+  );
+  const [morphSnap, setMorphSnap] = useState<MorphSnapshot>(initialSnap);
+  const morphSnapRef = useRef<MorphSnapshot>(initialSnap);
+  const morphRafRef = useRef<number | null>(null);
+  const playRafRef = useRef<number | null>(null);
+
+  const activeShift = shifts[shiftIdx] ?? primaryShift;
+  const isBaseShift = shiftIdx === 0;
+
+  // Reset morph snapshot cleanly if play changes
+  useEffect(() => {
+    const snap = buildShiftSnapshot(shifts[0], spec.players);
+    morphSnapRef.current = snap;
+    setMorphSnap(snap);
+    setShiftIdx(0);
+    setT(0);
+    setPlaying(false);
+    setSpotlight(null);
+  }, [playId, shifts, spec.players]);
+
+  // Playback loop (timeline 0 -> 1)
+  useEffect(() => {
+    if (!playing) {
+      if (playRafRef.current) cancelAnimationFrame(playRafRef.current);
+      return;
+    }
+
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      setT((prev) => {
+        const next = prev + (dt * 1000 * speed) / durationMs;
+        if (next >= 1) {
+          setPlaying(false);
+          return 1;
+        }
+        return next;
+      });
+      playRafRef.current = requestAnimationFrame(tick);
+    };
+    playRafRef.current = requestAnimationFrame(tick);
+
+    return () => {
+      if (playRafRef.current) cancelAnimationFrame(playRafRef.current);
+    };
+  }, [playing, speed, durationMs]);
+
+  // Cleanup morph RAF on unmount
+  useEffect(() => {
+    return () => {
+      if (morphRafRef.current) cancelAnimationFrame(morphRafRef.current);
+    };
+  }, []);
+
+  const transitionToShift = (nextIdx: number) => {
+    if (nextIdx === shiftIdx) return;
+    const targetShift = shifts[nextIdx];
+    if (!targetShift) return;
+
+    if (nextIdx !== 0 && !showDefense) {
+      setShowDefense(true);
+    }
+    setPlaying(false);
+    setT(0);
+    setShiftIdx(nextIdx);
+
+    const start = morphSnapRef.current;
+    const target = buildShiftSnapshot(targetShift, spec.players);
+
+    if (morphRafRef.current) cancelAnimationFrame(morphRafRef.current);
+    const t0 = performance.now();
+    const morphMs = 520;
+
+    const step = (now: number) => {
+      const u = easeInOutCubic(clamp01((now - t0) / morphMs));
+
+      const nextPlayers: Record<string, [number, number]> = {};
+      for (const p of spec.players) {
+        const sp = start.players[p.id] ?? [p.x, p.y];
+        const tp = target.players[p.id] ?? [p.x, p.y];
+        nextPlayers[p.id] = [
+          sp[0] + (tp[0] - sp[0]) * u,
+          sp[1] + (tp[1] - sp[1]) * u,
+        ];
+      }
+
+      const nextDefs: Record<string, { x: number; y: number; facing: number }> = {};
+      for (const d of targetShift.defenders) {
+        const sd = start.defenders[d.id] ?? { x: d.x, y: d.y, facing: d.facing };
+        const td = target.defenders[d.id];
+        let dAng = td.facing - sd.facing;
+        while (dAng > 180) dAng -= 360;
+        while (dAng < -180) dAng += 360;
+        nextDefs[d.id] = {
+          x: sd.x + (td.x - sd.x) * u,
+          y: sd.y + (td.y - sd.y) * u,
+          facing: sd.facing + dAng * u,
+        };
+      }
+
+      const discDist = Math.hypot(
+        target.disc[0] - start.disc[0],
+        target.disc[1] - start.disc[1],
+      );
+      const arcHeight = discDist > 25 ? Math.min(34, discDist * 0.18) : 0;
+      const nextDisc: [number, number] = [
+        start.disc[0] + (target.disc[0] - start.disc[0]) * u,
+        start.disc[1] + (target.disc[1] - start.disc[1]) * u - Math.sin(u * Math.PI) * arcHeight,
+      ];
+
+      const snap: MorphSnapshot = {
+        disc: nextDisc,
+        players: nextPlayers,
+        defenders: nextDefs,
+      };
+      morphSnapRef.current = snap;
+      setMorphSnap(snap);
+
+      if (u < 1) {
+        morphRafRef.current = requestAnimationFrame(step);
+      }
+    };
+
+    morphRafRef.current = requestAnimationFrame(step);
+  };
+
+  const handleTogglePlay = () => {
+    if (!isBaseShift) {
+      transitionToShift(0);
+      setT(0);
+      setPlaying(true);
+      return;
+    }
+    if (t >= 0.99) setT(0);
+    setPlaying((p) => !p);
+  };
+
+  const handleSeek = (nextT: number) => {
+    if (!isBaseShift) {
+      transitionToShift(0);
+    }
+    setPlaying(false);
+    setT(clamp01(nextT));
+  };
+
+  const handleReset = () => {
+    setPlaying(false);
+    setT(0);
+    if (!isBaseShift) {
+      transitionToShift(0);
+    }
+    setSpotlight(null);
+  };
+
+  const toggleSpotlight = (kind: 'offense' | 'defense', id: string) => {
+    setSpotlight((prev) =>
+      prev && prev.kind === kind && prev.id === id ? null : { kind, id },
+    );
+  };
+
+  // Compute live positions for players at current timeline t (or morph snapshot when in swing shift)
+  const renderedPlayers = useMemo(() => {
+    return spec.players.map((p) => {
+      const basePos = morphSnap.players[p.id] ?? [p.x, p.y];
+      let cx = basePos[0];
+      let cy = basePos[1];
+      if (isBaseShift && p.route && t > 0) {
+        const span = Math.max(0.01, p.route.endAt - p.route.startAt);
+        const u = easeInOutCubic(clamp01((t - p.route.startAt) / span));
+        const [rx, ry] = evalCurve(p.route.curve, p.route.points, u);
+        cx = rx;
+        cy = ry;
+      }
+      return {
+        player: p,
+        x: mirrorX(cx, mirrored),
+        y: cy,
+        displayLabel: mirrored && p.mirrorLabel ? p.mirrorLabel : p.label,
+        displayRole: mirrored && p.mirrorRole ? p.mirrorRole : p.role,
+      };
+    });
+  }, [spec.players, morphSnap.players, isBaseShift, t, mirrored]);
+
+  // Compute live positions & angles for defenders
+  const renderedDefenders = useMemo(() => {
+    return activeShift.defenders.map((d) => {
+      const morphed = morphSnap.defenders[d.id] ?? { x: d.x, y: d.y, facing: d.facing };
+      let cx = morphed.x;
+      let cy = morphed.y;
+      let facing = morphed.facing;
+      if (isBaseShift && d.track && t > 0) {
+        const span = Math.max(0.01, d.track.endAt - d.track.startAt);
+        const u = easeInOutCubic(clamp01((t - d.track.startAt) / span));
+        const [tx, ty] = evalCurve(d.track.curve, d.track.points, u);
+        cx = tx;
+        cy = ty;
+        if (d.track.endFacing !== undefined) {
+          let dAng = d.track.endFacing - d.facing;
+          while (dAng > 180) dAng -= 360;
+          while (dAng < -180) dAng += 360;
+          facing = d.facing + dAng * u;
+        }
+      }
+      return {
+        defender: d,
+        x: mirrorX(cx, mirrored),
+        y: cy,
+        facing: mirrorFacing(facing, mirrored),
+        length: d.length ?? 36,
+        displayLabel: mirrored && d.mirrorLabel ? d.mirrorLabel : d.label,
+        displayRole: mirrored && d.mirrorRole ? d.mirrorRole : d.role,
+      };
+    });
+  }, [activeShift.defenders, morphSnap.defenders, isBaseShift, t, mirrored]);
+
+  // Compute glowing gold Frisbee position
+  const activeThrow =
+    activeShift.discThrow !== undefined ? activeShift.discThrow : isBaseShift ? spec.discThrow : null;
+
+  const discXY = useMemo<[number, number]>(() => {
+    let dx = morphSnap.disc[0];
+    let dy = morphSnap.disc[1];
+    if (isBaseShift && activeThrow && t >= activeThrow.startAt) {
+      const span = Math.max(0.01, activeThrow.endAt - activeThrow.startAt);
+      const u = easeInOutCubic(clamp01((t - activeThrow.startAt) / span));
+      const arc = activeThrow.arc ?? 14;
+      dx = activeThrow.from[0] + (activeThrow.to[0] - activeThrow.from[0]) * u;
+      dy =
+        activeThrow.from[1] +
+        (activeThrow.to[1] - activeThrow.from[1]) * u -
+        Math.sin(u * Math.PI) * arc;
+    }
+    return [mirrorX(dx, mirrored), dy];
+  }, [morphSnap.disc, isBaseShift, activeThrow, t, mirrored]);
+
+  // Active beat note
+  const activeBeat = useMemo(() => {
+    if (!spec.beats || spec.beats.length === 0) return null;
+    let current = spec.beats[0];
+    for (const b of spec.beats) {
+      if (t >= b.t - 0.04) current = b;
+    }
+    return current;
+  }, [spec.beats, t]);
+
+  // Active spotlight details
+  const spotlightInfo = useMemo(() => {
+    if (!spotlight) return null;
+    if (spotlight.kind === 'offense') {
+      const found = renderedPlayers.find((r) => r.player.id === spotlight.id);
+      if (!found) return null;
+      return {
+        kind: 'offense' as const,
+        badge: `Offense · ${found.displayLabel}`,
+        text: found.displayRole,
+      };
+    }
+    const foundDef = renderedDefenders.find((r) => r.defender.id === spotlight.id);
+    if (!foundDef) return null;
+    return {
+      kind: 'defense' as const,
+      badge: `Defense Spotlight · ${foundDef.displayLabel}`,
+      text: foundDef.displayRole,
+    };
+  }, [spotlight, renderedPlayers, renderedDefenders]);
+
+  const forceBanner = mirrored
+    ? (spec.mirrorForceLabel ?? 'Force Flipped (Mirrored)')
+    : (spec.baseForceLabel ?? 'Base Force');
+
+  const activeShiftNote = mirrored && activeShift.mirrorNote ? activeShift.mirrorNote : activeShift.note;
+
+  const renderZone = (zone: InteractiveZone, idx: number) => {
+    const stroke = ZONE_HEX[zone.color] ?? '#34d399';
+    const dash = zone.dashed ? '9 7' : undefined;
+    if (zone.shape === 'rect' && zone.bounds) {
+      const [x0, y0, x1, y1] = zone.bounds;
+      const mx0 = Math.min(mirrorX(x0, mirrored), mirrorX(x1, mirrored));
+      const mx1 = Math.max(mirrorX(x0, mirrored), mirrorX(x1, mirrored));
+      return (
+        <rect
+          key={idx}
+          x={mx0}
+          y={y0}
+          width={mx1 - mx0}
+          height={y1 - y0}
+          rx={10}
+          fill={stroke}
+          fillOpacity={0.07}
+          stroke={stroke}
+          strokeWidth={2.5}
+          strokeDasharray={dash}
+          filter={`url(#chalk-${uid})`}
+        />
+      );
+    }
+    if (zone.shape === 'ellipse' && zone.bounds) {
+      const [x0, y0, x1, y1] = zone.bounds;
+      const cx = mirrorX((x0 + x1) / 2, mirrored);
+      const cy = (y0 + y1) / 2;
+      const rx = Math.abs(x1 - x0) / 2;
+      const ry = Math.abs(y1 - y0) / 2;
+      return (
+        <ellipse
+          key={idx}
+          cx={cx}
+          cy={cy}
+          rx={rx}
+          ry={ry}
+          fill={stroke}
+          fillOpacity={0.07}
+          stroke={stroke}
+          strokeWidth={2.5}
+          strokeDasharray={dash}
+          filter={`url(#chalk-${uid})`}
+        />
+      );
+    }
+    if (zone.shape === 'triangle' && zone.points && zone.points.length >= 3) {
+      const ptsStr = zone.points
+        .map(([px, py]) => `${mirrorX(px, mirrored).toFixed(1)},${py.toFixed(1)}`)
+        .join(' ');
+      return (
+        <polygon
+          key={idx}
+          points={ptsStr}
+          fill={stroke}
+          fillOpacity={0.08}
+          stroke={stroke}
+          strokeWidth={2.5}
+          strokeDasharray={dash}
+          strokeLinejoin="round"
+          filter={`url(#chalk-${uid})`}
+        />
+      );
+    }
+    return null;
+  };
+
+  return (
+    <div className="rounded-xl overflow-hidden border border-slate-700 bg-slate-950 shadow-sm text-slate-100">
+      {/* Top Force / Flip / Defense Bar */}
+      <div className="px-2.5 py-2 bg-slate-950/95 border-b border-slate-800 flex flex-wrap items-center justify-between gap-1.5">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <Sparkles className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+          <span className="text-[11px] font-extrabold tracking-tight text-white whitespace-nowrap">
+            {forceBanner}
+          </span>
+        </div>
+        <div className="flex items-center gap-1 shrink-0">
+          {spec.mode === 'offense' && (
+            <button
+              type="button"
+              onClick={() => {
+                setShowDefense((prev) => {
+                  const next = !prev;
+                  if (!next && spotlight?.kind === 'defense') setSpotlight(null);
+                  return next;
+                });
+              }}
+              aria-pressed={showDefense}
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10.5px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                showDefense
+                  ? 'bg-rose-500/20 text-rose-300 border border-rose-500/50'
+                  : 'bg-slate-800 text-slate-400 border border-slate-700 hover:text-white'
+              }`}
+            >
+              <Shield className="w-3 h-3" />
+              Def {showDefense ? 'On' : 'Off'}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setMirrored((m) => !m)}
+            aria-pressed={mirrored}
+            className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10.5px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              mirrored
+                ? 'bg-[var(--accent)] text-white border border-orange-400/60 shadow-xs'
+                : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
+            }`}
+          >
+            <FlipHorizontal2 className="w-3 h-3" />
+            Flip Force
+          </button>
+        </div>
+      </div>
+
+      {/* Nano Banana Dusty Chalkboard + Animated SVG Layer */}
+      <div className="relative bg-[#0f172a] py-2 px-2">
+        <div
+          className="relative mx-auto w-full max-w-[348px] aspect-[428/760] rounded-lg overflow-hidden shadow-inner border border-slate-800/80 select-none"
+          style={{
+            backgroundColor: '#131c2e',
+            backgroundImage: `url('${FIELD_BG_URL}')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        >
+          {/* Subtle top/bottom vignette for legibility */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(11,17,30,0.35) 0%, rgba(11,17,30,0.06) 18%, rgba(11,17,30,0.06) 84%, rgba(11,17,30,0.42) 100%)',
+            }}
+          />
+
+          {/* Compact floating overlay badge */}
+          <div className="absolute top-2.5 inset-x-2.5 z-10 flex items-center justify-between pointer-events-none text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded-md bg-slate-950/75 border border-slate-700/70 text-slate-200">
+              {mirrored && activeShift.mirrorLabel ? activeShift.mirrorLabel : activeShift.label}
+            </span>
+            <span className="px-2 py-0.5 rounded-md bg-slate-950/75 border border-slate-700/70 text-teal-300">
+              Attacking ↑
+            </span>
+          </div>
+
+          <svg
+            viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
+            role="img"
+            aria-label={`Interactive chalkboard diagram for ${playName}`}
+            className="relative z-10 w-full h-full block touch-manipulation"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSpotlight(null);
+            }}
+          >
+            <defs>
+              <filter
+                id={`chalk-${uid}`}
+                filterUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width={CANVAS_W}
+                height={CANVAS_H}
+              >
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.9"
+                  numOctaves="2"
+                  seed="7"
+                  result="noise"
+                />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="noise"
+                  scale="1.35"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+
+              <filter id={`disc-glow-${uid}`} x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="4.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              {(Object.keys(ARROW_HEX) as ChalkArrowColor[]).map((c) => (
+                <marker
+                  key={c}
+                  id={`arr-${c}-${uid}`}
+                  viewBox="0 0 12 12"
+                  refX="8.5"
+                  refY="6"
+                  markerWidth="6.2"
+                  markerHeight="6.2"
+                  orient="auto"
+                >
+                  <path
+                    d="M 1.5 1.5 L 10 6 L 1.5 10.5"
+                    fill="none"
+                    stroke={ARROW_HEX[c]}
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </marker>
+              ))}
+            </defs>
+
+            {/* Zone overlays (for defensive or bracket looks) */}
+            {showDefense &&
+              activeShift.zones &&
+              activeShift.zones.map((z, i) => renderZone(z, i))}
+
+            {/* Chalk cut routes */}
+            <g>
+              {spec.players.map((p) => {
+                if (!p.route) return null;
+                const dPath = buildRoutePath(p.route, mirrored);
+                const colorHex = ARROW_HEX[p.route.color] ?? ARROW_HEX.cyan;
+                const isSelected =
+                  spotlight?.kind === 'offense' && spotlight.id === p.id;
+                const dimForShift = !isBaseShift;
+                const dimForSpotlight =
+                  Boolean(spotlight) && !isSelected;
+
+                const opacity = dimForShift
+                  ? 0.22
+                  : isSelected
+                    ? 1
+                    : dimForSpotlight
+                      ? 0.26
+                      : 0.92;
+
+                return (
+                  <g key={`route-${p.id}`} style={{ transition: 'opacity 180ms ease' }} opacity={opacity}>
+                    <path
+                      d={dPath}
+                      fill="none"
+                      stroke={colorHex}
+                      strokeWidth={isSelected ? 7.2 : 5.4}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeDasharray={p.route.dashed || dimForShift ? '10 8' : undefined}
+                      markerEnd={`url(#arr-${p.route.color}-${uid})`}
+                      filter={`url(#chalk-${uid})`}
+                    />
+                  </g>
+                );
+              })}
+            </g>
+
+            {/* Option D Coral Straight-Line Defenders (interactive tap-to-spotlight) */}
+            {showDefense && (
+              <g>
+                {renderedDefenders.map(({ defender, x, y, facing, length, displayLabel }) => {
+                  const rad = (facing * Math.PI) / 180 + Math.PI / 2;
+                  const half = length / 2;
+                  const x1 = x - Math.cos(rad) * half;
+                  const y1 = y - Math.sin(rad) * half;
+                  const x2 = x + Math.cos(rad) * half;
+                  const y2 = y + Math.sin(rad) * half;
+
+                  const isSelected =
+                    spotlight?.kind === 'defense' && spotlight.id === defender.id;
+                  const dimmed = Boolean(spotlight) && !isSelected;
+
+                  const offsetX = defender.fieldLabelOffset
+                    ? mirrored
+                      ? -defender.fieldLabelOffset[0]
+                      : defender.fieldLabelOffset[0]
+                    : 0;
+                  const offsetY = defender.fieldLabelOffset ? defender.fieldLabelOffset[1] : -18;
+
+                  return (
+                    <g
+                      key={defender.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Spotlight defender ${displayLabel}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleSpotlight('defense', defender.id);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          toggleSpotlight('defense', defender.id);
+                        }
+                      }}
+                      className="cursor-pointer focus:outline-none"
+                      opacity={dimmed ? 0.35 : 1}
+                      style={{ transition: 'opacity 180ms ease' }}
+                    >
+                      {/* Spotlight halo */}
+                      {isSelected && (
+                        <>
+                          <circle
+                            cx={x}
+                            cy={y}
+                            r={26}
+                            fill="rgba(244, 106, 85, 0.18)"
+                            stroke="#fb7185"
+                            strokeWidth={2}
+                            strokeDasharray="5 4"
+                          />
+                          <line
+                            x1={x1}
+                            y1={y1}
+                            x2={x2}
+                            y2={y2}
+                            stroke="#fda4af"
+                            strokeWidth={13}
+                            strokeLinecap="round"
+                            opacity={0.35}
+                          />
+                        </>
+                      )}
+
+                      {/* Generous invisible hit area for mobile thumbs */}
+                      <line
+                        x1={x1}
+                        y1={y1}
+                        x2={x2}
+                        y2={y2}
+                        stroke="transparent"
+                        strokeWidth={30}
+                        strokeLinecap="round"
+                      />
+
+                      {/* Option D straight grainy coral chalk bar */}
+                      <line
+                        x1={x1}
+                        y1={y1}
+                        x2={x2}
+                        y2={y2}
+                        stroke={isSelected ? '#ff8573' : '#f46a55'}
+                        strokeWidth={isSelected ? 7.4 : 6.2}
+                        strokeLinecap="round"
+                        filter={`url(#chalk-${uid})`}
+                      />
+                      <line
+                        x1={x1}
+                        y1={y1}
+                        x2={x2}
+                        y2={y2}
+                        stroke="#ffd0c7"
+                        strokeWidth={1.6}
+                        strokeLinecap="round"
+                        opacity={0.5}
+                      />
+
+                      {/* Subtle field tag (always on for showFieldLabel or when spotlighted) */}
+                      {(defender.showFieldLabel || isSelected) && (
+                        <g transform={`translate(${x + offsetX}, ${y + offsetY})`}>
+                          <rect
+                            x={-Math.max(18, displayLabel.length * 4.4 + 8)}
+                            y={-10}
+                            width={Math.max(36, displayLabel.length * 8.8 + 16)}
+                            height={18}
+                            rx={6}
+                            fill={isSelected ? '#9f1239' : 'rgba(15, 23, 42, 0.82)'}
+                            stroke={isSelected ? '#fda4af' : 'rgba(244, 106, 85, 0.55)'}
+                            strokeWidth={1.2}
+                          />
+                          <text
+                            x={0}
+                            y={2.5}
+                            textAnchor="middle"
+                            fill={isSelected ? '#fff1f2' : '#fecdd3'}
+                            fontSize="10.5"
+                            fontWeight="800"
+                            fontFamily="system-ui, -apple-system, sans-serif"
+                          >
+                            {displayLabel}
+                          </text>
+                        </g>
+                      )}
+                    </g>
+                  );
+                })}
+              </g>
+            )}
+
+            {/* Option 2 Teal Chalk O Offensive Players (interactive tap-to-spotlight) */}
+            <g>
+              {renderedPlayers.map(({ player, x, y, displayLabel }) => {
+                const isSelected =
+                  spotlight?.kind === 'offense' && spotlight.id === player.id;
+                const dimmed = Boolean(spotlight) && !isSelected;
+
+                return (
+                  <g
+                    key={player.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Spotlight player ${displayLabel}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleSpotlight('offense', player.id);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleSpotlight('offense', player.id);
+                      }
+                    }}
+                    className="cursor-pointer focus:outline-none"
+                    opacity={dimmed ? 0.42 : 1}
+                    style={{ transition: 'opacity 180ms ease' }}
+                  >
+                    {/* Generous mobile touch hit area */}
+                    <circle cx={x} cy={y} r={26} fill="transparent" />
+
+                    {/* Spotlight halo */}
+                    {isSelected && (
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r={24}
+                        fill="rgba(42, 237, 193, 0.18)"
+                        stroke="#5eead4"
+                        strokeWidth={2}
+                        strokeDasharray="5 4"
+                      />
+                    )}
+
+                    {/* Dark slate interior + Option 2 powdery teal chalk O ring */}
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={isSelected ? 19 : 17.5}
+                      fill="rgba(20, 31, 48, 0.94)"
+                      stroke={isSelected ? '#5eead4' : '#2aedc1'}
+                      strokeWidth={isSelected ? 3.8 : 3.2}
+                      filter={`url(#chalk-${uid})`}
+                    />
+
+                    {/* Crisp centered white label */}
+                    <text
+                      x={x}
+                      y={y + 5.5}
+                      textAnchor="middle"
+                      fill="#f8fafc"
+                      fontSize="16"
+                      fontWeight="800"
+                      fontFamily="system-ui, -apple-system, sans-serif"
+                    >
+                      {displayLabel}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+
+            {/* Prominent Glowing Gold Chalk Frisbee */}
+            <g className="pointer-events-none" filter={`url(#disc-glow-${uid})`}>
+              <circle cx={discXY[0]} cy={discXY[1]} r={13} fill="rgba(250, 204, 21, 0.25)" />
+              <circle
+                cx={discXY[0]}
+                cy={discXY[1]}
+                r={7.5}
+                fill="#facc15"
+                stroke="#fef9c3"
+                strokeWidth={2}
+              />
+              <circle
+                cx={discXY[0]}
+                cy={discXY[1]}
+                r={3.5}
+                fill="none"
+                stroke="#ca8a04"
+                strokeWidth={1.1}
+                opacity={0.75}
+              />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      {/* Interactive Controls Deck */}
+      <div className="p-3 bg-slate-900/95 border-t border-slate-800 space-y-3">
+        {/* 1. Playback Scrubber & Beats */}
+        {hasRoutes && (
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleTogglePlay}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-extrabold transition-colors cursor-pointer shrink-0"
+              >
+                {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                <span>{playing ? 'Pause' : t >= 0.99 ? 'Replay' : 'Play'}</span>
+              </button>
+
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={Math.round(t * 100)}
+                aria-label="Play timeline scrubber"
+                onChange={(e) => handleSeek(Number(e.target.value) / 100)}
+                className="flex-1 accent-orange-500 cursor-pointer h-2"
+              />
+
+              <button
+                type="button"
+                onClick={() => setSpeed((s) => (s === 1 ? 0.5 : 1))}
+                title="Toggle playback speed"
+                className="px-2 py-1.5 min-h-[36px] rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer shrink-0"
+              >
+                {speed}×
+              </button>
+
+              <button
+                type="button"
+                onClick={handleReset}
+                title="Reset chalkboard"
+                aria-label="Reset chalkboard"
+                className="p-2 min-h-[36px] rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 cursor-pointer shrink-0"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {spec.beats && spec.beats.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                {spec.beats.map((b) => {
+                  const active = isBaseShift && activeBeat?.id === b.id;
+                  const lbl = mirrored && b.mirrorLabel ? b.mirrorLabel : b.label;
+                  return (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => handleSeek(b.t)}
+                      className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-teal-500/20 text-teal-300 border border-teal-500/50'
+                          : 'bg-slate-800/90 text-slate-300 border border-slate-700/80 hover:bg-slate-700'
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* 2. Defensive Swing Shifts */}
+        {shifts.length > 1 && (
+          <div className="space-y-1.5 pt-2 border-t border-slate-800/90">
+            <div className="flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+              <span>Defensive Swing Shifts</span>
+              <span className="text-rose-300/90">Tap to Swing Disc</span>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5">
+              {shifts.map((sh, idx) => {
+                const selected = idx === shiftIdx;
+                const lbl = mirrored && sh.mirrorLabel ? sh.mirrorLabel : sh.label;
+                return (
+                  <button
+                    key={sh.id}
+                    type="button"
+                    onClick={() => transitionToShift(idx)}
+                    className={`px-2 py-1.5 min-h-[34px] rounded-lg text-[11px] font-bold text-center leading-tight transition-colors cursor-pointer ${
+                      selected
+                        ? 'bg-rose-600 text-white border border-rose-400/70 shadow-xs'
+                        : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* 3. Active Spotlight / Beat Coaching Cue */}
+        <div
+          className={`rounded-xl border p-2.5 text-xs leading-relaxed transition-colors ${
+            spotlightInfo?.kind === 'defense'
+              ? 'bg-rose-950/40 border-rose-500/40 text-rose-100'
+              : spotlightInfo?.kind === 'offense'
+                ? 'bg-teal-950/40 border-teal-500/40 text-teal-100'
+                : 'bg-slate-950/70 border-slate-800 text-slate-200'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <span
+              className={`text-[10px] font-extrabold uppercase tracking-wider ${
+                spotlightInfo?.kind === 'defense'
+                  ? 'text-rose-300'
+                  : spotlightInfo?.kind === 'offense'
+                    ? 'text-teal-300'
+                    : 'text-amber-300'
+              }`}
+            >
+              {spotlightInfo
+                ? spotlightInfo.badge
+                : !isBaseShift
+                  ? `Shift Read · ${mirrored && activeShift.mirrorLabel ? activeShift.mirrorLabel : activeShift.label}`
+                  : activeBeat
+                    ? `${mirrored && activeBeat.mirrorLabel ? activeBeat.mirrorLabel : activeBeat.label}`
+                    : 'Coaching Read'}
+            </span>
+            {spotlightInfo && (
+              <button
+                type="button"
+                onClick={() => setSpotlight(null)}
+                className="inline-flex items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-white cursor-pointer"
+              >
+                <X className="w-3 h-3" />
+                Clear
+              </button>
+            )}
+          </div>
+          <p className="text-[12px] leading-snug">
+            {spotlightInfo
+              ? spotlightInfo.text
+              : !isBaseShift
+                ? activeShiftNote
+                : activeBeat
+                  ? mirrored && activeBeat.mirrorNote
+                    ? activeBeat.mirrorNote
+                    : activeBeat.note
+                  : activeShiftNote}
+          </p>
+        </div>
+
+        {/* 4. Quick Tap-to-Spotlight Chips (Defense & Offense) */}
+        <div className="space-y-1.5 pt-1">
+          {showDefense && renderedDefenders.length > 0 && (
+            <div className="flex items-center gap-1 flex-wrap">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-300 mr-1">
+                Defense:
+              </span>
+              {renderedDefenders.map(({ defender, displayLabel }) => {
+                const selected =
+                  spotlight?.kind === 'defense' && spotlight.id === defender.id;
+                return (
+                  <button
+                    key={defender.id}
+                    type="button"
+                    onClick={() => toggleSpotlight('defense', defender.id)}
+                    className={`px-2 py-0.5 min-h-[26px] rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                      selected
+                        ? 'bg-rose-500 text-white border border-rose-300'
+                        : 'bg-slate-800/90 text-rose-200 border border-rose-500/30 hover:border-rose-400'
+                    }`}
+                  >
+                    {displayLabel}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="flex items-center gap-1 flex-wrap">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-300 mr-1">
+              Offense:
+            </span>
+            {renderedPlayers.map(({ player, displayLabel }) => {
+              const selected =
+                spotlight?.kind === 'offense' && spotlight.id === player.id;
+              return (
+                <button
+                  key={player.id}
+                  type="button"
+                  onClick={() => toggleSpotlight('offense', player.id)}
+                  className={`px-2 py-0.5 min-h-[26px] rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                    selected
+                      ? 'bg-teal-500 text-slate-950 border border-teal-200'
+                      : 'bg-slate-800/90 text-teal-200 border border-teal-500/30 hover:border-teal-400'
+                  }`}
+                >
+                  {displayLabel}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
