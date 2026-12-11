@@ -639,6 +639,45 @@
     "videoUrl": ""
   },
   {
+    "id": "moses",
+    "name": "Moses",
+    "situation": "Midfield Offense",
+    "formation": "Ho Stack",
+    "level": "Beginner",
+    "summary": "A Horizontal Stack play where the middle two cutters (b and c) part outward to the sidelines to clear the middle lane, and rail cutters a and d fill that open middle space (call out who cuts first between a and d).",
+    "setupHistory": "Horizontal Stack with 3 Handlers (1, 2, 3) and 4 Cutters (a, b, c, d). Listed in the Shrimp Glossary (MOSES)—the middle parts like the sea so the rails can attack center turf.",
+    "steps": [
+      "Align handlers 1, 2, 3 behind the disc and cutters a, b, c, d horizontally downfield. Before the pull or initiation, call out whether Cutter a or Cutter d cuts first.",
+      "Middle cutters b and c simultaneously clear out underneath toward opposite sidelines (b clears left, c clears right), dragging their defenders out of the center lane.",
+      "The designated first rail cutter (a or d) pushes straight up the sideline to set up their defender, then slashes diagonally back into the wide-open middle lane.",
+      "The opposite rail cutter pushes deeper up their rail and cuts diagonally into the upper-middle continuation window behind the first fill cut."
+    ],
+    "whenToUse": [
+      "Against teams crowding or poach-shading the middle lanes in Ho Stack.",
+      "When you want to isolate your fastest rail cutters (a and d) attacking wide-open center grass."
+    ],
+    "coachingKeys": [
+      "Always call out in the huddle whether Cutter a or Cutter d is cutting first so both rails don't arrive in the middle at the same time.",
+      "Cutters b and c must commit all the way to the sidelines so the middle stays completely clear.",
+      "Rail cutters: push vertically up the sideline first to get your defender running deep before planting back inside."
+    ],
+    "relatedTerms": [
+      "rail-cutter",
+      "fill-cutter",
+      "clear",
+      "slash-cut",
+      "continuation-cut"
+    ],
+    "diagramUrl": "diagrams/moses-1.png",
+    "diagrams": [
+      {
+        "label": "Moses Base",
+        "url": "diagrams/moses-1.png"
+      }
+    ],
+    "videoUrl": ""
+  },
+  {
     "id": "zipper",
     "name": "Zipper",
     "situation": "Pull Play",
