@@ -149,7 +149,7 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
         </div>
 
         {/* Category Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {(['All', ...GLOSSARY_CATEGORIES] as const).map((cat) => {
             const active = category === cat;
             return (
@@ -157,7 +157,7 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`shrink-0 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 min-h-[32px] sm:min-h-[34px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-[var(--accent)] text-white shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
