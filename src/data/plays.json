@@ -4198,8 +4198,8 @@
           "mirrorLabel": "c",
           "x": 164,
           "y": 336,
-          "role": "Left-Mid Cutter (b): Explode diagonally deep-right to the peak of the diamond, plant hard, and cut back under on the open side.",
-          "mirrorRole": "Right-Mid Cutter (c): Explode diagonally deep-left to the peak of the diamond, plant hard, and cut back under on the open side.",
+          "role": "Left-Mid Cutter (b): Drive sharply vertical deep first to clear the middle and sell the huck, then plant hard and cut back under toward the open right lane.",
+          "mirrorRole": "Right-Mid Cutter (c): Drive sharply vertical deep first to clear the middle and sell the huck, then plant hard and cut back under toward the open left lane.",
           "route": {
             "color": "magenta",
             "curve": "polyline",
@@ -4209,12 +4209,12 @@
                 336
               ],
               [
-                242,
-                198
+                186,
+                188
               ],
               [
-                282,
-                304
+                278,
+                326
               ]
             ],
             "startAt": 0.04,
@@ -4227,8 +4227,8 @@
           "mirrorLabel": "b",
           "x": 272,
           "y": 336,
-          "role": "Right-Mid Cutter (c): Slash hard diagonally under toward the middle-left pocket, then plant and burst back up toward the break lane to complete the diamond.",
-          "mirrorRole": "Left-Mid Cutter (b): Slash hard diagonally under toward the middle-right pocket, then plant and burst back up toward the break lane to complete the diamond.",
+          "role": "Right-Mid Cutter (c): Slash hard horizontally across toward the break side into the space b just vacated, then plant and turn deep up the break lane.",
+          "mirrorRole": "Left-Mid Cutter (b): Slash hard horizontally across toward the break side into the space c just vacated, then plant and turn deep up the break lane.",
           "route": {
             "color": "gold",
             "curve": "polyline",
@@ -4238,15 +4238,15 @@
                 336
               ],
               [
-                202,
-                488
+                156,
+                400
               ],
               [
-                156,
-                378
+                134,
+                268
               ]
             ],
-            "startAt": 0.16,
+            "startAt": 0.14,
             "endAt": 0.92
           }
         },
@@ -4296,27 +4296,28 @@
           "mirrorNote": "Flipped Force-Backhand Iron setup isolating middle cutters c and b in the center."
         },
         {
-          "id": "b-peak",
-          "label": "1. b Peaks Deep",
-          "mirrorLabel": "1. c Peaks Deep",
-          "t": 0.4,
-          "note": "Cutter b drives diagonally deep-right to pull Db upfield while Cutter c begins slashing underneath toward the middle.",
-          "mirrorNote": "Cutter c drives diagonally deep-left to pull Dc upfield while Cutter b begins slashing underneath toward the middle."
+          "id": "b-vertical",
+          "label": "1. b Deep + c Across",
+          "mirrorLabel": "1. c Deep + b Across",
+          "t": 0.42,
+          "note": "Cutter b explodes vertically deep first while Cutter c slashes horizontally across the middle toward the break side.",
+          "mirrorNote": "Cutter c explodes vertically deep first while Cutter b slashes horizontally across the middle toward the break side."
         },
         {
-          "id": "c-slash",
-          "label": "2. c Slashes Under",
-          "mirrorLabel": "2. b Slashes Under",
+          "id": "b-under",
+          "label": "2. b Under + c Plants",
+          "mirrorLabel": "2. c Under + b Plants",
           "t": 0.72,
-          "note": "Cutter c hits the low diamond apex in the center lane while Cutter b snaps sharply back under on the right.",
-          "mirrorNote": "Cutter b hits the low diamond apex in the center lane while Cutter c snaps sharply back under on the left."
+          "note": "Cutter b plants at the peak and cuts hard under toward the open side while Cutter c reaches the break-side pocket and plants.",
+          "mirrorNote": "Cutter c plants at the peak and cuts hard under toward the open side while Cutter b reaches the break-side pocket and plants."
         },
         {
-          "id": "finish",
-          "label": "3. Diamond Counter",
+          "id": "c-deep",
+          "label": "3. c Turns Deep",
+          "mirrorLabel": "3. b Turns Deep",
           "t": 1.0,
-          "note": "Cutter c accelerates back up toward the break side as a crisp counter if the initial under window is taken away.",
-          "mirrorNote": "Cutter b accelerates back up toward the break side as a crisp counter if the initial under window is taken away."
+          "note": "If the horizontal under isn't hit, Cutter c bursts straight deep up the break-side lane as a strong continuation counter.",
+          "mirrorNote": "If the horizontal under isn't hit, Cutter b bursts straight deep up the break-side lane as a strong continuation counter."
         }
       ],
       "shifts": [
@@ -4386,8 +4387,8 @@
               "y": 308,
               "facing": 70,
               "length": 34,
-              "role": "Mid Defender (on b): Respect b's diagonal deep push and recover quickly underneath when b plants at the peak.",
-              "mirrorRole": "Mid Defender (on c): Respect c's diagonal deep push and recover quickly underneath when c plants at the peak.",
+              "role": "Mid Defender (on b): Respect b's vertical deep burst without getting burned over the top, then drop hips fast to contest b's hard under cutback.",
+              "mirrorRole": "Mid Defender (on c): Respect c's vertical deep burst without getting burned over the top, then drop hips fast to contest c's hard under cutback.",
               "track": {
                 "curve": "polyline",
                 "points": [
@@ -4396,12 +4397,12 @@
                     308
                   ],
                   [
-                    248,
-                    212
+                    206,
+                    198
                   ],
                   [
-                    268,
-                    290
+                    264,
+                    312
                   ]
                 ],
                 "startAt": 0.08,
@@ -4417,8 +4418,8 @@
               "y": 308,
               "facing": 78,
               "length": 34,
-              "role": "Mid Defender (on c): Fight underneath c's sharp slash to the middle apex and stay hip-to-hip through the turn back upline.",
-              "mirrorRole": "Mid Defender (on b): Fight underneath b's sharp slash to the middle apex and stay hip-to-hip through the turn back upline.",
+              "role": "Mid Defender (on c): Fight underneath c's fast horizontal slash across the middle and turn hips quickly when c pivots deep up the break lane!",
+              "mirrorRole": "Mid Defender (on b): Fight underneath b's fast horizontal slash across the middle and turn hips quickly when b pivots deep up the break lane!",
               "track": {
                 "curve": "polyline",
                 "points": [
@@ -4427,15 +4428,15 @@
                     308
                   ],
                   [
-                    222,
-                    464
+                    176,
+                    384
                   ],
                   [
-                    178,
-                    368
+                    156,
+                    282
                   ]
                 ],
-                "startAt": 0.2,
+                "startAt": 0.18,
                 "endAt": 0.96,
                 "endFacing": 66
               }
