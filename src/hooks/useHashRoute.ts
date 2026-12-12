@@ -10,15 +10,15 @@ export interface RouteState {
 
 function parseHash(hash: string): RouteState {
   const clean = hash.replace(/^#\/?/, '').trim();
-  if (!clean || clean === 'glossary') {
+  if (!clean || clean === 'plays') {
+    return { tab: 'plays', termId: null, playId: null };
+  }
+  if (clean === 'glossary') {
     return { tab: 'glossary', termId: null, playId: null };
   }
   if (clean.startsWith('term/')) {
     const id = decodeURIComponent(clean.slice('term/'.length)).trim();
     return { tab: 'glossary', termId: id || null, playId: null };
-  }
-  if (clean === 'plays') {
-    return { tab: 'plays', termId: null, playId: null };
   }
   if (clean.startsWith('play/')) {
     const id = decodeURIComponent(clean.slice('play/'.length)).trim();
@@ -27,7 +27,7 @@ function parseHash(hash: string): RouteState {
   if (clean === 'flashcards') {
     return { tab: 'flashcards', termId: null, playId: null };
   }
-  return { tab: 'glossary', termId: null, playId: null };
+  return { tab: 'plays', termId: null, playId: null };
 }
 
 export function useHashRoute() {

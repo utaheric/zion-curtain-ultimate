@@ -2,8 +2,11 @@ import { useState, useMemo, useEffect } from 'react';
 import {
   Search,
   X,
+  ArrowLeft,
   ChevronDown,
   ChevronUp,
+  ChevronLeft,
+  ChevronRight,
   Link2,
   Check,
   ExternalLink,
@@ -17,7 +20,6 @@ import {
 import {
   PLAY_SITUATIONS,
   type GlossaryTerm,
-  type PlayDiagram,
   type PlaySituation,
   type SetPlay,
 } from '../types';
@@ -29,10 +31,20 @@ interface PlaysViewProps {
   terms: GlossaryTerm[];
   activePlayId: string | null;
   onSelectPlay: (playId: string) => void;
+  onClosePlay: () => void;
   onSelectTerm: (termId: string) => void;
 }
 
+type StackFilter = 'All' | 'Vertical Stack' | '3-2 / Split' | 'Horizontal';
 type PlayFocusFilter = 'All' | 'Deep Shot' | 'Under / Iso' | 'Has Counters' | 'Game Film';
+type DetailTab = 'steps' | 'reads' | 'film';
+
+const STACK_FILTERS: { id: StackFilter; label: string }[] = [
+  { id: 'All', label: 'All Stacks' },
+  { id: 'Vertical Stack', label: 'Vertical Stack' },
+  { id: '3-2 / Split', label: '3-2 / Split' },
+  { id: 'Horizontal', label: 'Horizontal' },
+];
 
 const FOCUS_FILTERS: { id: PlayFocusFilter; label: string }[] = [
   { id: 'All', label: 'All Focuses' },
@@ -64,33 +76,6 @@ const UNDER_ISO_PLAY_IDS = new Set([
   'dominator',
 ]);
 
-function matchesFocusFilter(play: SetPlay, focus: PlayFocusFilter): boolean {
-  if (focus === 'All') return true;
-  if (focus === 'Has Counters') {
-    return Boolean(play.interactive?.counters && play.interactive.counters.length > 0);
-  }
-  if (focus === 'Game Film') {
-    return Boolean((play.filmExamples && play.filmExamples.length > 0) || play.videoUrl);
-  }
-  if (play.situation === 'Defense') return false;
-  if (focus === 'Deep Shot') {
-    return DEEP_SHOT_PLAY_IDS.has(play.id);
-  }
-  if (focus === 'Under / Iso') {
-    return UNDER_ISO_PLAY_IDS.has(play.id) || !DEEP_SHOT_PLAY_IDS.has(play.id);
-  }
-  return true;
-}
-
-type StackFilter = 'All' | 'Vertical Stack' | '3-2 / Split' | 'Horizontal';
-
-const STACK_FILTERS: { id: StackFilter; label: string }[] = [
-  { id: 'All', label: 'All Stacks' },
-  { id: 'Vertical Stack', label: 'Vertical Stack' },
-  { id: '3-2 / Split', label: '3-2 / Split' },
-  { id: 'Horizontal', label: 'Horizontal' },
-];
-
 function matchesStackFilter(play: SetPlay, stack: StackFilter): boolean {
   if (stack === 'All') return true;
   if (play.situation === 'Defense') return false;
@@ -111,19 +96,22 @@ function matchesStackFilter(play: SetPlay, stack: StackFilter): boolean {
   return true;
 }
 
-function resolveDiagramSrc(diagramUrl: string): string {
-  if (/^https?:\/\//i.test(diagramUrl)) return diagramUrl;
-  return `./${diagramUrl.replace(/^\.?\//, '')}`;
-}
-
-function getPlayDiagrams(play: SetPlay): PlayDiagram[] {
-  if (play.diagrams && play.diagrams.length > 0) {
-    return play.diagrams.filter((d) => Boolean(d.url && d.url.trim()));
+function matchesFocusFilter(play: SetPlay, focus: PlayFocusFilter): boolean {
+  if (focus === 'All') return true;
+  if (focus === 'Has Counters') {
+    return Boolean(play.interactive?.counters && play.interactive.counters.length > 0);
   }
-  if (play.diagramUrl && play.diagramUrl.trim()) {
-    return [{ label: 'Play Diagram', url: play.diagramUrl.trim() }];
+  if (focus === 'Game Film') {
+    return Boolean((play.filmExamples && play.filmExamples.length > 0) || play.videoUrl);
   }
-  return [];
+  if (play.situation === 'Defense') return false;
+  if (focus === 'Deep Shot') {
+    return DEEP_SHOT_PLAY_IDS.has(play.id);
+  }
+  if (focus === 'Under / Iso') {
+    return UNDER_ISO_PLAY_IDS.has(play.id) || !DEEP_SHOT_PLAY_IDS.has(play.id);
+  }
+  return true;
 }
 
 export function PlaysView({
@@ -131,6 +119,7 @@ export function PlaysView({
   terms,
   activePlayId,
   onSelectPlay,
+  onClosePlay,
   onSelectTerm,
 }: PlaysViewProps) {
   const [search, setSearch] = useState('');
@@ -139,12 +128,8 @@ export function PlaysView({
   const [focus, setFocus] = useState<PlayFocusFilter>('All');
   const [showPhilosophy, setShowPhilosophy] = useState(false);
   const [philosophyTab, setPhilosophyTab] = useState<'offense' | 'defense'>('offense');
-  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => {
-    return new Set(activePlayId ? [activePlayId] : plays[0]?.id ? [plays[0].id] : []);
-  });
-  const [activeDiagramIdx, setActiveDiagramIdx] = useState<Record<string, number>>({});
+  const [detailTab, setDetailTab] = useState<DetailTab>('steps');
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
 
   const termMap = useMemo(() => {
     const map = new Map<string, GlossaryTerm>();
@@ -152,31 +137,26 @@ export function PlaysView({
     return map;
   }, [terms]);
 
+  const availableSituations = useMemo(
+    () => PLAY_SITUATIONS.filter((sit) => plays.some((p) => p.situation === sit)),
+    [plays],
+  );
+
+  const activePlay = useMemo(
+    () => (activePlayId ? plays.find((p) => p.id === activePlayId) ?? null : null),
+    [plays, activePlayId],
+  );
+
   useEffect(() => {
     if (!activePlayId) return;
     const target = plays.find((p) => p.id === activePlayId);
     if (!target) return;
 
-    setSearch('');
-    setSituation('All');
-    setStack('All');
-    setFocus('All');
+    setDetailTab('steps');
     if (target.situation === 'Defense') {
       setPhilosophyTab('defense');
     }
-    setExpandedIds((prev) => {
-      const next = new Set(prev);
-      next.add(activePlayId);
-      return next;
-    });
-
-    const timer = window.setTimeout(() => {
-      const el = document.getElementById(`play-card-${activePlayId}`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 60);
-    return () => window.clearTimeout(timer);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activePlayId, plays]);
 
   useEffect(() => {
@@ -204,18 +184,6 @@ export function PlaysView({
     });
   }, [plays, search, situation, stack, focus]);
 
-  const toggleExpand = (id: string) => {
-    setExpandedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-  };
-
   const handleCopyLink = async (id: string) => {
     const url = `${window.location.origin}${window.location.pathname}#play/${encodeURIComponent(id)}`;
     try {
@@ -227,9 +195,336 @@ export function PlaysView({
     }
   };
 
+  const resetAllFilters = () => {
+    setSearch('');
+    setSituation('All');
+    setStack('All');
+    setFocus('All');
+  };
+
   const hasActiveFilters =
     search.trim() !== '' || situation !== 'All' || stack !== 'All' || focus !== 'All';
 
+  // MODE A: Dedicated Play Detail Screen
+  if (activePlay) {
+    const navList = filteredPlays.some((p) => p.id === activePlay.id) ? filteredPlays : plays;
+    const navIdx = navList.findIndex((p) => p.id === activePlay.id);
+    const prevPlay = navIdx > 0 ? navList[navIdx - 1] : null;
+    const nextPlay = navIdx >= 0 && navIdx < navList.length - 1 ? navList[navIdx + 1] : null;
+
+    const filmList =
+      activePlay.filmExamples && activePlay.filmExamples.length > 0
+        ? activePlay.filmExamples
+        : activePlay.videoUrl
+          ? [{ label: 'Watch Play Film', url: activePlay.videoUrl }]
+          : [];
+
+    const hasReads = Boolean(
+      activePlay.setupHistory ||
+        (activePlay.whenToUse && activePlay.whenToUse.length > 0) ||
+        (activePlay.variations && activePlay.variations.length > 0) ||
+        activePlay.relatedTerms.some((id) => termMap.has(id)),
+    );
+
+    const effectiveTab: DetailTab =
+      detailTab === 'film' && filmList.length === 0
+        ? 'steps'
+        : detailTab === 'reads' && !hasReads
+          ? 'steps'
+          : detailTab;
+
+    const counterCount = activePlay.interactive?.counters?.length ?? 0;
+
+    return (
+      <section aria-label={activePlay.name} className="space-y-3.5">
+        {/* Top Play Detail Navigation Bar */}
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onClosePlay}
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>All Plays</span>
+          </button>
+
+          <div className="flex items-center gap-1.5">
+            <div className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden">
+              <button
+                type="button"
+                disabled={!prevPlay}
+                onClick={() => prevPlay && onSelectPlay(prevPlay.id)}
+                title={prevPlay ? `Previous: ${prevPlay.name}` : 'First play'}
+                aria-label={prevPlay ? `Previous play: ${prevPlay.name}` : 'No previous play'}
+                className="p-2 min-h-[40px] min-w-[38px] inline-flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:cursor-default cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <span className="px-2 text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums border-x border-slate-200 dark:border-slate-700">
+                {navIdx + 1} / {navList.length}
+              </span>
+              <button
+                type="button"
+                disabled={!nextPlay}
+                onClick={() => nextPlay && onSelectPlay(nextPlay.id)}
+                title={nextPlay ? `Next: ${nextPlay.name}` : 'Last play'}
+                aria-label={nextPlay ? `Next play: ${nextPlay.name}` : 'No next play'}
+                className="p-2 min-h-[40px] min-w-[38px] inline-flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:cursor-default cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleCopyLink(activePlay.id)}
+              title="Copy direct link to this play"
+              aria-label={`Copy link to ${activePlay.name}`}
+              className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+            >
+              {copiedId === activePlay.id ? (
+                <>
+                  <Check className="w-4 h-4 text-emerald-500" />
+                  <span className="hidden sm:inline text-emerald-600 dark:text-emerald-400">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="w-4 h-4" />
+                  <span className="hidden sm:inline">Share</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Compact Play Header */}
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs space-y-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[var(--accent)] text-white">
+              {activePlay.situation}
+            </span>
+            <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              {activePlay.formation}
+            </span>
+            {counterCount > 0 && (
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                {counterCount} {counterCount === 1 ? 'Counter' : 'Counters'}
+              </span>
+            )}
+          </div>
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            {activePlay.name}
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            {activePlay.summary}
+          </p>
+        </div>
+
+        {/* Chalkboard + Tabbed Play Breakdown */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div className="lg:col-span-5">
+            {activePlay.interactive ? (
+              <InteractiveChalkboard
+                playId={activePlay.id}
+                playName={activePlay.name}
+                spec={activePlay.interactive}
+              />
+            ) : (
+              <FieldPlaceholder
+                formation={activePlay.formation}
+                situation={activePlay.situation}
+              />
+            )}
+          </div>
+
+          <div className="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+            {/* Breakdown Tabs */}
+            <div
+              role="tablist"
+              aria-label="Play breakdown sections"
+              className="flex items-center gap-1 p-1.5 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={effectiveTab === 'steps'}
+                onClick={() => setDetailTab('steps')}
+                className={`flex-1 px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  effectiveTab === 'steps'
+                    ? 'bg-white dark:bg-slate-900 text-[var(--accent)] shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                Steps &amp; Keys
+              </button>
+
+              {hasReads && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={effectiveTab === 'reads'}
+                  onClick={() => setDetailTab('reads')}
+                  className={`flex-1 px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                    effectiveTab === 'reads'
+                      ? 'bg-white dark:bg-slate-900 text-[var(--accent)] shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  Reads &amp; Setup
+                </button>
+              )}
+
+              {filmList.length > 0 && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={effectiveTab === 'film'}
+                  onClick={() => setDetailTab('film')}
+                  className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                    effectiveTab === 'film'
+                      ? 'bg-white dark:bg-slate-900 text-[var(--accent)] shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <Film className="w-3.5 h-3.5" />
+                  <span>Film ({filmList.length})</span>
+                </button>
+              )}
+            </div>
+
+            {/* Active Tab Panel */}
+            <div className="p-4 space-y-4">
+              {effectiveTab === 'steps' && (
+                <>
+                  <div>
+                    <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                      Action &amp; Progression
+                    </h2>
+                    <ol className="space-y-2.5">
+                      {activePlay.steps.map((step, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-sm text-slate-800 dark:text-slate-200"
+                        >
+                          <span className="shrink-0 w-6 h-6 rounded-full bg-[var(--accent)] text-white text-xs font-extrabold flex items-center justify-center mt-0.5">
+                            {idx + 1}
+                          </span>
+                          <span className="leading-relaxed">{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  {activePlay.coachingKeys.length > 0 && (
+                    <div className="rounded-xl bg-orange-50 dark:bg-orange-950/30 border border-orange-200/80 dark:border-orange-900/50 p-3.5 space-y-1.5">
+                      <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">
+                        <Target className="w-4 h-4" />
+                        <span>Coaching Keys</span>
+                      </div>
+                      <ul className="space-y-1.5 text-xs leading-relaxed text-slate-800 dark:text-orange-100 list-disc pl-4">
+                        {activePlay.coachingKeys.map((keyItem, idx) => (
+                          <li key={idx}>{keyItem}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {effectiveTab === 'reads' && (
+                <div className="space-y-3.5">
+                  {activePlay.whenToUse && activePlay.whenToUse.length > 0 && (
+                    <div className="rounded-xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-900/50 p-3.5 space-y-1.5">
+                      <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">
+                        <Compass className="w-4 h-4" />
+                        <span>When to Use</span>
+                      </div>
+                      <ul className="space-y-1 text-xs leading-relaxed text-slate-800 dark:text-sky-100 list-disc pl-4">
+                        {activePlay.whenToUse.map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {activePlay.variations && activePlay.variations.length > 0 && (
+                    <div className="rounded-xl bg-purple-50/80 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-900/50 p-3.5 space-y-1.5">
+                      <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-300">
+                        <Sparkles className="w-4 h-4" />
+                        <span>Variations &amp; Reads</span>
+                      </div>
+                      <ul className="space-y-1 text-xs leading-relaxed text-slate-800 dark:text-purple-100 list-disc pl-4">
+                        {activePlay.variations.map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {activePlay.setupHistory && (
+                    <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-3.5">
+                      <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                        Setup &amp; History
+                      </div>
+                      <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                        {activePlay.setupHistory}
+                      </p>
+                    </div>
+                  )}
+
+                  {activePlay.relatedTerms.some((id) => termMap.has(id)) && (
+                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs font-bold text-slate-500 dark:text-slate-400 mr-1">
+                        Vocab &amp; Glossary:
+                      </span>
+                      {activePlay.relatedTerms.map((termId) => {
+                        const termObj = termMap.get(termId);
+                        if (!termObj) return null;
+                        return (
+                          <button
+                            key={termId}
+                            type="button"
+                            onClick={() => onSelectTerm(termId)}
+                            className="px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                          >
+                            {termObj.term} →
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {effectiveTab === 'film' && filmList.length > 0 && (
+                <div className="space-y-2.5">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Game Film Examples
+                  </div>
+                  <div className="space-y-2">
+                    {filmList.map((clip, idx) => (
+                      <a
+                        key={idx}
+                        href={clip.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                      >
+                        <span className="truncate">{clip.label}</span>
+                        <ExternalLink className="w-4 h-4 shrink-0 text-[var(--accent)]" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // MODE B: Playbook Index Screen
   return (
     <section aria-label="Set Plays" className="space-y-4">
       {/* Collapsible Playbook Philosophy Banner (Offense & Defense) */}
@@ -371,9 +666,9 @@ export function PlaysView({
           )}
         </div>
 
-        {/* Situation Pills */}
+        {/* Situation Pills (non-empty only) */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          {(['All', ...PLAY_SITUATIONS] as const).map((sit) => {
+          {(['All', ...availableSituations] as const).map((sit) => {
             const active = situation === sit;
             return (
               <button
@@ -467,12 +762,7 @@ export function PlaysView({
             {hasActiveFilters && (
               <button
                 type="button"
-                onClick={() => {
-                  setSearch('');
-                  setSituation('All');
-                  setStack('All');
-                  setFocus('All');
-                }}
+                onClick={resetAllFilters}
                 className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold hover:underline cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -483,7 +773,7 @@ export function PlaysView({
         </div>
       </div>
 
-      {/* Play Cards */}
+      {/* Playbook Index Cards Grid */}
       {filteredPlays.length === 0 ? (
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-3">
           <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
@@ -491,12 +781,7 @@ export function PlaysView({
           </p>
           <button
             type="button"
-            onClick={() => {
-              setSearch('');
-              setSituation('All');
-              setStack('All');
-              setFocus('All');
-            }}
+            onClick={resetAllFilters}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -504,314 +789,51 @@ export function PlaysView({
           </button>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {filteredPlays.map((play) => {
-            const expanded = expandedIds.has(play.id);
-            const isHighlighted = activePlayId === play.id;
-            const playDiagrams = getPlayDiagrams(play);
-            const currentIdx = Math.min(activeDiagramIdx[play.id] ?? 0, Math.max(0, playDiagrams.length - 1));
-            const currentDiagram = playDiagrams[currentIdx];
-            const imageKey = currentDiagram ? `${play.id}:${currentDiagram.url}` : '';
-            const showChalkDiagram = Boolean(currentDiagram && !failedImages.has(imageKey));
-
-            const filmList =
-              play.filmExamples && play.filmExamples.length > 0
-                ? play.filmExamples
-                : play.videoUrl
-                  ? [{ label: 'Watch Play Film', url: play.videoUrl }]
-                  : [];
+            const counterCount = play.interactive?.counters?.length ?? 0;
+            const filmCount = play.filmExamples?.length ?? (play.videoUrl ? 1 : 0);
 
             return (
-              <article
+              <button
                 key={play.id}
-                id={`play-card-${play.id}`}
-                className={`scroll-mt-20 rounded-2xl border bg-white dark:bg-slate-900 shadow-xs overflow-hidden transition-all ${
-                  isHighlighted
-                    ? 'border-[var(--accent)] ring-2 ring-[var(--accent)]/40'
-                    : 'border-slate-200 dark:border-slate-800'
-                }`}
+                type="button"
+                onClick={() => onSelectPlay(play.id)}
+                className="group text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs hover:border-[var(--accent)] hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between gap-2.5"
               >
-                {/* Clickable Summary Header */}
-                <div className="p-4 sm:p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => toggleExpand(play.id)}
-                      aria-expanded={expanded}
-                      className="text-left flex-1 min-w-0 cursor-pointer group"
-                    >
-                      <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                        <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[var(--accent)] text-white">
-                          {play.situation}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                          {play.formation}
-                        </span>
-                        {play.interactive && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">
-                            <Sparkles className="w-3 h-3" />
-                            Interactive
-                          </span>
-                        )}
-                        {play.interactive?.counters && play.interactive.counters.length > 0 && (
-                          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
-                            {play.interactive.counters.length}{' '}
-                            {play.interactive.counters.length === 1 ? 'Counter' : 'Counters'}
-                          </span>
-                        )}
-                        {playDiagrams.length > 0 && !play.interactive && (
-                          <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-300">
-                            {playDiagrams.length} {playDiagrams.length === 1 ? 'Diagram' : 'Diagrams'}
-                          </span>
-                        )}
-                      </div>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[var(--accent)] text-white">
+                      {play.situation}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      {play.formation}
+                    </span>
+                    {counterCount > 0 && (
+                      <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                        {counterCount} {counterCount === 1 ? 'Counter' : 'Counters'}
+                      </span>
+                    )}
+                    {filmCount > 0 && (
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <Film className="w-3 h-3 text-[var(--accent)]" />
+                        {filmCount}
+                      </span>
+                    )}
+                  </div>
 
-                      <h3 className="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-[var(--accent)] transition-colors">
-                        {play.name}
-                      </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                        {play.summary}
-                      </p>
-                    </button>
-
-                    <div className="flex items-center gap-1 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => handleCopyLink(play.id)}
-                        title="Copy deep link to this play"
-                        aria-label={`Copy link to ${play.name}`}
-                        className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[var(--accent)] hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                      >
-                        {copiedId === play.id ? (
-                          <Check className="w-4 h-4 text-emerald-500" />
-                        ) : (
-                          <Link2 className="w-4 h-4" />
-                        )}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => toggleExpand(play.id)}
-                        aria-label={expanded ? 'Collapse play details' : 'Expand play details'}
-                        className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                      >
-                        {expanded ? (
-                          <ChevronUp className="w-5 h-5" />
-                        ) : (
-                          <ChevronDown className="w-5 h-5" />
-                        )}
-                      </button>
-                    </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-[var(--accent)] transition-colors">
+                      {play.name}
+                    </h3>
+                    <ChevronRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-[var(--accent)] group-hover:translate-x-0.5 transition-all" />
                   </div>
                 </div>
 
-                {/* Expanded Play Details */}
-                {expanded && (
-                  <div className="border-t border-slate-100 dark:border-slate-800 p-4 sm:p-5 bg-slate-50/70 dark:bg-slate-950/40 space-y-5">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                      {/* Chalkboard Diagram Viewer + Film Clips */}
-                      <div className="lg:col-span-5 space-y-3">
-                        {play.interactive ? (
-                          <InteractiveChalkboard
-                            playId={play.id}
-                            playName={play.name}
-                            spec={play.interactive}
-                          />
-                        ) : showChalkDiagram && currentDiagram ? (
-                          <div className="rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-sm">
-                            {/* Multi-diagram switcher tabs */}
-                            {playDiagrams.length > 1 && (
-                              <div className="px-2.5 py-2 bg-slate-950/80 border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                                {playDiagrams.map((diag, idx) => {
-                                  const selected = idx === currentIdx;
-                                  return (
-                                    <button
-                                      key={diag.url}
-                                      type="button"
-                                      onClick={() =>
-                                        setActiveDiagramIdx((prev) => ({
-                                          ...prev,
-                                          [play.id]: idx,
-                                        }))
-                                      }
-                                      className={`shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
-                                        selected
-                                          ? 'bg-[var(--accent)] text-white'
-                                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                                      }`}
-                                    >
-                                      {diag.label}
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            )}
-
-                            {/* Chalkboard Ultimate Field Canvas */}
-                            <div
-                              className="relative mx-auto w-full py-2 overflow-hidden"
-                              style={{
-                                background:
-                                  'radial-gradient(ellipse at 50% 40%, #1e293b 0%, #131c2e 65%, #0c1322 100%)',
-                              }}
-                            >
-                              {/* Subtle matte chalkboard dust grain */}
-                              <svg
-                                className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.08] mix-blend-screen"
-                                aria-hidden="true"
-                              >
-                                <filter id={`chalk-grain-${play.id}`}>
-                                  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-                                </filter>
-                                <rect width="100%" height="100%" filter={`url(#chalk-grain-${play.id})`} />
-                              </svg>
-
-                              <img
-                                src={resolveDiagramSrc(currentDiagram.url)}
-                                alt={`${play.name} — ${currentDiagram.label}`}
-                                onError={() =>
-                                  setFailedImages((prev) => new Set(prev).add(imageKey))
-                                }
-                                className="relative z-10 w-full max-w-[320px] h-auto block mx-auto"
-                              />
-                            </div>
-
-                            <div className="px-3 py-1.5 bg-slate-950/90 border-t border-slate-800 text-[11px] text-slate-300 flex items-center justify-between gap-2">
-                              <span className="font-semibold text-white">{currentDiagram.label}</span>
-                              <span className="text-slate-400">
-                                {play.situation === 'Defense' ? 'Offense Attacks ↑' : 'Attacking ↑'}
-                              </span>
-                            </div>
-                          </div>
-                        ) : (
-                          <FieldPlaceholder
-                            formation={play.formation}
-                            situation={play.situation}
-                          />
-                        )}
-
-                        {/* Game Film Examples */}
-                        {filmList.length > 0 && (
-                          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 space-y-2">
-                            <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                              <Film className="w-3.5 h-3.5 text-[var(--accent)]" />
-                              <span>Game Film Examples</span>
-                            </div>
-                            <div className="space-y-1.5">
-                              {filmList.map((clip, idx) => (
-                                <a
-                                  key={idx}
-                                  href={clip.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-                                >
-                                  <span className="truncate">{clip.label}</span>
-                                  <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[var(--accent)]" />
-                                </a>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Playbook Breakdown Sections */}
-                      <div className="lg:col-span-7 space-y-4">
-                        {play.setupHistory && (
-                          <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5">
-                            <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
-                              Setup &amp; History
-                            </div>
-                            <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
-                              {play.setupHistory}
-                            </p>
-                          </div>
-                        )}
-
-                        <div>
-                          <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                            Action &amp; Progression
-                          </h4>
-                          <ol className="space-y-2">
-                            {play.steps.map((step, idx) => (
-                              <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-800 dark:text-slate-200">
-                                <span className="shrink-0 w-6 h-6 rounded-full bg-[var(--accent)] text-white text-xs font-extrabold flex items-center justify-center mt-0.5">
-                                  {idx + 1}
-                                </span>
-                                <span className="leading-relaxed">{step}</span>
-                              </li>
-                            ))}
-                          </ol>
-                        </div>
-
-                        {play.whenToUse && play.whenToUse.length > 0 && (
-                          <div className="rounded-xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-900/50 p-3.5 space-y-1.5">
-                            <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">
-                              <Compass className="w-4 h-4" />
-                              <span>When to Use</span>
-                            </div>
-                            <ul className="space-y-1 text-xs leading-relaxed text-slate-800 dark:text-sky-100 list-disc pl-4">
-                              {play.whenToUse.map((item, idx) => (
-                                <li key={idx}>{item}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        {play.variations && play.variations.length > 0 && (
-                          <div className="rounded-xl bg-purple-50/80 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-900/50 p-3.5 space-y-1.5">
-                            <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-300">
-                              <Sparkles className="w-4 h-4" />
-                              <span>Variations &amp; Reads</span>
-                            </div>
-                            <ul className="space-y-1 text-xs leading-relaxed text-slate-800 dark:text-purple-100 list-disc pl-4">
-                              {play.variations.map((item, idx) => (
-                                <li key={idx}>{item}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        {play.coachingKeys.length > 0 && (
-                          <div className="rounded-xl bg-orange-50 dark:bg-orange-950/30 border border-orange-200/80 dark:border-orange-900/50 p-3.5 space-y-1.5">
-                            <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">
-                              <Target className="w-4 h-4" />
-                              <span>Coaching Keys</span>
-                            </div>
-                            <ul className="space-y-1 text-xs leading-relaxed text-slate-800 dark:text-orange-100 list-disc pl-4">
-                              {play.coachingKeys.map((keyItem, idx) => (
-                                <li key={idx}>{keyItem}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Related Glossary Terms */}
-                    {play.relatedTerms.length > 0 && (
-                      <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400 mr-1">
-                          Vocab &amp; Glossary:
-                        </span>
-                        {play.relatedTerms.map((termId) => {
-                          const termObj = termMap.get(termId);
-                          if (!termObj) return null;
-                          return (
-                            <button
-                              key={termId}
-                              type="button"
-                              onClick={() => onSelectTerm(termId)}
-                              className="px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-                            >
-                              {termObj.term} →
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </article>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                  {play.summary}
+                </p>
+              </button>
             );
           })}
         </div>

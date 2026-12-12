@@ -3,9 +3,13 @@ import {
   Play,
   Pause,
   RotateCcw,
+  Repeat,
   FlipHorizontal2,
   Shield,
   Sparkles,
+  ChevronDown,
+  ChevronUp,
+  Users,
   X,
 } from 'lucide-react';
 import type {
@@ -236,8 +240,10 @@ export function InteractiveChalkboard({
   const [counterIdx, setCounterIdx] = useState<number | null>(null);
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [loop, setLoop] = useState(false);
   const [speed, setSpeed] = useState<0.5 | 1>(1);
   const [spotlight, setSpotlight] = useState<SpotlightTarget>(null);
+  const [showSpotlightChips, setShowSpotlightChips] = useState(false);
 
   // Morph interpolation state between defensive swing shifts / counters
   const initialSnap = useMemo(
@@ -276,6 +282,7 @@ export function InteractiveChalkboard({
     setT(0);
     setPlaying(false);
     setSpotlight(null);
+    setShowSpotlightChips(false);
   }, [playId, shifts, spec.players]);
 
   // Playback loop (timeline 0 -> 1)
@@ -292,6 +299,7 @@ export function InteractiveChalkboard({
       setT((prev) => {
         const next = prev + (dt * 1000 * speed) / durationMs;
         if (next >= 1) {
+          if (loop) return 0;
           setPlaying(false);
           return 1;
         }
@@ -304,7 +312,7 @@ export function InteractiveChalkboard({
     return () => {
       if (playRafRef.current) cancelAnimationFrame(playRafRef.current);
     };
-  }, [playing, speed, durationMs]);
+  }, [playing, speed, durationMs, loop]);
 
   // Cleanup morph RAF on unmount
   useEffect(() => {
@@ -679,10 +687,48 @@ export function InteractiveChalkboard({
         </div>
       </div>
 
+      {/* Play Animations & Counters Strip (eye-level above chalkboard) */}
+      {counters.length > 0 && (
+        <div className="px-2.5 py-2 bg-slate-900/95 border-b border-slate-800 flex flex-wrap items-center gap-1.5">
+          <span className="shrink-0 text-[10px] font-extrabold uppercase tracking-wider text-teal-300 mr-0.5">
+            Counters:
+          </span>
+          <button
+            type="button"
+            onClick={() => transitionToCounter(null)}
+            className={`shrink-0 px-2.5 py-1 min-h-[30px] rounded-lg text-[11px] font-bold leading-tight transition-colors cursor-pointer ${
+              counterIdx === null && shiftIdx === 0
+                ? 'bg-teal-600 text-white border border-teal-400/70 shadow-xs'
+                : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
+            }`}
+          >
+            Base Play
+          </button>
+          {counters.map((c, idx) => {
+            const selected = counterIdx === idx;
+            const lbl = mirrored && c.mirrorLabel ? c.mirrorLabel : c.label;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => transitionToCounter(idx)}
+                className={`shrink-0 px-2.5 py-1 min-h-[30px] rounded-lg text-[11px] font-bold leading-tight transition-colors cursor-pointer ${
+                  selected
+                    ? 'bg-teal-600 text-white border border-teal-400/70 shadow-xs'
+                    : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
+                }`}
+              >
+                {lbl}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Nano Banana Dusty Chalkboard + Animated SVG Layer */}
-      <div className="relative bg-[#0f172a] py-2 px-2">
+      <div className="relative bg-[#0f172a] py-1.5 px-2">
         <div
-          className="relative mx-auto w-full max-w-[348px] aspect-[428/760] rounded-lg overflow-hidden shadow-inner border border-slate-800/80 select-none"
+          className="relative mx-auto w-full max-w-[288px] sm:max-w-[332px] aspect-[428/760] rounded-lg overflow-hidden shadow-inner border border-slate-800/80 select-none"
           style={{
             backgroundColor: '#131c2e',
             backgroundImage: `url('${FIELD_BG_URL}')`,
@@ -1047,52 +1093,11 @@ export function InteractiveChalkboard({
       </div>
 
       {/* Interactive Controls Deck */}
-      <div className="p-3 bg-slate-900/95 border-t border-slate-800 space-y-3">
-        {/* 0. Play Animations & Counters */}
-        {counters.length > 0 && (
-          <div className="space-y-1.5 pb-2 border-b border-slate-800/90">
-            <div className="flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-              <span>Play Animations &amp; Counters</span>
-              <span className="text-teal-300/90">Tap Counter</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => transitionToCounter(null)}
-                className={`px-2.5 py-1.5 min-h-[34px] rounded-lg text-[11px] font-bold leading-tight transition-colors cursor-pointer ${
-                  counterIdx === null && shiftIdx === 0
-                    ? 'bg-teal-600 text-white border border-teal-400/70 shadow-xs'
-                    : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
-                }`}
-              >
-                Base Play
-              </button>
-              {counters.map((c, idx) => {
-                const selected = counterIdx === idx;
-                const lbl = mirrored && c.mirrorLabel ? c.mirrorLabel : c.label;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => transitionToCounter(idx)}
-                    className={`px-2.5 py-1.5 min-h-[34px] rounded-lg text-[11px] font-bold leading-tight transition-colors cursor-pointer ${
-                      selected
-                        ? 'bg-teal-600 text-white border border-teal-400/70 shadow-xs'
-                        : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
-                    }`}
-                  >
-                    {lbl}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
+      <div className="p-3 bg-slate-900/95 border-t border-slate-800 space-y-2.5">
         {/* 1. Playback Scrubber & Beats */}
         {hasRoutes && (
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={handleTogglePlay}
@@ -1109,8 +1114,23 @@ export function InteractiveChalkboard({
                 value={Math.round(t * 100)}
                 aria-label="Play timeline scrubber"
                 onChange={(e) => handleSeek(Number(e.target.value) / 100)}
-                className="flex-1 accent-orange-500 cursor-pointer h-2"
+                className="flex-1 min-w-0 accent-orange-500 cursor-pointer h-2"
               />
+
+              <button
+                type="button"
+                onClick={() => setLoop((l) => !l)}
+                aria-pressed={loop}
+                title={loop ? 'Looping on' : 'Loop playback'}
+                aria-label={loop ? 'Turn off loop playback' : 'Loop playback'}
+                className={`p-2 min-h-[36px] rounded-lg border transition-colors cursor-pointer shrink-0 ${
+                  loop
+                    ? 'bg-teal-500/20 text-teal-300 border-teal-500/50'
+                    : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+                }`}
+              >
+                <Repeat className="w-3.5 h-3.5" />
+              </button>
 
               <button
                 type="button"
@@ -1250,57 +1270,81 @@ export function InteractiveChalkboard({
           </p>
         </div>
 
-        {/* 4. Quick Tap-to-Spotlight Chips (Defense & Offense) */}
-        <div className="space-y-1.5 pt-1">
-          {showDefense && renderedDefenders.length > 0 && (
-            <div className="flex items-center gap-1 flex-wrap">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-300 mr-1">
-                Defense:
-              </span>
-              {renderedDefenders.map(({ defender, displayLabel }) => {
-                const selected =
-                  spotlight?.kind === 'defense' && spotlight.id === defender.id;
-                return (
-                  <button
-                    key={defender.id}
-                    type="button"
-                    onClick={() => toggleSpotlight('defense', defender.id)}
-                    className={`px-2 py-0.5 min-h-[26px] rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
-                      selected
-                        ? 'bg-rose-500 text-white border border-rose-300'
-                        : 'bg-slate-800/90 text-rose-200 border border-rose-500/30 hover:border-rose-400'
-                    }`}
-                  >
-                    {displayLabel}
-                  </button>
-                );
-              })}
+        {/* 4. Collapsible Quick Tap-to-Spotlight Chips (Defense & Offense) */}
+        <div className="pt-0.5">
+          <button
+            type="button"
+            onClick={() => setShowSpotlightChips((v) => !v)}
+            aria-expanded={showSpotlightChips}
+            className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-800/70 hover:bg-slate-800 border border-slate-700/70 text-[11px] font-bold text-slate-300 transition-colors cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-teal-400" />
+              <span>Player Roles &amp; Spotlight</span>
+            </span>
+            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400">
+              {!showSpotlightChips && <span className="hidden sm:inline">Tap field or open</span>}
+              {showSpotlightChips ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </span>
+          </button>
+
+          {showSpotlightChips && (
+            <div className="space-y-1.5 pt-2">
+              {showDefense && renderedDefenders.length > 0 && (
+                <div className="flex items-center gap-1 flex-wrap">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-300 mr-1">
+                    Defense:
+                  </span>
+                  {renderedDefenders.map(({ defender, displayLabel }) => {
+                    const selected =
+                      spotlight?.kind === 'defense' && spotlight.id === defender.id;
+                    return (
+                      <button
+                        key={defender.id}
+                        type="button"
+                        onClick={() => toggleSpotlight('defense', defender.id)}
+                        className={`px-2 py-0.5 min-h-[26px] rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                          selected
+                            ? 'bg-rose-500 text-white border border-rose-300'
+                            : 'bg-slate-800/90 text-rose-200 border border-rose-500/30 hover:border-rose-400'
+                        }`}
+                      >
+                        {displayLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div className="flex items-center gap-1 flex-wrap">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-300 mr-1">
+                  Offense:
+                </span>
+                {renderedPlayers.map(({ player, displayLabel }) => {
+                  const selected =
+                    spotlight?.kind === 'offense' && spotlight.id === player.id;
+                  return (
+                    <button
+                      key={player.id}
+                      type="button"
+                      onClick={() => toggleSpotlight('offense', player.id)}
+                      className={`px-2 py-0.5 min-h-[26px] rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                        selected
+                          ? 'bg-teal-500 text-slate-950 border border-teal-200'
+                          : 'bg-slate-800/90 text-teal-200 border border-teal-500/30 hover:border-teal-400'
+                      }`}
+                    >
+                      {displayLabel}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
-
-          <div className="flex items-center gap-1 flex-wrap">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-300 mr-1">
-              Offense:
-            </span>
-            {renderedPlayers.map(({ player, displayLabel }) => {
-              const selected =
-                spotlight?.kind === 'offense' && spotlight.id === player.id;
-              return (
-                <button
-                  key={player.id}
-                  type="button"
-                  onClick={() => toggleSpotlight('offense', player.id)}
-                  className={`px-2 py-0.5 min-h-[26px] rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
-                    selected
-                      ? 'bg-teal-500 text-slate-950 border border-teal-200'
-                      : 'bg-slate-800/90 text-teal-200 border border-teal-500/30 hover:border-teal-400'
-                  }`}
-                >
-                  {displayLabel}
-                </button>
-              );
-            })}
-          </div>
         </div>
       </div>
     </div>
