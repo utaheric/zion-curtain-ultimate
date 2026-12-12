@@ -559,6 +559,175 @@
             }
           ]
         }
+      ],
+      "counters": [
+        {
+          "id": "give-and-go",
+          "label": "Give & Go",
+          "mirrorLabel": "Give & Go",
+          "note": "Pull Catcher 7 centers to 6 and immediately sprints upline for a quick give-and-go pass.",
+          "mirrorNote": "Pull Catcher 7 centers to 6 and immediately sprints upline for a quick give-and-go pass.",
+          "discHolderId": "7",
+          "discSide": "left",
+          "discThrow": {
+            "from": [
+              246,
+              658
+            ],
+            "to": [
+              164,
+              562
+            ],
+            "startAt": 0.04,
+            "endAt": 0.34,
+            "arc": 12
+          },
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 114,
+              "y": 536,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 6): Stay balanced on the centering pass—don't get caught flat-footed as 6 steps out to launch deep to 7.",
+              "mirrorRole": "Force-Backhand Mark (on 6): Stay balanced on the centering pass—don't get caught flat-footed as 6 steps out to launch deep to 7."
+            },
+            {
+              "id": "d7",
+              "label": "D7",
+              "x": 292,
+              "y": 622,
+              "facing": 106,
+              "length": 34,
+              "role": "Pull Catcher D (on 7): SPRINT immediately! Do not admire the centering pass—turn hips and stay on top of 7's deep streak!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    292,
+                    622
+                  ],
+                  [
+                    300,
+                    558
+                  ],
+                  [
+                    306,
+                    502
+                  ]
+                ],
+                "startAt": 0.28,
+                "endAt": 0.92,
+                "endFacing": 100
+              }
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "x": 244,
+              "y": 430,
+              "facing": 122,
+              "length": 34,
+              "role": "Front Stack D (on 1): Fight cleanly underneath as Cutter 1 fills into the open lane behind Handler 7's streak."
+            },
+            {
+              "id": "d2",
+              "label": "D2",
+              "x": 244,
+              "y": 368,
+              "facing": 122,
+              "length": 34,
+              "role": "Stack D (on 2): Hold open-side shading and shout 'Deep!' as Handler 7 rockets past the stack."
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "x": 244,
+              "y": 306,
+              "facing": 122,
+              "length": 34,
+              "role": "Stack D (on 3): Stay aware of both Cutter 3 and Handler 7 streaking up the open lane."
+            },
+            {
+              "id": "d4",
+              "label": "D4",
+              "x": 244,
+              "y": 244,
+              "facing": 120,
+              "length": 34,
+              "role": "Stack D (on 4): Communicate with D5 if D7 gets burned deep so deep help can switch cleanly."
+            },
+            {
+              "id": "d5",
+              "label": "D5",
+              "x": 242,
+              "y": 176,
+              "facing": 112,
+              "length": 34,
+              "role": "Last-Back Deep D (on 5): Keep eyes downfield—be ready to help cap Handler 7's deep streak if D7 loses a step!"
+            }
+          ],
+          "routeOverrides": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "7": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  274,
+                  656
+                ],
+                [
+                  278,
+                  578
+                ],
+                [
+                  284,
+                  492
+                ]
+              ],
+              "startAt": 0.22,
+              "endAt": 0.88
+            }
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "7 catches the pull deep and spots 6 in position for a quick centering give-and-go."
+            },
+            {
+              "id": "center",
+              "label": "1. 7 Centers to 6",
+              "t": 0.34,
+              "note": "7 snaps a clean centering pass to Handler 6 while keeping their weight balanced forward."
+            },
+            {
+              "id": "upline",
+              "label": "2. 7 Bursts Upline",
+              "t": 0.68,
+              "note": "7 accelerates straight upline past D7 into wide-open power-position turf."
+            },
+            {
+              "id": "givego",
+              "label": "3. Quick Give & Go",
+              "t": 1.0,
+              "note": "6 hits 7 in stride before the defense recovers—instant break-away flow with the stack clearing out!"
+            }
+          ]
+        }
       ]
     }
   },
@@ -1108,6 +1277,215 @@
               "t": 1.0,
               "note": "Handler 6 hits Cutter 5 uncontested down the sideline (or looks deep if D1 loses step on 1) to escape the trap!",
               "mirrorNote": "Handler 6 hits Cutter 5 uncontested down the left sideline (or looks deep if D1 loses step on 1) to escape the trap!"
+            }
+          ]
+        }
+      ],
+      "counters": [
+        {
+          "id": "broken-wizards-quest",
+          "label": "Broken Wizards Quest",
+          "mirrorLabel": "Broken Wizards Quest",
+          "note": "Front of stack (1) sells a hard deep sprint, then button-hooks sharply back under while 5 counter-strikes deep.",
+          "mirrorNote": "Front of stack (1) sells a hard deep sprint, then button-hooks sharply back under while 5 counter-strikes deep.",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 172,
+              "y": 534,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 6): Deny the break-side huck up to Cutter 1 while keeping active hands on open-side throws.",
+              "mirrorRole": "Force-Backhand Mark (on 6): Deny the break-side huck up to Cutter 1 while keeping active hands on open-side throws."
+            },
+            {
+              "id": "d7",
+              "label": "D7",
+              "x": 292,
+              "y": 626,
+              "facing": 110,
+              "length": 34,
+              "role": "Reset Handler D (on 7): Stay attached to Handler 7 so 6 has no effortless reset if the opener stalls."
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "x": 244,
+              "y": 430,
+              "facing": 122,
+              "length": 34,
+              "role": "Front Stack D (on 1): Turn hips early as Cutter 1 breaks deep around the front—don't surrender a free step deep!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    244,
+                    430
+                  ],
+                  [
+                    148,
+                    360
+                  ],
+                  [
+                    138,
+                    224
+                  ],
+                  [
+                    118,
+                    256
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.96,
+                "endFacing": 106
+              }
+            },
+            {
+              "id": "d2",
+              "label": "D2",
+              "x": 244,
+              "y": 368,
+              "facing": 122,
+              "length": 34,
+              "role": "Stack D (on 2): Maintain tight stack leverage and shout 'Deep!' as Cutter 1 leaves the front."
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "x": 244,
+              "y": 306,
+              "facing": 122,
+              "length": 34,
+              "role": "Stack D (on 3): Hold steady in the middle so 5 has no easy middle lane."
+            },
+            {
+              "id": "d4",
+              "label": "D4",
+              "x": 244,
+              "y": 244,
+              "facing": 120,
+              "length": 34,
+              "role": "Stack D (on 4): Stay poised to guard continuation cuts after Cutter 5 exits the back."
+            },
+            {
+              "id": "d5",
+              "label": "D5",
+              "x": 242,
+              "y": 174,
+              "facing": 112,
+              "length": 34,
+              "role": "Last-Back D (on 5): Don't over-help on Cutter 1's deep sprint and abandon Cutter 5—close fast on 5's open-side under cut!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    242,
+                    174
+                  ],
+                  [
+                    312,
+                    242
+                  ],
+                  [
+                    322,
+                    168
+                  ]
+                ],
+                "startAt": 0.34,
+                "endAt": 0.96,
+                "endFacing": 110
+              }
+            }
+          ],
+          "routeOverrides": {
+            "2": null,
+            "3": null,
+            "4": null,
+            "1": {
+              "color": "magenta",
+              "curve": "polyline",
+              "points": [
+                [
+                  214,
+                  434
+                ],
+                [
+                  126,
+                  412
+                ],
+                [
+                  118,
+                  300
+                ],
+                [
+                  116,
+                  212
+                ],
+                [
+                  96,
+                  232
+                ],
+                [
+                  68,
+                  326
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.94
+            },
+            "5": {
+              "color": "gold",
+              "curve": "polyline",
+              "points": [
+                [
+                  214,
+                  184
+                ],
+                [
+                  296,
+                  274
+                ],
+                [
+                  304,
+                  152
+                ]
+              ],
+              "startAt": 0.28,
+              "endAt": 0.94
+            }
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "Standard Vert alignment, ready to punish a deep defender overplaying 1."
+            },
+            {
+              "id": "sell-deep",
+              "label": "1. 1 Sells Deep",
+              "t": 0.42,
+              "note": "Cutter 1 explodes up the open lane—D1 opens their hips and sprints flat-out to stay on top."
+            },
+            {
+              "id": "button-hook",
+              "label": "2. 1 Button-Hooks Under",
+              "t": 0.72,
+              "note": "1 slams on the brakes and hooks back toward 6 as D1's momentum carries them deep."
+            },
+            {
+              "id": "5-deep",
+              "label": "3. 5 Punches Deep",
+              "t": 1.0,
+              "note": "If 1 draws help, Cutter 5 plants from an under look and strikes straight deep into vacated turf!"
             }
           ]
         }
@@ -3568,6 +3946,293 @@
             }
           ]
         }
+      ],
+      "counters": [
+        {
+          "id": "button-hook",
+          "label": "Button Hook",
+          "mirrorLabel": "Button Hook",
+          "note": "As defenders key in on shallow Cutter 1 attacking deep, 1 plants hard and button-hooks back toward the disc while 2, 3, and 4 clear.",
+          "mirrorNote": "As defenders key in on shallow Cutter 1 attacking deep, 1 plants hard and button-hooks back toward the disc while 2, 3, and 4 clear.",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 190,
+              "y": 568,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 6): Deny the easy inside-break huck up the left rail as Cutter 1 surprises deep!",
+              "mirrorRole": "Force-Backhand Mark (on 6): Deny the easy inside-break huck up the right rail as Cutter 1 surprises deep!"
+            },
+            {
+              "id": "d7",
+              "label": "D7",
+              "x": 296,
+              "y": 640,
+              "facing": 110,
+              "length": 34,
+              "role": "Reset Handler D (on 7): Stay tight on 7's dump while watching for picks upfield."
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "x": 136,
+              "y": 478,
+              "facing": 76,
+              "length": 34,
+              "role": "Shallow Stack D (on 1): STAY AWAKE! Don't get flat-footed watching 2 & 3 flood—turn your hips immediately when 1 shoots deep up the rail!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    136,
+                    478
+                  ],
+                  [
+                    74,
+                    444
+                  ],
+                  [
+                    72,
+                    226
+                  ],
+                  [
+                    94,
+                    294
+                  ]
+                ],
+                "startAt": 0.28,
+                "endAt": 0.96,
+                "endFacing": 78
+              }
+            },
+            {
+              "id": "d2",
+              "label": "D2",
+              "x": 138,
+              "y": 396,
+              "facing": 82,
+              "length": 34,
+              "role": "Mid Stack D (on 2): Follow 2 flooding into the middle lane and shout 'Deep!' as soon as you see 1 streak past you.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    138,
+                    396
+                  ],
+                  [
+                    198,
+                    394
+                  ],
+                  [
+                    256,
+                    392
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.52,
+                "endFacing": 90
+              }
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "x": 138,
+              "y": 312,
+              "facing": 82,
+              "length": 34,
+              "role": "Deep Stack D (on 3): Track 3's loop without abandoning deep awareness—switch onto 1 if D1 gets burned!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    138,
+                    312
+                  ],
+                  [
+                    218,
+                    296
+                  ],
+                  [
+                    244,
+                    336
+                  ],
+                  [
+                    194,
+                    348
+                  ]
+                ],
+                "startAt": 0.14,
+                "endAt": 0.72,
+                "endFacing": 94
+              }
+            },
+            {
+              "id": "d4",
+              "label": "D4",
+              "x": 334,
+              "y": 414,
+              "facing": 108,
+              "length": 34,
+              "role": "Right Iso D (on 4): Hold width on decoy Cutter 4 while staying alert for continuation.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    334,
+                    414
+                  ],
+                  [
+                    334,
+                    360
+                  ],
+                  [
+                    334,
+                    304
+                  ]
+                ],
+                "startAt": 0.16,
+                "endAt": 0.62,
+                "endFacing": 100
+              }
+            },
+            {
+              "id": "d5",
+              "label": "D5",
+              "x": 334,
+              "y": 304,
+              "facing": 104,
+              "length": 34,
+              "role": "Deep Help D (on 5): Keep eyes across the field—you are the last line of deep help if Cutter 1 beats D1 up the far rail!"
+            }
+          ],
+          "routeOverrides": {
+            "5": null,
+            "2": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  114,
+                  404
+                ],
+                [
+                  186,
+                  404
+                ],
+                [
+                  254,
+                  404
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.46
+            },
+            "3": {
+              "color": "cyan",
+              "curve": "bezier",
+              "points": [
+                [
+                  114,
+                  322
+                ],
+                [
+                  204,
+                  302
+                ],
+                [
+                  252,
+                  344
+                ],
+                [
+                  186,
+                  362
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.68
+            },
+            "4": {
+              "color": "green",
+              "curve": "bezier",
+              "points": [
+                [
+                  356,
+                  424
+                ],
+                [
+                  356,
+                  362
+                ],
+                [
+                  356,
+                  296
+                ]
+              ],
+              "startAt": 0.1,
+              "endAt": 0.56
+            },
+            "1": {
+              "color": "magenta",
+              "curve": "polyline",
+              "points": [
+                [
+                  114,
+                  488
+                ],
+                [
+                  52,
+                  470
+                ],
+                [
+                  48,
+                  210
+                ],
+                [
+                  74,
+                  352
+                ]
+              ],
+              "startAt": 0.22,
+              "endAt": 0.94
+            }
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "Side Stack set with 2 & 3 ready to flood horizontally across the middle."
+            },
+            {
+              "id": "flood",
+              "label": "1. 2, 3 & 4 Clear",
+              "t": 0.4,
+              "note": "2 & 3 flood across the middle (with 3 looping back) while 4 pushes up the right rail to pull D1's help."
+            },
+            {
+              "id": "sell-deep",
+              "label": "2. 1 Sells Deep",
+              "t": 0.72,
+              "note": "Shallow Cutter 1 sprints up the left rail—D1 anticipates the Reverse Flood huck and turns their hips deep."
+            },
+            {
+              "id": "hook",
+              "label": "3. 1 Button-Hooks",
+              "t": 1.0,
+              "note": "1 drops weight and button-hooks cleanly back toward Handler 6 into acres of open under grass!"
+            }
+          ]
+        }
       ]
     }
   },
@@ -5556,6 +6221,465 @@
             }
           ]
         }
+      ],
+      "counters": [
+        {
+          "id": "rail-deep",
+          "label": "Rail Deep Counter",
+          "mirrorLabel": "Rail Deep Counter",
+          "note": "If da aggressively denies underneath after Handler 1 clears, a strikes deep up the rail while b fills diagonally under.",
+          "mirrorNote": "If dd aggressively denies underneath after Handler 3 clears, d strikes deep up the rail while c fills diagonally under.",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 192,
+              "y": 566,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 2): Seal the break-side/left inside lane so Handler 2 cannot easily hit Cutter a straight down the left rail.",
+              "mirrorRole": "Force-Backhand Mark (on 2): Seal the break-side/right inside lane so Handler 2 cannot easily hit Cutter d straight down the right rail."
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "mirrorLabel": "D3",
+              "x": 122,
+              "y": 560,
+              "facing": 68,
+              "length": 34,
+              "role": "Handler Defender (on 1): Stay disciplined on Handler 1's upline burst and communicate 'Through!' if 1 cuts across—avoid getting picked.",
+              "mirrorRole": "Handler Defender (on 3): Stay disciplined on Handler 3's upline burst and communicate 'Through!' if 3 cuts across—avoid getting picked.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    122,
+                    560
+                  ],
+                  [
+                    118,
+                    474
+                  ],
+                  [
+                    148,
+                    448
+                  ],
+                  [
+                    292,
+                    446
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.58,
+                "endFacing": 74
+              }
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "mirrorLabel": "D1",
+              "x": 336,
+              "y": 634,
+              "facing": 112,
+              "length": 34,
+              "role": "Trailing Handler D (on 3): Stay tight enough on 3 to deny the easy open-side upline strike while watching for a late dump reset.",
+              "mirrorRole": "Trailing Handler D (on 1): Stay tight enough on 1 to deny the easy open-side upline strike while watching for a late dump reset."
+            },
+            {
+              "id": "da",
+              "label": "Da",
+              "mirrorLabel": "Dd",
+              "x": 76,
+              "y": 288,
+              "facing": 76,
+              "length": 34,
+              "role": "Break-Side Rail D (on a): Often shading last-back deep help off the pull—react fast when Handler 1 clears so you aren't caught too deep on a's under cut.",
+              "mirrorRole": "Break-Side Rail D (on d): Often shading last-back deep help off the pull—react fast when Handler 3 clears so you aren't caught too deep on d's under cut.",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    76,
+                    288
+                  ],
+                  [
+                    78,
+                    354
+                  ],
+                  [
+                    76,
+                    174
+                  ]
+                ],
+                "startAt": 0.28,
+                "endAt": 0.94,
+                "endFacing": 90
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 184,
+              "y": 298,
+              "facing": 72,
+              "length": 34,
+              "role": "Left-Mid Defender (on b): Match b's deep push without losing sight of the cutback fill toward the left rail after Cutter a vacates.",
+              "mirrorRole": "Right-Mid Defender (on c): Match c's deep push without losing sight of the cutback fill toward the right rail after Cutter d vacates.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    184,
+                    298
+                  ],
+                  [
+                    144,
+                    352
+                  ],
+                  [
+                    104,
+                    402
+                  ]
+                ],
+                "startAt": 0.52,
+                "endAt": 0.98,
+                "endFacing": 80
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 310,
+              "y": 298,
+              "facing": 82,
+              "length": 34,
+              "role": "Right-Mid Defender (on c): Stay alert to switch or help middle if Handler 1 drives across into your lane while keeping eyes on Cutter c.",
+              "mirrorRole": "Left-Mid Defender (on b): Stay alert to switch or help middle if Handler 3 drives across into your lane while keeping eyes on Cutter b."
+            },
+            {
+              "id": "dd",
+              "label": "Dd",
+              "mirrorLabel": "Da",
+              "x": 368,
+              "y": 296,
+              "facing": 106,
+              "length": 34,
+              "role": "Open-Side Rail D (on d): Deny the easy sideline continuation under cut while shading deep enough to respect a huck down the right rail.",
+              "mirrorRole": "Open-Side Rail D (on a): Deny the easy sideline continuation under cut while shading deep enough to respect a huck down the left rail."
+            }
+          ],
+          "routeOverrides": {
+            "1": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  106,
+                  594
+                ],
+                [
+                  100,
+                  476
+                ],
+                [
+                  116,
+                  466
+                ],
+                [
+                  308,
+                  462
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.52
+            },
+            "a": {
+              "color": "magenta",
+              "curve": "polyline",
+              "points": [
+                [
+                  60,
+                  326
+                ],
+                [
+                  60,
+                  402
+                ],
+                [
+                  56,
+                  152
+                ]
+              ],
+              "startAt": 0.24,
+              "endAt": 0.92
+            },
+            "b": {
+              "color": "sky",
+              "curve": "bezier",
+              "points": [
+                [
+                  164,
+                  326
+                ],
+                [
+                  126,
+                  376
+                ],
+                [
+                  84,
+                  426
+                ]
+              ],
+              "startAt": 0.48,
+              "endAt": 0.96
+            }
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "Handler 2 centered on the disc; rail cutter is ready to read defender leverage."
+            },
+            {
+              "id": "clear",
+              "label": "1. Handler Clears",
+              "t": 0.42,
+              "note": "Handler 1 bursts upline and clears across to vacate the entire rail side."
+            },
+            {
+              "id": "rail-deep",
+              "label": "2. a Punches Deep",
+              "t": 0.74,
+              "note": "Seeing the defender jump the under, a plants hard off two steps and explodes deep up the rail!"
+            },
+            {
+              "id": "fill-under",
+              "label": "3. b Fills Under",
+              "t": 1.0,
+              "note": "Adjacent cutter b slashes into the vacated under rail window for a clean safety catch or continuation."
+            }
+          ]
+        },
+        {
+          "id": "handler-deep-bait",
+          "label": "Handler Deep Bait",
+          "mirrorLabel": "Handler Deep Bait",
+          "note": "Clearing Handler 1 streaks straight deep up the rail to drag deep help away, guaranteeing an uncontested under to Cutter a.",
+          "mirrorNote": "Clearing Handler 3 streaks straight deep up the rail to drag deep help away, guaranteeing an uncontested under to Cutter d.",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 192,
+              "y": 566,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 2): Seal the break-side/left inside lane so Handler 2 cannot easily hit Cutter a straight down the left rail.",
+              "mirrorRole": "Force-Backhand Mark (on 2): Seal the break-side/right inside lane so Handler 2 cannot easily hit Cutter d straight down the right rail."
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "mirrorLabel": "D3",
+              "x": 122,
+              "y": 560,
+              "facing": 68,
+              "length": 34,
+              "role": "Handler Defender (on 1): Stay disciplined on Handler 1's upline burst and communicate 'Through!' if 1 cuts across—avoid getting picked.",
+              "mirrorRole": "Handler Defender (on 3): Stay disciplined on Handler 3's upline burst and communicate 'Through!' if 3 cuts across—avoid getting picked.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    122,
+                    560
+                  ],
+                  [
+                    104,
+                    492
+                  ],
+                  [
+                    128,
+                    406
+                  ],
+                  [
+                    126,
+                    186
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.92,
+                "endFacing": 72
+              }
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "mirrorLabel": "D1",
+              "x": 336,
+              "y": 634,
+              "facing": 112,
+              "length": 34,
+              "role": "Trailing Handler D (on 3): Stay tight enough on 3 to deny the easy open-side upline strike while watching for a late dump reset.",
+              "mirrorRole": "Trailing Handler D (on 1): Stay tight enough on 1 to deny the easy open-side upline strike while watching for a late dump reset."
+            },
+            {
+              "id": "da",
+              "label": "Da",
+              "mirrorLabel": "Dd",
+              "x": 76,
+              "y": 288,
+              "facing": 76,
+              "length": 34,
+              "role": "Break-Side Rail D (on a): Often shading last-back deep help off the pull—react fast when Handler 1 clears so you aren't caught too deep on a's under cut.",
+              "mirrorRole": "Break-Side Rail D (on d): Often shading last-back deep help off the pull—react fast when Handler 3 clears so you aren't caught too deep on d's under cut.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    76,
+                    288
+                  ],
+                  [
+                    78,
+                    350
+                  ],
+                  [
+                    78,
+                    412
+                  ]
+                ],
+                "startAt": 0.4,
+                "endAt": 0.92,
+                "endFacing": 76
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 184,
+              "y": 298,
+              "facing": 72,
+              "length": 34,
+              "role": "Left-Mid Defender (on b): Match b's deep push without losing sight of the cutback fill toward the left rail after Cutter a vacates.",
+              "mirrorRole": "Right-Mid Defender (on c): Match c's deep push without losing sight of the cutback fill toward the right rail after Cutter d vacates."
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 310,
+              "y": 298,
+              "facing": 82,
+              "length": 34,
+              "role": "Right-Mid Defender (on c): Stay alert to switch or help middle if Handler 1 drives across into your lane while keeping eyes on Cutter c.",
+              "mirrorRole": "Left-Mid Defender (on b): Stay alert to switch or help middle if Handler 3 drives across into your lane while keeping eyes on Cutter b."
+            },
+            {
+              "id": "dd",
+              "label": "Dd",
+              "mirrorLabel": "Da",
+              "x": 368,
+              "y": 296,
+              "facing": 106,
+              "length": 34,
+              "role": "Open-Side Rail D (on d): Deny the easy sideline continuation under cut while shading deep enough to respect a huck down the right rail.",
+              "mirrorRole": "Open-Side Rail D (on a): Deny the easy sideline continuation under cut while shading deep enough to respect a huck down the left rail."
+            }
+          ],
+          "routeOverrides": {
+            "1": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  106,
+                  594
+                ],
+                [
+                  86,
+                  514
+                ],
+                [
+                  116,
+                  426
+                ],
+                [
+                  110,
+                  170
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.88
+            },
+            "a": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  60,
+                  326
+                ],
+                [
+                  60,
+                  386
+                ],
+                [
+                  60,
+                  444
+                ]
+              ],
+              "startAt": 0.34,
+              "endAt": 0.86
+            },
+            "b": null
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "Handler 2 holds the disc with a tight-marking defender shadowing the break rail."
+            },
+            {
+              "id": "bait-deep",
+              "label": "1. Handler Streaks Deep",
+              "t": 0.42,
+              "note": "Instead of clearing flat, clearing handler 1 turns upline into a vertical wheel route straight down the rail."
+            },
+            {
+              "id": "open-under",
+              "label": "2. Rail Under Opens",
+              "t": 0.78,
+              "note": "The streaking handler forces deep help backward—now the rail cutter drops cleanly under into wide-open space."
+            },
+            {
+              "id": "choice",
+              "label": "3. Take Under or Deep",
+              "t": 1.0,
+              "note": "Thrower 2 takes the uncontested under rail catch or launches over the top if the rail defender switches!"
+            }
+          ]
+        }
       ]
     }
   },
@@ -6634,6 +7758,576 @@
               "t": 1.0,
               "note": "Cutter d finishes wide left with full lateral momentum while Cutter c fills the right rail behind them.",
               "mirrorNote": "Cutter a finishes wide right with full lateral momentum while Cutter b fills the left rail behind them."
+            }
+          ]
+        }
+      ],
+      "counters": [
+        {
+          "id": "reverse-sweep",
+          "label": "Reverse Sweep",
+          "mirrorLabel": "Reverse Sweep",
+          "note": "Left side (a & b) and right rail (d) clear deep together, opening the diagonal under sweep for Cutter c.",
+          "mirrorNote": "Right side (d & c) and left rail (a) clear deep together, opening the diagonal under sweep for Cutter b.",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 198,
+              "y": 578,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 2): Hold a disciplined force-flick angle so Handler 2 must throw into the open right-side turf rather than breaking left.",
+              "mirrorRole": "Force-Backhand Mark (on 2): Hold a disciplined force-backhand angle so Handler 2 must throw into the open left-side turf rather than breaking right."
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "mirrorLabel": "D3",
+              "x": 114,
+              "y": 544,
+              "facing": 64,
+              "length": 34,
+              "role": "Break-Side Handler D (on 1): Deny the easy around-break swing and stay alert to match Handler 1's upline streak once Cutter a catches.",
+              "mirrorRole": "Break-Side Handler D (on 3): Deny the easy around-break swing and stay alert to match Handler 3's upline streak once Cutter d catches."
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "mirrorLabel": "D1",
+              "x": 340,
+              "y": 634,
+              "facing": 112,
+              "length": 34,
+              "role": "Trailing Handler D (on 3): Shade upline on Handler 3 and be ready to trap if Handler 2 dumps wide right.",
+              "mirrorRole": "Trailing Handler D (on 1): Shade upline on Handler 1 and be ready to trap if Handler 2 dumps wide left."
+            },
+            {
+              "id": "da",
+              "label": "Da",
+              "mirrorLabel": "Dd",
+              "x": 80,
+              "y": 298,
+              "facing": 62,
+              "length": 34,
+              "role": "Rail Sweep Defender (on a): Fight over the top/underneath as a bursts horizontally across the field—sprint through the middle to contest the open-side throw!",
+              "mirrorRole": "Rail Sweep Defender (on d): Fight over the top/underneath as d bursts horizontally across the field—sprint through the middle to contest the open-side throw!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    80,
+                    298
+                  ],
+                  [
+                    80,
+                    240
+                  ],
+                  [
+                    80,
+                    184
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.52,
+                "endFacing": 70
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 204,
+              "y": 296,
+              "facing": 76,
+              "length": 34,
+              "role": "Left-Mid Defender (on b): Match b's deep clear without losing leverage on the hairpin fill back toward the left rail—call 'Switch!' if b crosses Da.",
+              "mirrorRole": "Right-Mid Defender (on c): Match c's deep clear without losing leverage on the hairpin fill back toward the right rail—call 'Switch!' if c crosses Dd.",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    204,
+                    296
+                  ],
+                  [
+                    202,
+                    184
+                  ],
+                  [
+                    278,
+                    238
+                  ]
+                ],
+                "startAt": 0.12,
+                "endAt": 0.72,
+                "endFacing": 86
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 310,
+              "y": 296,
+              "facing": 84,
+              "length": 34,
+              "role": "Right-Mid Defender (on c): Stay on top of c's deep cut—if you recognize Millsap early, communicate and glance back to help bracket Cutter a's sweep.",
+              "mirrorRole": "Left-Mid Defender (on b): Stay on top of b's deep cut—if you recognize Millsap early, communicate and glance back to help bracket Cutter d's sweep.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    310,
+                    296
+                  ],
+                  [
+                    250,
+                    354
+                  ],
+                  [
+                    184,
+                    412
+                  ]
+                ],
+                "startAt": 0.42,
+                "endAt": 0.98,
+                "endFacing": 84
+              }
+            },
+            {
+              "id": "dd",
+              "label": "Dd",
+              "mirrorLabel": "Da",
+              "x": 370,
+              "y": 298,
+              "facing": 108,
+              "length": 34,
+              "role": "Open-Side Rail D (on d): Stay on top of d pushing straight deep up the right rail while keeping vision underneath if Cutter a sweeps across.",
+              "mirrorRole": "Open-Side Rail D (on a): Stay on top of a pushing straight deep up the left rail while keeping vision underneath if Cutter d sweeps across.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    370,
+                    298
+                  ],
+                  [
+                    370,
+                    242
+                  ],
+                  [
+                    370,
+                    186
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.54,
+                "endFacing": 108
+              }
+            }
+          ],
+          "routeOverrides": {
+            "a": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  62,
+                  326
+                ],
+                [
+                  62,
+                  260
+                ],
+                [
+                  62,
+                  192
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.46
+            },
+            "b": {
+              "color": "gold",
+              "curve": "polyline",
+              "points": [
+                [
+                  186,
+                  326
+                ],
+                [
+                  186,
+                  186
+                ],
+                [
+                  286,
+                  256
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.66
+            },
+            "d": {
+              "color": "green",
+              "curve": "bezier",
+              "points": [
+                [
+                  386,
+                  326
+                ],
+                [
+                  386,
+                  254
+                ],
+                [
+                  386,
+                  184
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.48
+            },
+            "c": {
+              "color": "cyan",
+              "curve": "bezier",
+              "points": [
+                [
+                  294,
+                  326
+                ],
+                [
+                  234,
+                  386
+                ],
+                [
+                  164,
+                  444
+                ]
+              ],
+              "startAt": 0.36,
+              "endAt": 0.94
+            }
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "4-across Ho Stack with Handler 2 centered; flip the Millsap sweep back across the opposite side."
+            },
+            {
+              "id": "clear",
+              "label": "1. Opposite Clear",
+              "t": 0.42,
+              "note": "Cutters a, b, and d push deep (with b looping toward c's lane) to vacate middle under turf."
+            },
+            {
+              "id": "sweep",
+              "label": "2. Reverse Sweep Under",
+              "t": 0.76,
+              "note": "Cutter c slashes diagonally across the middle toward the break/left lane with speed."
+            },
+            {
+              "id": "flow",
+              "label": "3. Flow & Hucks",
+              "t": 1.0,
+              "note": "Catch with lateral momentum—look immediately to continue break-side or strike deep!"
+            }
+          ]
+        },
+        {
+          "id": "option-cut-read",
+          "label": "Option Cut Read",
+          "mirrorLabel": "Option Cut Read",
+          "note": "Right pair (c & d) push deep first to force switches, freeing both left cutters (a & b) for clean diagonal under cuts.",
+          "mirrorNote": "Left pair (b & a) push deep first to force switches, freeing both right cutters (d & c) for clean diagonal under cuts.",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 198,
+              "y": 578,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 2): Hold a disciplined force-flick angle so Handler 2 must throw into the open right-side turf rather than breaking left.",
+              "mirrorRole": "Force-Backhand Mark (on 2): Hold a disciplined force-backhand angle so Handler 2 must throw into the open left-side turf rather than breaking right."
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "mirrorLabel": "D3",
+              "x": 114,
+              "y": 544,
+              "facing": 64,
+              "length": 34,
+              "role": "Break-Side Handler D (on 1): Deny the easy around-break swing and stay alert to match Handler 1's upline streak once Cutter a catches.",
+              "mirrorRole": "Break-Side Handler D (on 3): Deny the easy around-break swing and stay alert to match Handler 3's upline streak once Cutter d catches."
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "mirrorLabel": "D1",
+              "x": 340,
+              "y": 634,
+              "facing": 112,
+              "length": 34,
+              "role": "Trailing Handler D (on 3): Shade upline on Handler 3 and be ready to trap if Handler 2 dumps wide right.",
+              "mirrorRole": "Trailing Handler D (on 1): Shade upline on Handler 1 and be ready to trap if Handler 2 dumps wide left."
+            },
+            {
+              "id": "da",
+              "label": "Da",
+              "mirrorLabel": "Dd",
+              "x": 80,
+              "y": 298,
+              "facing": 62,
+              "length": 34,
+              "role": "Rail Sweep Defender (on a): Fight over the top/underneath as a bursts horizontally across the field—sprint through the middle to contest the open-side throw!",
+              "mirrorRole": "Rail Sweep Defender (on d): Fight over the top/underneath as d bursts horizontally across the field—sprint through the middle to contest the open-side throw!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    80,
+                    298
+                  ],
+                  [
+                    136,
+                    350
+                  ],
+                  [
+                    198,
+                    396
+                  ]
+                ],
+                "startAt": 0.4,
+                "endAt": 0.94,
+                "endFacing": 74
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 204,
+              "y": 296,
+              "facing": 76,
+              "length": 34,
+              "role": "Left-Mid Defender (on b): Match b's deep clear without losing leverage on the hairpin fill back toward the left rail—call 'Switch!' if b crosses Da.",
+              "mirrorRole": "Right-Mid Defender (on c): Match c's deep clear without losing leverage on the hairpin fill back toward the right rail—call 'Switch!' if c crosses Dd.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    204,
+                    296
+                  ],
+                  [
+                    258,
+                    352
+                  ],
+                  [
+                    318,
+                    404
+                  ]
+                ],
+                "startAt": 0.46,
+                "endAt": 0.98,
+                "endFacing": 80
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 310,
+              "y": 296,
+              "facing": 84,
+              "length": 34,
+              "role": "Right-Mid Defender (on c): Stay on top of c's deep cut—if you recognize Millsap early, communicate and glance back to help bracket Cutter a's sweep.",
+              "mirrorRole": "Left-Mid Defender (on b): Stay on top of b's deep cut—if you recognize Millsap early, communicate and glance back to help bracket Cutter d's sweep.",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    310,
+                    296
+                  ],
+                  [
+                    282,
+                    296
+                  ],
+                  [
+                    282,
+                    174
+                  ],
+                  [
+                    154,
+                    252
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.78,
+                "endFacing": 92
+              }
+            },
+            {
+              "id": "dd",
+              "label": "Dd",
+              "mirrorLabel": "Da",
+              "x": 370,
+              "y": 298,
+              "facing": 108,
+              "length": 34,
+              "role": "Open-Side Rail D (on d): Stay on top of d pushing straight deep up the right rail while keeping vision underneath if Cutter a sweeps across.",
+              "mirrorRole": "Open-Side Rail D (on a): Stay on top of a pushing straight deep up the left rail while keeping vision underneath if Cutter d sweeps across.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    370,
+                    298
+                  ],
+                  [
+                    370,
+                    242
+                  ],
+                  [
+                    370,
+                    186
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.52,
+                "endFacing": 108
+              }
+            }
+          ],
+          "routeOverrides": {
+            "c": {
+              "color": "cyan",
+              "curve": "polyline",
+              "points": [
+                [
+                  294,
+                  326
+                ],
+                [
+                  268,
+                  326
+                ],
+                [
+                  268,
+                  174
+                ],
+                [
+                  134,
+                  264
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.72
+            },
+            "d": {
+              "color": "green",
+              "curve": "bezier",
+              "points": [
+                [
+                  386,
+                  326
+                ],
+                [
+                  386,
+                  254
+                ],
+                [
+                  386,
+                  184
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.46
+            },
+            "a": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  62,
+                  326
+                ],
+                [
+                  122,
+                  376
+                ],
+                [
+                  186,
+                  424
+                ]
+              ],
+              "startAt": 0.34,
+              "endAt": 0.9
+            },
+            "b": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  186,
+                  326
+                ],
+                [
+                  248,
+                  382
+                ],
+                [
+                  312,
+                  434
+                ]
+              ],
+              "startAt": 0.4,
+              "endAt": 0.94
+            }
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "Same Ho Stack setup—great against defenders poaching the under lanes."
+            },
+            {
+              "id": "deep-loop",
+              "label": "1. Deep Loop & Clear",
+              "t": 0.42,
+              "note": "Cutter c loops deep and back toward mid-left while d drives deep to stretch help defenders."
+            },
+            {
+              "id": "dual-under",
+              "label": "2. Tandem Under Cuts",
+              "t": 0.78,
+              "note": "Both remaining cutters slash diagonally across the open turf—giving thrower 2 a two-lane under read!"
+            },
+            {
+              "id": "finish",
+              "label": "3. Strike Open Side",
+              "t": 1.0,
+              "note": "Thrower 2 hits whichever cutter's defender gets caught trailing behind the diagonal sweep."
             }
           ]
         }
@@ -9244,6 +10938,507 @@
             }
           ]
         }
+      ],
+      "counters": [
+        {
+          "id": "full-zipper",
+          "label": "Full Zipper",
+          "mirrorLabel": "Full Zipper",
+          "note": "Cutters 2 through 5 split outward in alternating opposite directions—creating a huge seam for front Cutter 1 to burst straight deep.",
+          "mirrorNote": "Cutters 2 through 5 split outward in alternating opposite directions—creating a huge seam for front Cutter 1 to burst straight deep.",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 172,
+              "y": 536,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 6): Deny the break throw to Cutter 4 while keeping active hands against a deep huck to 3.",
+              "mirrorRole": "Force-Backhand Mark (on 6): Deny the break throw to Cutter 4 while keeping active hands against a deep huck to 3."
+            },
+            {
+              "id": "d7",
+              "label": "D7",
+              "x": 292,
+              "y": 626,
+              "facing": 110,
+              "length": 34,
+              "role": "Reset Handler D (on 7): Stay tight on Handler 7's dump while keeping field vision up."
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "x": 244,
+              "y": 434,
+              "facing": 122,
+              "length": 34,
+              "role": "Front Stack D (on 1): Stay disciplined on Cutter 1 in the front of the stack.",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    244,
+                    434
+                  ],
+                  [
+                    164,
+                    434
+                  ],
+                  [
+                    164,
+                    166
+                  ]
+                ],
+                "startAt": 0.32,
+                "endAt": 0.98,
+                "endFacing": 96
+              }
+            },
+            {
+              "id": "d2",
+              "label": "D2",
+              "x": 244,
+              "y": 374,
+              "facing": 122,
+              "length": 34,
+              "role": "Front-Mid D (on 2): Hold tight leverage and call out Cutter 3 breaking deep from behind you.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    244,
+                    374
+                  ],
+                  [
+                    174,
+                    374
+                  ],
+                  [
+                    108,
+                    374
+                  ]
+                ],
+                "startAt": 0.12,
+                "endAt": 0.62,
+                "endFacing": 74
+              }
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "x": 244,
+              "y": 314,
+              "facing": 122,
+              "length": 34,
+              "role": "Mid-Stack D (on 3): STAY ALERT! Because 4 & 5 unzip outward, you have NO last-back help when Cutter 3 sprints deep—turn hips immediately!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    244,
+                    314
+                  ],
+                  [
+                    286,
+                    314
+                  ],
+                  [
+                    330,
+                    314
+                  ]
+                ],
+                "startAt": 0.12,
+                "endAt": 0.62,
+                "endFacing": 112
+              }
+            },
+            {
+              "id": "d4",
+              "label": "D4",
+              "x": 244,
+              "y": 254,
+              "facing": 120,
+              "length": 34,
+              "role": "Stack #4 D (on 4): Stay underneath Cutter 4's break-side slash without creating a pick.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    244,
+                    254
+                  ],
+                  [
+                    174,
+                    254
+                  ],
+                  [
+                    108,
+                    254
+                  ]
+                ],
+                "startAt": 0.12,
+                "endAt": 0.62,
+                "endFacing": 74
+              }
+            },
+            {
+              "id": "d5",
+              "label": "D5",
+              "x": 242,
+              "y": 190,
+              "facing": 112,
+              "length": 34,
+              "role": "Back Stack D (on 5): Close down Cutter 5's open-side under cut while shouting 'No Help!' to D3!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    242,
+                    190
+                  ],
+                  [
+                    286,
+                    190
+                  ],
+                  [
+                    332,
+                    190
+                  ]
+                ],
+                "startAt": 0.12,
+                "endAt": 0.62,
+                "endFacing": 112
+              }
+            }
+          ],
+          "routeOverrides": {
+            "5": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  214,
+                  198
+                ],
+                [
+                  276,
+                  198
+                ],
+                [
+                  336,
+                  198
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.56
+            },
+            "4": {
+              "color": "green",
+              "curve": "bezier",
+              "points": [
+                [
+                  214,
+                  258
+                ],
+                [
+                  148,
+                  258
+                ],
+                [
+                  86,
+                  258
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.56
+            },
+            "3": {
+              "color": "cyan",
+              "curve": "bezier",
+              "points": [
+                [
+                  214,
+                  318
+                ],
+                [
+                  276,
+                  318
+                ],
+                [
+                  336,
+                  318
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.56
+            },
+            "2": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  214,
+                  378
+                ],
+                [
+                  148,
+                  378
+                ],
+                [
+                  86,
+                  378
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.56
+            },
+            "1": {
+              "color": "magenta",
+              "curve": "polyline",
+              "points": [
+                [
+                  214,
+                  438
+                ],
+                [
+                  142,
+                  438
+                ],
+                [
+                  142,
+                  148
+                ]
+              ],
+              "startAt": 0.26,
+              "endAt": 0.96
+            }
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "Centered 5-stack ready to unzip across the entire width of the field."
+            },
+            {
+              "id": "unzip",
+              "label": "1. 2–5 Unzip Outward",
+              "t": 0.42,
+              "note": "5 & 3 break right while 4 & 2 break left—clearing every defender out of the central highway."
+            },
+            {
+              "id": "1-deep",
+              "label": "2. 1 Bursts Through",
+              "t": 0.76,
+              "note": "Front Cutter 1 slips through the parted stack and accelerates vertically into empty deep space!"
+            },
+            {
+              "id": "launch",
+              "label": "3. Huck or Hit Split",
+              "t": 1.0,
+              "note": "Handler 6 launches to 1 through the wide-open middle or hits whichever split under is free."
+            }
+          ]
+        },
+        {
+          "id": "butterfly-zipper",
+          "label": "Butterfly Zipper",
+          "mirrorLabel": "Butterfly Zipper",
+          "note": "Cutter 4 starts cutting under toward the break side, then plants hard and curves deep away from the thrower's vertical plane.",
+          "mirrorNote": "Cutter 4 starts cutting under toward the break side, then plants hard and curves deep away from the thrower's vertical plane.",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 172,
+              "y": 536,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 6): Deny the break throw to Cutter 4 while keeping active hands against a deep huck to 3.",
+              "mirrorRole": "Force-Backhand Mark (on 6): Deny the break throw to Cutter 4 while keeping active hands against a deep huck to 3."
+            },
+            {
+              "id": "d7",
+              "label": "D7",
+              "x": 292,
+              "y": 626,
+              "facing": 110,
+              "length": 34,
+              "role": "Reset Handler D (on 7): Stay tight on Handler 7's dump while keeping field vision up."
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "x": 244,
+              "y": 434,
+              "facing": 122,
+              "length": 34,
+              "role": "Front Stack D (on 1): Stay disciplined on Cutter 1 in the front of the stack."
+            },
+            {
+              "id": "d2",
+              "label": "D2",
+              "x": 244,
+              "y": 374,
+              "facing": 122,
+              "length": 34,
+              "role": "Front-Mid D (on 2): Hold tight leverage and call out Cutter 3 breaking deep from behind you."
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "x": 244,
+              "y": 314,
+              "facing": 122,
+              "length": 34,
+              "role": "Mid-Stack D (on 3): STAY ALERT! Because 4 & 5 unzip outward, you have NO last-back help when Cutter 3 sprints deep—turn hips immediately!"
+            },
+            {
+              "id": "d4",
+              "label": "D4",
+              "x": 244,
+              "y": 254,
+              "facing": 120,
+              "length": 34,
+              "role": "Stack #4 D (on 4): Stay underneath Cutter 4's break-side slash without creating a pick.",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    244,
+                    254
+                  ],
+                  [
+                    162,
+                    326
+                  ],
+                  [
+                    128,
+                    180
+                  ]
+                ],
+                "startAt": 0.14,
+                "endAt": 0.96,
+                "endFacing": 96
+              }
+            },
+            {
+              "id": "d5",
+              "label": "D5",
+              "x": 242,
+              "y": 190,
+              "facing": 112,
+              "length": 34,
+              "role": "Back Stack D (on 5): Close down Cutter 5's open-side under cut while shouting 'No Help!' to D3!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    242,
+                    190
+                  ],
+                  [
+                    286,
+                    214
+                  ],
+                  [
+                    328,
+                    236
+                  ]
+                ],
+                "startAt": 0.12,
+                "endAt": 0.64,
+                "endFacing": 112
+              }
+            }
+          ],
+          "routeOverrides": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "5": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  214,
+                  198
+                ],
+                [
+                  276,
+                  224
+                ],
+                [
+                  332,
+                  248
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.58
+            },
+            "4": {
+              "color": "gold",
+              "curve": "polyline",
+              "points": [
+                [
+                  214,
+                  258
+                ],
+                [
+                  144,
+                  342
+                ],
+                [
+                  110,
+                  162
+                ]
+              ],
+              "startAt": 0.08,
+              "endAt": 0.94
+            }
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "Centered stack with 4 & 5 primed for the Butterfly double-move counter."
+            },
+            {
+              "id": "sell-under",
+              "label": "1. 4 Sells Break Under",
+              "t": 0.42,
+              "note": "5 clears under-right while 4 drives diagonally under toward the break side to pull D4 downhill."
+            },
+            {
+              "id": "plant-deep",
+              "label": "2. 4 Plants & Hooks Deep",
+              "t": 0.76,
+              "note": "4 plants hard off the outside foot and rockets vertically up the break-side deep lane!"
+            },
+            {
+              "id": "huck-look",
+              "label": "3. Backhand / IO Huck",
+              "t": 1.0,
+              "note": "With D4 caught facing toward the disc, Handler 6 can put an easy leading huck into space."
+            }
+          ]
+        }
       ]
     }
   },
@@ -10393,6 +12588,681 @@
               ],
               "role": "Deep Help (D5): Protect the deep space over the top while teammates trap Handler 6 on the sideline.",
               "mirrorRole": "Deep Help (D5): Protect the deep space over the top while teammates trap Handler 6 on the sideline."
+            }
+          ]
+        }
+      ],
+      "counters": [
+        {
+          "id": "tos-gos",
+          "label": "TOS GOS Motion",
+          "mirrorLabel": "TOS GOS Motion",
+          "note": "Throw to the Open Side (TOS), Go to the Open Side (GOS): 6 hits 7 on the open side and immediately bursts upline for a quick give-and-go.",
+          "mirrorNote": "Throw to the Open Side (TOS), Go to the Open Side (GOS): 6 hits 7 on the open side and immediately bursts upline for a quick give-and-go.",
+          "discHolderId": "6",
+          "discSide": "right",
+          "discThrow": {
+            "from": [
+              144,
+              562
+            ],
+            "to": [
+              270,
+              560
+            ],
+            "startAt": 0.06,
+            "endAt": 0.36,
+            "arc": 10
+          },
+          "playerOverrides": {
+            "1": {
+              "x": 70,
+              "y": 156
+            },
+            "2": {
+              "x": 166,
+              "y": 156
+            },
+            "3": {
+              "x": 262,
+              "y": 156
+            },
+            "4": {
+              "x": 358,
+              "y": 156
+            },
+            "5": {
+              "x": 306,
+              "y": 346
+            },
+            "6": {
+              "x": 116,
+              "y": 560
+            },
+            "7": {
+              "x": 298,
+              "y": 558
+            }
+          },
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 96,
+              "y": 536,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 6): Stay disciplined—prevent easy around breaks to 5's jab and force throws wide to the open sideline.",
+              "mirrorRole": "Force-Backhand Mark (on 6): Stay disciplined—prevent easy around breaks to 5's jab and force throws wide to the open sideline.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    96,
+                    536
+                  ],
+                  [
+                    198,
+                    480
+                  ],
+                  [
+                    292,
+                    424
+                  ]
+                ],
+                "startAt": 0.3,
+                "endAt": 0.94,
+                "endFacing": 74
+              }
+            },
+            {
+              "id": "d7",
+              "label": "D7",
+              "x": 316,
+              "y": 534,
+              "facing": 112,
+              "length": 34,
+              "role": "Triangle Reset D (on 7): Anticipate TAD BAD dump-swings and stay glued to Handler 7's upline strike cut!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    316,
+                    534
+                  ],
+                  [
+                    286,
+                    534
+                  ],
+                  [
+                    272,
+                    534
+                  ]
+                ],
+                "startAt": 0.14,
+                "endAt": 0.42,
+                "endFacing": 44
+              }
+            },
+            {
+              "id": "d5",
+              "label": "D5",
+              "x": 286,
+              "y": 326,
+              "facing": 100,
+              "length": 36,
+              "role": "Apex Defender (on 5): Huge 1-on-1 island! Stay square and balanced on 5's break-side jab so you can sprint across and contest the open-side burst!"
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "x": 86,
+              "y": 156,
+              "facing": 76,
+              "length": 34,
+              "role": "Deep Wall D (on 1): Track Cutter 1 deep—if the offense isolates pure Dominator, stay ready to flash help without giving up a free score."
+            },
+            {
+              "id": "d2",
+              "label": "D2",
+              "x": 182,
+              "y": 156,
+              "facing": 84,
+              "length": 34,
+              "role": "Deep Wall D (on 2): Stay on top of Cutter 2 in the endzone while keeping eyes on the Dominator triangle."
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "x": 276,
+              "y": 156,
+              "facing": 96,
+              "length": 34,
+              "role": "Deep Wall D (on 3): Track Cutter 3 deep into the endzone and protect the middle cone."
+            },
+            {
+              "id": "d4",
+              "label": "D4",
+              "x": 342,
+              "y": 156,
+              "facing": 106,
+              "length": 34,
+              "role": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-right endzone cone."
+            }
+          ],
+          "routeOverrides": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "7": null,
+            "6": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  116,
+                  560
+                ],
+                [
+                  218,
+                  502
+                ],
+                [
+                  312,
+                  444
+                ]
+              ],
+              "startAt": 0.26,
+              "endAt": 0.9
+            }
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "1–4 cleared deep; 5, 6, 7 control the huge isolated front third of the field."
+            },
+            {
+              "id": "tos",
+              "label": "1. TOS Open Pass",
+              "t": 0.36,
+              "note": "Throw to the Open Side: 6 zips a quick open-side pass to 7 in front of D7."
+            },
+            {
+              "id": "gos",
+              "label": "2. GOS Upline Burst",
+              "t": 0.72,
+              "note": "Go to the Open Side: without hesitating, 6 chases the pass diagonally upline past the trailing mark."
+            },
+            {
+              "id": "score",
+              "label": "3. Give-and-Go Power",
+              "t": 1.0,
+              "note": "7 immediately looks upline to hit 6 in power position—attacking the endzone at full speed!"
+            }
+          ]
+        },
+        {
+          "id": "tad-bad",
+          "label": "TAD BAD Reset",
+          "mirrorLabel": "TAD BAD Reset",
+          "note": "Throw A Dump (TAD), Become A Dump (BAD): when 6 dumps back to 7 on the break side, 6 immediately sprints behind to rebuild the triangle.",
+          "mirrorNote": "Throw A Dump (TAD), Become A Dump (BAD): when 6 dumps back to 7 on the break side, 6 immediately sprints behind to rebuild the triangle.",
+          "discHolderId": "6",
+          "discSide": "left",
+          "discThrow": {
+            "from": [
+              310,
+              498
+            ],
+            "to": [
+              196,
+              436
+            ],
+            "startAt": 0.06,
+            "endAt": 0.38,
+            "arc": 10
+          },
+          "playerOverrides": {
+            "1": {
+              "x": 70,
+              "y": 156
+            },
+            "2": {
+              "x": 166,
+              "y": 156
+            },
+            "3": {
+              "x": 262,
+              "y": 156
+            },
+            "4": {
+              "x": 358,
+              "y": 156
+            },
+            "5": {
+              "x": 158,
+              "y": 280
+            },
+            "7": {
+              "x": 168,
+              "y": 434
+            },
+            "6": {
+              "x": 338,
+              "y": 496
+            }
+          },
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 316,
+              "y": 470,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 6): Stay disciplined—prevent easy around breaks to 5's jab and force throws wide to the open sideline.",
+              "mirrorRole": "Force-Backhand Mark (on 6): Stay disciplined—prevent easy around breaks to 5's jab and force throws wide to the open sideline.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    316,
+                    470
+                  ],
+                  [
+                    250,
+                    514
+                  ],
+                  [
+                    186,
+                    558
+                  ]
+                ],
+                "startAt": 0.34,
+                "endAt": 0.94,
+                "endFacing": 104
+              }
+            },
+            {
+              "id": "d7",
+              "label": "D7",
+              "x": 188,
+              "y": 408,
+              "facing": 110,
+              "length": 34,
+              "role": "Triangle Reset D (on 7): Anticipate TAD BAD dump-swings and stay glued to Handler 7's upline strike cut!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    188,
+                    408
+                  ],
+                  [
+                    166,
+                    408
+                  ],
+                  [
+                    150,
+                    408
+                  ]
+                ],
+                "startAt": 0.14,
+                "endAt": 0.42,
+                "endFacing": 42
+              }
+            },
+            {
+              "id": "d5",
+              "label": "D5",
+              "x": 176,
+              "y": 260,
+              "facing": 84,
+              "length": 36,
+              "role": "Apex Defender (on 5): Huge 1-on-1 island! Stay square and balanced on 5's break-side jab so you can sprint across and contest the open-side burst!"
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "x": 86,
+              "y": 156,
+              "facing": 76,
+              "length": 34,
+              "role": "Deep Wall D (on 1): Track Cutter 1 deep—if the offense isolates pure Dominator, stay ready to flash help without giving up a free score."
+            },
+            {
+              "id": "d2",
+              "label": "D2",
+              "x": 182,
+              "y": 156,
+              "facing": 84,
+              "length": 34,
+              "role": "Deep Wall D (on 2): Stay on top of Cutter 2 in the endzone while keeping eyes on the Dominator triangle."
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "x": 276,
+              "y": 156,
+              "facing": 96,
+              "length": 34,
+              "role": "Deep Wall D (on 3): Track Cutter 3 deep into the endzone and protect the middle cone."
+            },
+            {
+              "id": "d4",
+              "label": "D4",
+              "x": 342,
+              "y": 156,
+              "facing": 106,
+              "length": 34,
+              "role": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-right endzone cone."
+            }
+          ],
+          "routeOverrides": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "7": null,
+            "6": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  338,
+                  496
+                ],
+                [
+                  264,
+                  544
+                ],
+                [
+                  192,
+                  588
+                ]
+              ],
+              "startAt": 0.3,
+              "endAt": 0.92
+            }
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "Handler 6 pushed toward the sideline with 7 waiting at an easy 45° dump angle."
+            },
+            {
+              "id": "tad",
+              "label": "1. TAD Dump Back",
+              "t": 0.38,
+              "note": "Throw A Dump: 6 resets cleanly back to 7 on the break side to beat the rising stall count."
+            },
+            {
+              "id": "bad",
+              "label": "2. BAD Drop Angle",
+              "t": 0.72,
+              "note": "Become A Dump: 6 immediately loops backward behind 7 rather than clogging the upline lane."
+            },
+            {
+              "id": "triangle",
+              "label": "3. Fresh Triangle",
+              "t": 1.0,
+              "note": "The 5–7–6 Dominator triangle reforms instantly with 7 facing upfield and 6 ready as a swing reset!"
+            }
+          ]
+        },
+        {
+          "id": "endzone-finish",
+          "label": "Endzone Finish",
+          "mirrorLabel": "Endzone Finish",
+          "note": "7 swings hard to the break side while Apex 5 attacks horizontally across the front of the endzone for an open break-cone score.",
+          "mirrorNote": "7 swings hard to the break side while Apex 5 attacks horizontally across the front of the endzone for an open break-cone score.",
+          "discHolderId": "6",
+          "discSide": "left",
+          "discThrow": {
+            "from": [
+              200,
+              414
+            ],
+            "to": [
+              132,
+              548
+            ],
+            "startAt": 0.34,
+            "endAt": 0.62,
+            "arc": 10
+          },
+          "playerOverrides": {
+            "1": {
+              "x": 70,
+              "y": 146
+            },
+            "2": {
+              "x": 166,
+              "y": 146
+            },
+            "3": {
+              "x": 262,
+              "y": 146
+            },
+            "4": {
+              "x": 358,
+              "y": 146
+            },
+            "5": {
+              "x": 306,
+              "y": 234
+            },
+            "6": {
+              "x": 228,
+              "y": 412
+            },
+            "7": {
+              "x": 324,
+              "y": 548
+            }
+          },
+          "defenders": [
+            {
+              "id": "mark",
+              "label": "Mark",
+              "mirrorLabel": "Mark",
+              "x": 206,
+              "y": 386,
+              "facing": 42,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Force-Flick Mark (on 6): Stay disciplined—prevent easy around breaks to 5's jab and force throws wide to the open sideline.",
+              "mirrorRole": "Force-Backhand Mark (on 6): Stay disciplined—prevent easy around breaks to 5's jab and force throws wide to the open sideline."
+            },
+            {
+              "id": "d7",
+              "label": "D7",
+              "x": 324,
+              "y": 520,
+              "facing": 110,
+              "length": 34,
+              "role": "Triangle Reset D (on 7): Anticipate TAD BAD dump-swings and stay glued to Handler 7's upline strike cut!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    324,
+                    520
+                  ],
+                  [
+                    220,
+                    520
+                  ],
+                  [
+                    122,
+                    520
+                  ]
+                ],
+                "startAt": 0.12,
+                "endAt": 0.62,
+                "endFacing": 74
+              }
+            },
+            {
+              "id": "d5",
+              "label": "D5",
+              "x": 286,
+              "y": 210,
+              "facing": 96,
+              "length": 36,
+              "role": "Apex Defender (on 5): Huge 1-on-1 island! Stay square and balanced on 5's break-side jab so you can sprint across and contest the open-side burst!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    286,
+                    210
+                  ],
+                  [
+                    188,
+                    210
+                  ],
+                  [
+                    100,
+                    210
+                  ]
+                ],
+                "startAt": 0.52,
+                "endAt": 0.98,
+                "endFacing": 78
+              }
+            },
+            {
+              "id": "d1",
+              "label": "D1",
+              "x": 86,
+              "y": 148,
+              "facing": 76,
+              "length": 34,
+              "role": "Deep Wall D (on 1): Track Cutter 1 deep—if the offense isolates pure Dominator, stay ready to flash help without giving up a free score."
+            },
+            {
+              "id": "d2",
+              "label": "D2",
+              "x": 182,
+              "y": 148,
+              "facing": 84,
+              "length": 34,
+              "role": "Deep Wall D (on 2): Stay on top of Cutter 2 in the endzone while keeping eyes on the Dominator triangle."
+            },
+            {
+              "id": "d3",
+              "label": "D3",
+              "x": 276,
+              "y": 148,
+              "facing": 96,
+              "length": 34,
+              "role": "Deep Wall D (on 3): Track Cutter 3 deep into the endzone and protect the middle cone."
+            },
+            {
+              "id": "d4",
+              "label": "D4",
+              "x": 342,
+              "y": 148,
+              "facing": 106,
+              "length": 34,
+              "role": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-right endzone cone."
+            }
+          ],
+          "routeOverrides": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "6": null,
+            "7": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  324,
+                  548
+                ],
+                [
+                  214,
+                  548
+                ],
+                [
+                  104,
+                  548
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.56
+            },
+            "5": {
+              "color": "cyan",
+              "curve": "bezier",
+              "points": [
+                [
+                  306,
+                  234
+                ],
+                [
+                  196,
+                  234
+                ],
+                [
+                  82,
+                  234
+                ]
+              ],
+              "startAt": 0.48,
+              "endAt": 0.96
+            }
+          },
+          "beats": [
+            {
+              "id": "setup",
+              "label": "Setup",
+              "t": 0,
+              "note": "1–4 pushed deep out the back of the endzone; 6 holds midfield near the goal line."
+            },
+            {
+              "id": "swing-cut",
+              "label": "1. 7 Swings Break Side",
+              "t": 0.36,
+              "note": "Handler 7 cuts horizontally behind 6 toward the wide-open break side of the field."
+            },
+            {
+              "id": "swing-pass",
+              "label": "2. Swing Moves the Mark",
+              "t": 0.62,
+              "note": "6 swings the disc to 7 before D7 can recover, shifting the mark completely across the field."
+            },
+            {
+              "id": "goal",
+              "label": "3. 5 Attacks Front Cone",
+              "t": 1.0,
+              "note": "As the swing arrives, 5 slashes horizontally across the endzone line—easy break-cone catch for the score!"
             }
           ]
         }

@@ -11,6 +11,7 @@ import {
 import type {
   ChalkArrowColor,
   ChalkZoneColor,
+  InteractiveCounter,
   InteractivePlaySpec,
   InteractivePlayer,
   InteractivePlayerRoute,
@@ -152,6 +153,34 @@ function getDiscRestPosition(
   return [hx - offset, hy + 2];
 }
 
+function mergeCounterWithShift(
+  baseShift: InteractiveShiftState,
+  counter: InteractiveCounter | null,
+): InteractiveShiftState {
+  if (!counter) return baseShift;
+  return {
+    id: counter.id,
+    label: counter.label,
+    mirrorLabel: counter.mirrorLabel,
+    note: counter.note,
+    mirrorNote: counter.mirrorNote,
+    discHolderId: counter.discHolderId ?? baseShift.discHolderId,
+    discSide: counter.discSide ?? baseShift.discSide,
+    discPos:
+      counter.discPos !== undefined
+        ? counter.discPos
+        : counter.discHolderId
+          ? undefined
+          : baseShift.discPos,
+    playerOverrides: counter.playerOverrides ?? baseShift.playerOverrides,
+    defenders: counter.defenders ?? baseShift.defenders,
+    zones: baseShift.zones,
+    discThrow: counter.discThrow !== undefined ? counter.discThrow : null,
+    routeOverrides: counter.routeOverrides,
+    beats: counter.beats,
+  };
+}
+
 interface MorphSnapshot {
   disc: [number, number];
   players: Record<string, [number, number]>;
@@ -187,13 +216,15 @@ export function InteractiveChalkboard({
 }: InteractiveChalkboardProps) {
   const uid = useId().replace(/:/g, '');
   const shifts = spec.shifts;
+  const counters = useMemo(() => spec.counters ?? [], [spec.counters]);
   const primaryShift = shifts[0];
 
   const hasRoutes = useMemo(
     () =>
       spec.players.some((p) => Boolean(p.route)) ||
-      shifts.some((s) => Boolean(s.routeOverrides && Object.values(s.routeOverrides).some(Boolean))),
-    [spec.players, shifts],
+      shifts.some((s) => Boolean(s.routeOverrides && Object.values(s.routeOverrides).some(Boolean))) ||
+      counters.some((c) => Object.values(c.routeOverrides).some(Boolean)),
+    [spec.players, shifts, counters],
   );
   const durationMs = spec.durationMs ?? 4600;
 
@@ -202,12 +233,13 @@ export function InteractiveChalkboard({
     spec.mode === 'defense' ? true : (spec.defaultShowDefense ?? true),
   );
   const [shiftIdx, setShiftIdx] = useState(0);
+  const [counterIdx, setCounterIdx] = useState<number | null>(null);
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<0.5 | 1>(1);
   const [spotlight, setSpotlight] = useState<SpotlightTarget>(null);
 
-  // Morph interpolation state between defensive swing shifts
+  // Morph interpolation state between defensive swing shifts / counters
   const initialSnap = useMemo(
     () => buildShiftSnapshot(primaryShift, spec.players),
     [primaryShift, spec.players],
@@ -218,13 +250,18 @@ export function InteractiveChalkboard({
   const playRafRef = useRef<number | null>(null);
 
   const activeShift = shifts[shiftIdx] ?? primaryShift;
-  const isBaseShift = shiftIdx === 0;
-  const shiftIsPlayable = isBaseShift || Boolean(activeShift.routeOverrides);
-  const activeBeatsList = activeShift.beats ?? spec.beats;
+  const activeCounter = counterIdx !== null ? counters[counterIdx] ?? null : null;
+  const effectiveShift = useMemo(
+    () => (activeCounter ? mergeCounterWithShift(primaryShift, activeCounter) : activeShift),
+    [activeCounter, primaryShift, activeShift],
+  );
+  const isBaseShift = shiftIdx === 0 && counterIdx === null;
+  const shiftIsPlayable = isBaseShift || Boolean(effectiveShift.routeOverrides);
+  const activeBeatsList = effectiveShift.beats ?? spec.beats;
 
   const getActiveRoute = (p: InteractivePlayer): InteractivePlayerRoute | undefined => {
-    if (activeShift.routeOverrides) {
-      return activeShift.routeOverrides[p.id] ?? undefined;
+    if (effectiveShift.routeOverrides) {
+      return effectiveShift.routeOverrides[p.id] ?? undefined;
     }
     return p.route;
   };
@@ -235,6 +272,7 @@ export function InteractiveChalkboard({
     morphSnapRef.current = snap;
     setMorphSnap(snap);
     setShiftIdx(0);
+    setCounterIdx(null);
     setT(0);
     setPlaying(false);
     setSpotlight(null);
@@ -275,20 +313,9 @@ export function InteractiveChalkboard({
     };
   }, []);
 
-  const transitionToShift = (nextIdx: number) => {
-    if (nextIdx === shiftIdx) return;
-    const targetShift = shifts[nextIdx];
-    if (!targetShift) return;
-
-    if (nextIdx !== 0 && !showDefense) {
-      setShowDefense(true);
-    }
-    setPlaying(false);
-    setT(0);
-    setShiftIdx(nextIdx);
-
+  const animateMorphTo = (targetState: InteractiveShiftState) => {
     const start = morphSnapRef.current;
-    const target = buildShiftSnapshot(targetShift, spec.players);
+    const target = buildShiftSnapshot(targetState, spec.players);
 
     if (morphRafRef.current) cancelAnimationFrame(morphRafRef.current);
     const t0 = performance.now();
@@ -308,7 +335,7 @@ export function InteractiveChalkboard({
       }
 
       const nextDefs: Record<string, { x: number; y: number; facing: number }> = {};
-      for (const d of targetShift.defenders) {
+      for (const d of targetState.defenders) {
         const sd = start.defenders[d.id] ?? { x: d.x, y: d.y, facing: d.facing };
         const td = target.defenders[d.id];
         let dAng = td.facing - sd.facing;
@@ -347,6 +374,37 @@ export function InteractiveChalkboard({
     morphRafRef.current = requestAnimationFrame(step);
   };
 
+  const transitionToShift = (nextIdx: number) => {
+    if (nextIdx === shiftIdx && counterIdx === null) return;
+    const targetShift = shifts[nextIdx];
+    if (!targetShift) return;
+
+    if (nextIdx !== 0 && !showDefense) {
+      setShowDefense(true);
+    }
+    setPlaying(false);
+    setT(0);
+    setCounterIdx(null);
+    setShiftIdx(nextIdx);
+    animateMorphTo(targetShift);
+  };
+
+  const transitionToCounter = (nextCounterIdx: number | null) => {
+    if (nextCounterIdx === counterIdx && shiftIdx === 0) return;
+    if (nextCounterIdx !== null && !counters[nextCounterIdx]) return;
+
+    setPlaying(false);
+    setT(0);
+    setShiftIdx(0);
+    setCounterIdx(nextCounterIdx);
+
+    const targetState =
+      nextCounterIdx !== null
+        ? mergeCounterWithShift(primaryShift, counters[nextCounterIdx])
+        : primaryShift;
+    animateMorphTo(targetState);
+  };
+
   const handleTogglePlay = () => {
     if (!shiftIsPlayable) {
       transitionToShift(0);
@@ -369,8 +427,8 @@ export function InteractiveChalkboard({
   const handleReset = () => {
     setPlaying(false);
     setT(0);
-    if (!isBaseShift) {
-      transitionToShift(0);
+    if (counterIdx !== null || shiftIdx !== 0) {
+      transitionToCounter(null);
     }
     setSpotlight(null);
   };
@@ -384,11 +442,13 @@ export function InteractiveChalkboard({
   // Compute live positions for players at current timeline t (or morph snapshot when in swing shift)
   const renderedPlayers = useMemo(() => {
     return spec.players.map((p) => {
-      const ov = activeShift.playerOverrides?.[p.id];
+      const ov = effectiveShift.playerOverrides?.[p.id];
       const basePos = morphSnap.players[p.id] ?? [ov ? ov.x : p.x, ov ? ov.y : p.y];
       let cx = basePos[0];
       let cy = basePos[1];
-      const activeRoute = activeShift.routeOverrides ? activeShift.routeOverrides[p.id] ?? undefined : p.route;
+      const activeRoute = effectiveShift.routeOverrides
+        ? effectiveShift.routeOverrides[p.id] ?? undefined
+        : p.route;
       if (shiftIsPlayable && activeRoute && t > 0) {
         const span = Math.max(0.01, activeRoute.endAt - activeRoute.startAt);
         const u = easeInOutCubic(clamp01((t - activeRoute.startAt) / span));
@@ -408,11 +468,11 @@ export function InteractiveChalkboard({
         displayRole: mirrored && altMirrorRole ? altMirrorRole : baseRole,
       };
     });
-  }, [spec.players, activeShift.playerOverrides, activeShift.routeOverrides, morphSnap.players, shiftIsPlayable, t, mirrored]);
+  }, [spec.players, effectiveShift.playerOverrides, effectiveShift.routeOverrides, morphSnap.players, shiftIsPlayable, t, mirrored]);
 
   // Compute live positions & angles for defenders
   const renderedDefenders = useMemo(() => {
-    return activeShift.defenders.map((d) => {
+    return effectiveShift.defenders.map((d) => {
       const morphed = morphSnap.defenders[d.id] ?? { x: d.x, y: d.y, facing: d.facing };
       let cx = morphed.x;
       let cy = morphed.y;
@@ -440,16 +500,20 @@ export function InteractiveChalkboard({
         displayRole: mirrored && d.mirrorRole ? d.mirrorRole : d.role,
       };
     });
-  }, [activeShift.defenders, morphSnap.defenders, shiftIsPlayable, t, mirrored]);
+  }, [effectiveShift.defenders, morphSnap.defenders, shiftIsPlayable, t, mirrored]);
 
   // Compute glowing gold Frisbee position
   const activeThrow =
-    activeShift.discThrow !== undefined ? activeShift.discThrow : isBaseShift ? spec.discThrow : null;
+    effectiveShift.discThrow !== undefined
+      ? effectiveShift.discThrow
+      : isBaseShift
+        ? spec.discThrow
+        : null;
 
   const discXY = useMemo<[number, number]>(() => {
     let dx = morphSnap.disc[0];
     let dy = morphSnap.disc[1];
-    if (isBaseShift && activeThrow && t >= activeThrow.startAt) {
+    if (shiftIsPlayable && activeThrow && t >= activeThrow.startAt) {
       const span = Math.max(0.01, activeThrow.endAt - activeThrow.startAt);
       const u = easeInOutCubic(clamp01((t - activeThrow.startAt) / span));
       const arc = activeThrow.arc ?? 14;
@@ -460,7 +524,7 @@ export function InteractiveChalkboard({
         Math.sin(u * Math.PI) * arc;
     }
     return [mirrorX(dx, mirrored), dy];
-  }, [morphSnap.disc, isBaseShift, activeThrow, t, mirrored]);
+  }, [morphSnap.disc, shiftIsPlayable, activeThrow, t, mirrored]);
 
   // Active beat note
   const activeBeat = useMemo(() => {
@@ -497,7 +561,8 @@ export function InteractiveChalkboard({
     ? (spec.mirrorForceLabel ?? 'Force Flipped (Mirrored)')
     : (spec.baseForceLabel ?? 'Base Force');
 
-  const activeShiftNote = mirrored && activeShift.mirrorNote ? activeShift.mirrorNote : activeShift.note;
+  const activeShiftNote =
+    mirrored && effectiveShift.mirrorNote ? effectiveShift.mirrorNote : effectiveShift.note;
 
   const renderZone = (zone: InteractiveZone, idx: number) => {
     const stroke = ZONE_HEX[zone.color] ?? '#34d399';
@@ -637,7 +702,7 @@ export function InteractiveChalkboard({
           {/* Compact floating overlay badge */}
           <div className="absolute top-2.5 inset-x-2.5 z-10 flex items-center justify-between pointer-events-none text-[10px] font-bold uppercase tracking-wider">
             <span className="px-2 py-0.5 rounded-md bg-slate-950/75 border border-slate-700/70 text-slate-200">
-              {mirrored && activeShift.mirrorLabel ? activeShift.mirrorLabel : activeShift.label}
+              {mirrored && effectiveShift.mirrorLabel ? effectiveShift.mirrorLabel : effectiveShift.label}
             </span>
             <span className="px-2 py-0.5 rounded-md bg-slate-950/75 border border-slate-700/70 text-teal-300">
               Attacking ↑
@@ -711,8 +776,8 @@ export function InteractiveChalkboard({
 
             {/* Zone overlays (for defensive or bracket looks) */}
             {showDefense &&
-              activeShift.zones &&
-              activeShift.zones.map((z, i) => renderZone(z, i))}
+              effectiveShift.zones &&
+              effectiveShift.zones.map((z, i) => renderZone(z, i))}
 
             {/* Chalk cut routes */}
             <g>
@@ -736,7 +801,7 @@ export function InteractiveChalkboard({
                       : 0.92;
 
                 return (
-                  <g key={`route-${activeShift.id}-${p.id}`} style={{ transition: 'opacity 180ms ease' }} opacity={opacity}>
+                  <g key={`route-${effectiveShift.id}-${p.id}`} style={{ transition: 'opacity 180ms ease' }} opacity={opacity}>
                     <path
                       d={dPath}
                       fill="none"
@@ -983,6 +1048,47 @@ export function InteractiveChalkboard({
 
       {/* Interactive Controls Deck */}
       <div className="p-3 bg-slate-900/95 border-t border-slate-800 space-y-3">
+        {/* 0. Play Animations & Counters */}
+        {counters.length > 0 && (
+          <div className="space-y-1.5 pb-2 border-b border-slate-800/90">
+            <div className="flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+              <span>Play Animations &amp; Counters</span>
+              <span className="text-teal-300/90">Tap Counter</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => transitionToCounter(null)}
+                className={`px-2.5 py-1.5 min-h-[34px] rounded-lg text-[11px] font-bold leading-tight transition-colors cursor-pointer ${
+                  counterIdx === null && shiftIdx === 0
+                    ? 'bg-teal-600 text-white border border-teal-400/70 shadow-xs'
+                    : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
+                }`}
+              >
+                Base Play
+              </button>
+              {counters.map((c, idx) => {
+                const selected = counterIdx === idx;
+                const lbl = mirrored && c.mirrorLabel ? c.mirrorLabel : c.label;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => transitionToCounter(idx)}
+                    className={`px-2.5 py-1.5 min-h-[34px] rounded-lg text-[11px] font-bold leading-tight transition-colors cursor-pointer ${
+                      selected
+                        ? 'bg-teal-600 text-white border border-teal-400/70 shadow-xs'
+                        : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {/* 1. Playback Scrubber & Beats */}
         {hasRoutes && (
           <div className="space-y-2">
@@ -1069,7 +1175,7 @@ export function InteractiveChalkboard({
               }`}
             >
               {shifts.map((sh, idx) => {
-                const selected = idx === shiftIdx;
+                const selected = counterIdx === null && idx === shiftIdx;
                 const lbl = mirrored && sh.mirrorLabel ? sh.mirrorLabel : sh.label;
                 return (
                   <button
@@ -1112,11 +1218,13 @@ export function InteractiveChalkboard({
             >
               {spotlightInfo
                 ? spotlightInfo.badge
-                : !shiftIsPlayable || (!isBaseShift && t === 0)
-                  ? `Shift Read · ${mirrored && activeShift.mirrorLabel ? activeShift.mirrorLabel : activeShift.label}`
-                  : activeBeat
-                    ? `${mirrored && activeBeat.mirrorLabel ? activeBeat.mirrorLabel : activeBeat.label}`
-                    : 'Coaching Read'}
+                : activeCounter && t === 0
+                  ? `Counter · ${mirrored && activeCounter.mirrorLabel ? activeCounter.mirrorLabel : activeCounter.label}`
+                  : !shiftIsPlayable || (!isBaseShift && t === 0)
+                    ? `Shift Read · ${mirrored && effectiveShift.mirrorLabel ? effectiveShift.mirrorLabel : effectiveShift.label}`
+                    : activeBeat
+                      ? `${mirrored && activeBeat.mirrorLabel ? activeBeat.mirrorLabel : activeBeat.label}`
+                      : 'Coaching Read'}
             </span>
             {spotlightInfo && (
               <button
@@ -1132,7 +1240,7 @@ export function InteractiveChalkboard({
           <p className="text-[12px] leading-snug">
             {spotlightInfo
               ? spotlightInfo.text
-              : !shiftIsPlayable || (!isBaseShift && t === 0)
+              : (activeCounter && t === 0) || !shiftIsPlayable || (!isBaseShift && t === 0)
                 ? activeShiftNote
                 : activeBeat
                   ? mirrored && activeBeat.mirrorNote

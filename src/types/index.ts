@@ -146,6 +146,32 @@ export interface InteractiveShiftState {
   beats?: InteractiveBeat[];
 }
 
+export interface InteractiveCounter {
+  id: string;
+  label: string;
+  mirrorLabel?: string;
+  note: string;
+  mirrorNote?: string;
+  discHolderId?: string;
+  discSide?: 'left' | 'right' | 'top' | 'bottom';
+  discPos?: [number, number];
+  playerOverrides?: Record<
+    string,
+    {
+      x: number;
+      y: number;
+      label?: string;
+      mirrorLabel?: string;
+      role?: string;
+      mirrorRole?: string;
+    }
+  >;
+  defenders?: InteractiveDefender[];
+  routeOverrides: Record<string, InteractivePlayerRoute | null>;
+  beats: InteractiveBeat[];
+  discThrow?: InteractiveDiscThrow | null;
+}
+
 export interface InteractivePlaySpec {
   mode: 'offense' | 'defense';
   baseForceLabel?: string;
@@ -158,6 +184,7 @@ export interface InteractivePlaySpec {
   beats?: InteractiveBeat[];
   discThrow?: InteractiveDiscThrow;
   shifts: InteractiveShiftState[];
+  counters?: InteractiveCounter[];
 }
 
 export interface SetPlay {
