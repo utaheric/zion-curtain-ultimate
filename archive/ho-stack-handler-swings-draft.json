@@ -1,0 +1,3127 @@
+{
+  "archivedFromCommit": "d9b9d73",
+  "note": "Draft handler-1 and handler-3 playable swing shifts archived out of the active PWA bundle.",
+  "plays": [
+    {
+      "id": "buddy",
+      "name": "Buddy",
+      "shifts": [
+        {
+          "id": "swing-left",
+          "label": "Swing → 1 (Left)",
+          "mirrorLabel": "Swing → 3 (Right)",
+          "note": "Swing left to Handler 1: Handler 2 clears upline-and-right first while Cutter b slices straight under in front of 1 and Left Rail a stretches deep! Press Play to animate.",
+          "mirrorNote": "Swing right to Handler 3: Handler 2 clears upline-and-left first while Cutter c slices straight under in front of 3 and Right Rail d stretches deep! Press Play to animate.",
+          "discHolderId": "1",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d1",
+              "label": "Mark (D1)",
+              "mirrorLabel": "Mark (D3)",
+              "x": 92,
+              "y": 562,
+              "facing": 48,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                38,
+                -14
+              ],
+              "role": "New Mark (D1 on 1): Close quickly on the break swing and take away the straight left-rail backhand up to Cutter a—force throws toward middle.",
+              "mirrorRole": "New Mark (D3 on 3): Close quickly on the break swing and take away the straight right-rail flick up to Cutter d—force throws toward middle."
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 204,
+              "y": 562,
+              "facing": 76,
+              "length": 34,
+              "role": "Off-Handler D (D2 on 2): Sprint immediately with 2's upline-and-across clear without getting picked!",
+              "mirrorRole": "Off-Handler D (D2 on 2): Sprint immediately with 2's upline-and-across clear without getting picked!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    204,
+                    562
+                  ],
+                  [
+                    214,
+                    468
+                  ],
+                  [
+                    244,
+                    446
+                  ],
+                  [
+                    330,
+                    442
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.6,
+                "endFacing": 92
+              }
+            },
+            {
+              "id": "d3",
+              "label": "D3 (Sag)",
+              "mirrorLabel": "D1 (Sag)",
+              "x": 298,
+              "y": 540,
+              "facing": 94,
+              "length": 34,
+              "role": "Weakside Handler Sag (D3): Pinch inward off trailing Handler 3 to clog the middle under lane while watching for a big swing.",
+              "mirrorRole": "Weakside Handler Sag (D1): Pinch inward off trailing Handler 1 to clog the middle under lane while watching for a big swing."
+            },
+            {
+              "id": "da",
+              "label": "Da",
+              "mirrorLabel": "Dd",
+              "x": 66,
+              "y": 362,
+              "facing": 70,
+              "length": 34,
+              "role": "Rail Deep D (Da on a): Turn hips cleanly and stay on top of a's deep sideline sprint.",
+              "mirrorRole": "Rail Deep D (Dd on d): Turn hips cleanly and stay on top of d's deep sideline sprint.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    66,
+                    362
+                  ],
+                  [
+                    74,
+                    240
+                  ],
+                  [
+                    78,
+                    170
+                  ]
+                ],
+                "startAt": 0.52,
+                "endAt": 0.98,
+                "endFacing": 78
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 146,
+              "y": 356,
+              "facing": 66,
+              "length": 34,
+              "role": "Active Lane D (Db on b): Close down hard on b's under cut right in front of Handler 1!",
+              "mirrorRole": "Active Lane D (Dc on c): Close down hard on c's under cut right in front of Handler 3!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    146,
+                    356
+                  ],
+                  [
+                    166,
+                    396
+                  ],
+                  [
+                    168,
+                    434
+                  ]
+                ],
+                "startAt": 0.38,
+                "endAt": 0.82,
+                "endFacing": 66
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 258,
+              "y": 336,
+              "facing": 76,
+              "length": 34,
+              "role": "Middle Shift (Dc on c): Shade inside-left toward the disc to compress the middle field.",
+              "mirrorRole": "Middle Shift (Db on b): Shade inside-right toward the disc to compress the middle field."
+            },
+            {
+              "id": "dd",
+              "label": "Dd (Help)",
+              "mirrorLabel": "Da (Help)",
+              "x": 320,
+              "y": 248,
+              "facing": 94,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                0,
+                -18
+              ],
+              "role": "Weakside Deep Help (Dd): Drop off Cutter d into deep-middle help so nobody gets beat over the top off the break-side swing.",
+              "mirrorRole": "Weakside Deep Help (Da): Drop off Cutter a into deep-middle help so nobody gets beat over the top off the break-side swing."
+            }
+          ],
+          "routeOverrides": {
+            "2": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  222,
+                  594
+                ],
+                [
+                  198,
+                  480
+                ],
+                [
+                  220,
+                  464
+                ],
+                [
+                  344,
+                  462
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.56
+            },
+            "b": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  164,
+                  326
+                ],
+                [
+                  156,
+                  386
+                ],
+                [
+                  148,
+                  446
+                ]
+              ],
+              "startAt": 0.34,
+              "endAt": 0.78
+            },
+            "a": {
+              "color": "sky",
+              "curve": "bezier",
+              "points": [
+                [
+                  60,
+                  326
+                ],
+                [
+                  56,
+                  224
+                ],
+                [
+                  60,
+                  152
+                ]
+              ],
+              "startAt": 0.48,
+              "endAt": 0.96,
+              "dashed": true
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-1",
+              "label": "Setup (on 1)",
+              "mirrorLabel": "Setup (on 3)",
+              "t": 0,
+              "note": "Disc swung to Handler 1—Handler 2 is poised to clear upline-right to open the left-center lane for Cutter b.",
+              "mirrorNote": "Disc swung to Handler 3—Handler 2 is poised to clear upline-left to open the right-center lane for Cutter c."
+            },
+            {
+              "id": "clear-2",
+              "label": "1. 2 Clears Mid",
+              "mirrorLabel": "1. 2 Clears Mid",
+              "t": 0.42,
+              "note": "Handler 2 bursts upline and bends hard across right, dragging D2 out of the active left-center lane.",
+              "mirrorNote": "Handler 2 bursts upline and bends hard across left, dragging D2 out of the active right-center lane."
+            },
+            {
+              "id": "b-under",
+              "label": "2. b Cuts Under",
+              "mirrorLabel": "2. c Cuts Under",
+              "t": 0.74,
+              "note": "Cutter b slices straight under into the open pocket right in front of Handler 1.",
+              "mirrorNote": "Cutter c slices straight under into the open pocket right in front of Handler 3."
+            },
+            {
+              "id": "a-deep",
+              "label": "3. a Stretches Deep",
+              "mirrorLabel": "3. d Stretches Deep",
+              "t": 1.0,
+              "note": "Left Rail Cutter a pushes straight deep up the sideline to stretch Da and keep continuation lanes wide open.",
+              "mirrorNote": "Right Rail Cutter d pushes straight deep up the sideline to stretch Dd and keep continuation lanes wide open."
+            }
+          ],
+          "playerOverrides": {
+            "1": {
+              "x": 106,
+              "y": 594,
+              "role": "Active Thrower (1): Catch the swing, read Handler 2 clearing D2 across right, and hit Cutter b slicing straight under!",
+              "mirrorRole": "Active Thrower (3): Catch the swing, read Handler 2 clearing D2 across left, and hit Cutter c slicing straight under!"
+            },
+            "2": {
+              "x": 222,
+              "y": 594,
+              "role": "Clearing Handler (2 — Moves 1st): Immediately attack upline and bend across right to vacate the lane for Cutter b.",
+              "mirrorRole": "Clearing Handler (2 — Moves 1st): Immediately attack upline and bend across left to vacate the lane for Cutter c."
+            },
+            "b": {
+              "x": 164,
+              "y": 326,
+              "role": "Active Under Cutter (b): Wait half a beat for 2 to clear across, then slash straight under in front of Handler 1.",
+              "mirrorRole": "Active Under Cutter (c): Wait half a beat for 2 to clear across, then slash straight under in front of Handler 3."
+            },
+            "a": {
+              "x": 60,
+              "y": 326,
+              "role": "Left Rail Cutter (a — Deep Clear): Push straight deep up the left rail to occupy Da and pull deep help away.",
+              "mirrorRole": "Right Rail Cutter (d — Deep Clear): Push straight deep up the right rail to occupy Dd and pull deep help away."
+            },
+            "c": {
+              "x": 294,
+              "y": 326,
+              "role": "Off-Side Cutter (c): Hold right-side width to keep Dc out of the active left-center lane.",
+              "mirrorRole": "Off-Side Cutter (b): Hold left-side width to keep Db out of the active right-center lane."
+            },
+            "d": {
+              "x": 384,
+              "y": 326,
+              "role": "Weakside Rail (d): Hold wide right to pin deep help Dd far away from Handler 1's side.",
+              "mirrorRole": "Weakside Rail (a): Hold wide left to pin deep help Da far away from Handler 3's side."
+            }
+          }
+        },
+        {
+          "id": "swing-right",
+          "label": "Swing → 3 (Right)",
+          "mirrorLabel": "Swing → 1 (Left)",
+          "note": "Swing right to Handler 3: Handler 2 clears upline-and-left first while Right Rail d cuts straight under and c fills back-right! Press Play to animate.",
+          "mirrorNote": "Swing left to Handler 1: Handler 2 clears upline-and-right first while Left Rail a cuts straight under and b fills back-left! Press Play to animate.",
+          "discHolderId": "3",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d3",
+              "label": "Trap (D3)",
+              "mirrorLabel": "Trap (D1)",
+              "x": 328,
+              "y": 638,
+              "facing": 36,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -40,
+                -14
+              ],
+              "role": "Sideline Trap Mark (D3 on 3): Pin trailing Handler 3 against the right sideline—NO around-backhand break back to the middle!",
+              "mirrorRole": "Sideline Trap Mark (D1 on 1): Pin trailing Handler 1 against the left sideline—NO around-flick break back to the middle!"
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 246,
+              "y": 572,
+              "facing": 108,
+              "length": 34,
+              "role": "Off-Handler D (D2 on 2): Track Handler 2's upline-left clear aggressively so 3 gets no free upline throw.",
+              "mirrorRole": "Off-Handler D (D2 on 2): Track Handler 2's upline-right clear aggressively so 1 gets no free upline throw.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    246,
+                    572
+                  ],
+                  [
+                    234,
+                    468
+                  ],
+                  [
+                    202,
+                    448
+                  ],
+                  [
+                    112,
+                    444
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.6,
+                "endFacing": 88
+              }
+            },
+            {
+              "id": "d1",
+              "label": "D1 (Sag)",
+              "mirrorLabel": "D3 (Sag)",
+              "x": 152,
+              "y": 524,
+              "facing": 86,
+              "length": 34,
+              "role": "Weakside Handler Sag (D1): Sag off Handler 1 into the middle/break space—ready to poach any floaty bail-out swing.",
+              "mirrorRole": "Weakside Handler Sag (D3): Sag off Handler 3 into the middle/break space—ready to poach any floaty bail-out swing."
+            },
+            {
+              "id": "dd",
+              "label": "Dd",
+              "mirrorLabel": "Da",
+              "x": 370,
+              "y": 364,
+              "facing": 112,
+              "length": 34,
+              "role": "Trap Rail D (Dd on d): Stay underneath d's rail under cut right in front of trapped Handler 3!",
+              "mirrorRole": "Trap Rail D (Da on a): Stay underneath a's rail under cut right in front of trapped Handler 1!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    370,
+                    364
+                  ],
+                  [
+                    368,
+                    404
+                  ],
+                  [
+                    364,
+                    438
+                  ]
+                ],
+                "startAt": 0.38,
+                "endAt": 0.82,
+                "endFacing": 114
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 304,
+              "y": 356,
+              "facing": 108,
+              "length": 34,
+              "role": "Right-Mid D (Dc on c): Match c's deep push and shut down the continuation fill toward the right sideline.",
+              "mirrorRole": "Left-Mid D (Db on b): Match b's deep push and shut down the continuation fill toward the left sideline.",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    304,
+                    356
+                  ],
+                  [
+                    282,
+                    208
+                  ],
+                  [
+                    338,
+                    278
+                  ]
+                ],
+                "startAt": 0.58,
+                "endAt": 0.98,
+                "endFacing": 66
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 204,
+              "y": 334,
+              "facing": 96,
+              "length": 34,
+              "role": "Middle Shift (Db on b): Slide right-center to clog middle continuation lanes.",
+              "mirrorRole": "Middle Shift (Dc on c): Slide left-center to clog middle continuation lanes."
+            },
+            {
+              "id": "da",
+              "label": "Da (Help)",
+              "mirrorLabel": "Dd (Help)",
+              "x": 114,
+              "y": 248,
+              "facing": 88,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                0,
+                -18
+              ],
+              "role": "Weakside Deep Help (Da): Drop off weakside Cutter a into deep help over the top while the defense traps Handler 3 on the right rail.",
+              "mirrorRole": "Weakside Deep Help (Dd): Drop off weakside Cutter d into deep help over the top while the defense traps Handler 1 on the left rail."
+            }
+          ],
+          "routeOverrides": {
+            "2": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  222,
+                  594
+                ],
+                [
+                  244,
+                  484
+                ],
+                [
+                  220,
+                  468
+                ],
+                [
+                  94,
+                  464
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.56
+            },
+            "d": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  384,
+                  326
+                ],
+                [
+                  384,
+                  388
+                ],
+                [
+                  384,
+                  452
+                ]
+              ],
+              "startAt": 0.34,
+              "endAt": 0.78
+            },
+            "c": {
+              "color": "sky",
+              "curve": "polyline",
+              "points": [
+                [
+                  294,
+                  326
+                ],
+                [
+                  294,
+                  214
+                ],
+                [
+                  358,
+                  290
+                ]
+              ],
+              "startAt": 0.54,
+              "endAt": 0.96,
+              "dashed": true
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-3",
+              "label": "Setup (on 3)",
+              "mirrorLabel": "Setup (on 1)",
+              "t": 0,
+              "note": "Disc swung to Handler 3—Handler 2 is poised to clear upline-left so Right Rail d can attack the vacated right rail.",
+              "mirrorNote": "Disc swung to Handler 1—Handler 2 is poised to clear upline-right so Left Rail a can attack the vacated left rail."
+            },
+            {
+              "id": "clear-2r",
+              "label": "1. 2 Clears Mid",
+              "mirrorLabel": "1. 2 Clears Mid",
+              "t": 0.42,
+              "note": "Handler 2 drives upline and cuts horizontally left across the middle, pulling D2 out of the right-rail lane.",
+              "mirrorNote": "Handler 2 drives upline and cuts horizontally right across the middle, pulling D2 out of the left-rail lane."
+            },
+            {
+              "id": "d-under",
+              "label": "2. d Rail Under",
+              "mirrorLabel": "2. a Rail Under",
+              "t": 0.74,
+              "note": "Right Rail Cutter d slices straight under into the open sideline lane right in front of Handler 3.",
+              "mirrorNote": "Left Rail Cutter a slices straight under into the open sideline lane right in front of Handler 1."
+            },
+            {
+              "id": "c-fill",
+              "label": "3. c Fill",
+              "mirrorLabel": "3. b Fill",
+              "t": 1.0,
+              "note": "Cutter c holds depth, pushes deep to stretch Dc, then fills back-right into the continuation pocket behind d.",
+              "mirrorNote": "Cutter b holds depth, pushes deep to stretch Db, then fills back-left into the continuation pocket behind a."
+            }
+          ],
+          "playerOverrides": {
+            "3": {
+              "x": 356,
+              "y": 664,
+              "role": "Active Thrower (3): Catch the swing, read Handler 2 clearing left, and hit Right Rail d slicing straight under along the sideline!",
+              "mirrorRole": "Active Thrower (1): Catch the swing, read Handler 2 clearing right, and hit Left Rail a slicing straight under along the sideline!"
+            },
+            "2": {
+              "x": 222,
+              "y": 594,
+              "role": "Clearing Handler (2 — Moves 1st): Immediately attack upline and bend hard left to clear the right lane for Cutter d.",
+              "mirrorRole": "Clearing Handler (2 — Moves 1st): Immediately attack upline and bend hard right to clear the left lane for Cutter a."
+            },
+            "d": {
+              "x": 384,
+              "y": 326,
+              "role": "Active Rail Cutter (d): Wait half a beat as 2 clears left, then slash straight under up the open right rail.",
+              "mirrorRole": "Active Rail Cutter (a): Wait half a beat as 2 clears right, then slash straight under up the open left rail."
+            },
+            "c": {
+              "x": 294,
+              "y": 326,
+              "role": "Right-Mid Cutter (c — Fill): Hold depth while d cuts under, push deep, then fill back-right into the continuation pocket.",
+              "mirrorRole": "Left-Mid Cutter (b — Fill): Hold depth while a cuts under, push deep, then fill back-left into the continuation pocket."
+            },
+            "a": {
+              "x": 60,
+              "y": 326,
+              "role": "Weakside Rail (a): Hold wide left to pin deep help Da away from the right-side Buddy action.",
+              "mirrorRole": "Weakside Rail (d): Hold wide right to pin deep help Dd away from the left-side Buddy action."
+            },
+            "b": {
+              "x": 164,
+              "y": 326,
+              "role": "Off-Side Cutter (b): Hold left-mid width so Db stays out of the right-rail lane.",
+              "mirrorRole": "Off-Side Cutter (c): Hold right-mid width so Dc stays out of the left-rail lane."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "millsap",
+      "name": "Millsap",
+      "shifts": [
+        {
+          "id": "swing-left",
+          "label": "Swing → 1 (Left)",
+          "mirrorLabel": "Swing → 3 (Right)",
+          "note": "Swing left to Handler 1: Cutters a & b right in front of 1 clear deep first (with b hooking across right) so Cutter c sweeps horizontally into Handler 1's open lane! Press Play to animate.",
+          "mirrorNote": "Swing right to Handler 3: Cutters d & c right in front of 3 clear deep first (with c hooking across left) so Cutter b sweeps horizontally into Handler 3's open lane! Press Play to animate.",
+          "discHolderId": "1",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d1",
+              "label": "Mark (D1)",
+              "mirrorLabel": "Mark (D3)",
+              "x": 80,
+              "y": 538,
+              "facing": 50,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                38,
+                -14
+              ],
+              "role": "New Mark (D1 on 1): Close quickly on Handler 1 and take away the left-sideline up-the-line backhand—force throws back toward the middle.",
+              "mirrorRole": "New Mark (D3 on 3): Close quickly on Handler 3 and take away the right-sideline up-the-line flick—force throws back toward the middle."
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 208,
+              "y": 574,
+              "facing": 76,
+              "length": 34,
+              "role": "Off-Handler D (D2 on 2): Drop off the mark to front Handler 2's center reset lane.",
+              "mirrorRole": "Off-Handler D (D2 on 2): Drop off the mark to front Handler 2's center reset lane."
+            },
+            {
+              "id": "d3",
+              "label": "D3 (Sag)",
+              "mirrorLabel": "D1 (Sag)",
+              "x": 302,
+              "y": 546,
+              "facing": 94,
+              "length": 34,
+              "role": "Weakside Handler Sag (D3): Pinch inward off trailing Handler 3 to poach the middle horizontal lane.",
+              "mirrorRole": "Weakside Handler Sag (D1): Pinch inward off trailing Handler 1 to poach the middle horizontal lane."
+            },
+            {
+              "id": "da",
+              "label": "Da",
+              "mirrorLabel": "Dd",
+              "x": 68,
+              "y": 362,
+              "facing": 70,
+              "length": 34,
+              "role": "Left Rail D (Da on a): Stay on top of a's deep sprint without drifting out of the left rail.",
+              "mirrorRole": "Right Rail D (Dd on d): Stay on top of d's deep sprint without drifting out of the right rail.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    68,
+                    362
+                  ],
+                  [
+                    78,
+                    260
+                  ],
+                  [
+                    80,
+                    196
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.48,
+                "endFacing": 86
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 162,
+              "y": 356,
+              "facing": 66,
+              "length": 34,
+              "role": "Left-Mid D (Db on b): Match b's deep push and track the hook back toward right-center—shout 'Switch!' if needed.",
+              "mirrorRole": "Right-Mid D (Dc on c): Match c's deep push and track the hook back toward left-center—shout 'Switch!' if needed.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    162,
+                    356
+                  ],
+                  [
+                    176,
+                    194
+                  ],
+                  [
+                    216,
+                    174
+                  ],
+                  [
+                    268,
+                    264
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.7,
+                "endFacing": 70
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 260,
+              "y": 338,
+              "facing": 76,
+              "length": 34,
+              "role": "Sweep Defender (Dc on c): Sprint hard across the middle to contest c's horizontal sweep straight toward Handler 1!",
+              "mirrorRole": "Sweep Defender (Db on b): Sprint hard across the middle to contest b's horizontal sweep straight toward Handler 3!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    260,
+                    338
+                  ],
+                  [
+                    206,
+                    366
+                  ],
+                  [
+                    118,
+                    416
+                  ]
+                ],
+                "startAt": 0.38,
+                "endAt": 0.96,
+                "endFacing": 108
+              }
+            },
+            {
+              "id": "dd",
+              "label": "Dd (Help)",
+              "mirrorLabel": "Da (Help)",
+              "x": 324,
+              "y": 248,
+              "facing": 94,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                0,
+                -18
+              ],
+              "role": "Weakside Deep Help (Dd): Drop off Cutter d into deep-middle help to protect against any huck launched from Handler 1.",
+              "mirrorRole": "Weakside Deep Help (Da): Drop off Cutter a into deep-middle help to protect against any huck launched from Handler 3."
+            }
+          ],
+          "routeOverrides": {
+            "a": {
+              "color": "cyan",
+              "curve": "bezier",
+              "points": [
+                [
+                  62,
+                  326
+                ],
+                [
+                  62,
+                  254
+                ],
+                [
+                  62,
+                  190
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.44
+            },
+            "b": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  186,
+                  326
+                ],
+                [
+                  190,
+                  186
+                ],
+                [
+                  220,
+                  180
+                ],
+                [
+                  284,
+                  276
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.66
+            },
+            "c": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  294,
+                  326
+                ],
+                [
+                  194,
+                  386
+                ],
+                [
+                  96,
+                  434
+                ]
+              ],
+              "startAt": 0.34,
+              "endAt": 0.94
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-1",
+              "label": "Setup (on 1)",
+              "mirrorLabel": "Setup (on 3)",
+              "t": 0,
+              "note": "Disc swung left to Handler 1—Cutters a & b right in front of 1 are ready to clear deep so Cutter c can sweep horizontally left.",
+              "mirrorNote": "Disc swung right to Handler 3—Cutters d & c right in front of 3 are ready to clear deep so Cutter b can sweep horizontally right."
+            },
+            {
+              "id": "ab-clear",
+              "label": "1. a & b Clear",
+              "mirrorLabel": "1. d & c Clear",
+              "t": 0.4,
+              "note": "Cutters a and b burst deep first in sync, pulling Da and Db downfield to empty the left-center turf.",
+              "mirrorNote": "Cutters d and c burst deep first in sync, pulling Dd and Dc downfield to empty the right-center turf."
+            },
+            {
+              "id": "c-sweep",
+              "label": "2. c Sweeps Left",
+              "mirrorLabel": "2. b Sweeps Right",
+              "t": 0.74,
+              "note": "Cutter c sweeps horizontally underneath across the open middle straight into Handler 1's throwing lane as b loops back-right.",
+              "mirrorNote": "Cutter b sweeps horizontally underneath across the open middle straight into Handler 3's throwing lane as c loops back-left."
+            },
+            {
+              "id": "flow-1",
+              "label": "3. Fill & Flow",
+              "mirrorLabel": "3. Fill & Flow",
+              "t": 1.0,
+              "note": "Cutter c finishes in the wide-left rail window in front of Handler 1 with full lateral momentum!",
+              "mirrorNote": "Cutter b finishes in the wide-right rail window in front of Handler 3 with full lateral momentum!"
+            }
+          ],
+          "playerOverrides": {
+            "1": {
+              "x": 92,
+              "y": 570,
+              "role": "Active Thrower (1): Watch a & b clear deep in front of you, then lead Cutter c sweeping across left into wide-open rail turf!",
+              "mirrorRole": "Active Thrower (3): Watch d & c clear deep in front of you, then lead Cutter b sweeping across right into wide-open rail turf!"
+            },
+            "a": {
+              "x": 62,
+              "y": 326,
+              "role": "Left Rail Clear (a — Clears 1st): Sprint straight deep up the left rail to clear Da and empty the under window in front of Handler 1.",
+              "mirrorRole": "Right Rail Clear (d — Clears 1st): Sprint straight deep up the right rail to clear Dd and empty the under window in front of Handler 3."
+            },
+            "b": {
+              "x": 186,
+              "y": 326,
+              "role": "Left-Mid Clear (b — Clears 1st): Drive deep alongside a, then hook back-right into Cutter c's vacated lane.",
+              "mirrorRole": "Right-Mid Clear (c — Clears 1st): Drive deep alongside d, then hook back-left into Cutter b's vacated lane."
+            },
+            "c": {
+              "x": 294,
+              "y": 326,
+              "role": "Sweeping Cutter (c — Payoff): Wait half a beat as a & b clear deep, then jet horizontally across to the left rail in front of Handler 1!",
+              "mirrorRole": "Sweeping Cutter (b — Payoff): Wait half a beat as d & c clear deep, then jet horizontally across to the right rail in front of Handler 3!"
+            },
+            "d": {
+              "x": 386,
+              "y": 326,
+              "role": "Weakside Rail (d): Hold wide right so Dd (Help) stays clear of the horizontal sweep.",
+              "mirrorRole": "Weakside Rail (a): Hold wide left so Da (Help) stays clear of the horizontal sweep."
+            }
+          }
+        },
+        {
+          "id": "swing-right",
+          "label": "Swing → 3 (Right)",
+          "mirrorLabel": "Swing → 1 (Left)",
+          "note": "Swing right to Handler 3: Cutters b & c clear deep first (with c hooking back-right) so Right Rail d sweeps horizontally left across open turf! Press Play to animate.",
+          "mirrorNote": "Swing left to Handler 1: Cutters c & b clear deep first (with b hooking back-left) so Left Rail a sweeps horizontally right across open turf! Press Play to animate.",
+          "discHolderId": "3",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d3",
+              "label": "Trap (D3)",
+              "mirrorLabel": "Trap (D1)",
+              "x": 332,
+              "y": 638,
+              "facing": 36,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -40,
+                -14
+              ],
+              "role": "Sideline Trap Mark (D3 on 3): Pin Handler 3 on the right sideline—NO around-backhand break back to the middle!",
+              "mirrorRole": "Sideline Trap Mark (D1 on 1): Pin Handler 1 on the left sideline—NO around-flick break back to the middle!"
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 252,
+              "y": 584,
+              "facing": 108,
+              "length": 34,
+              "role": "Dump Pressure (D2 on 2): Tighten up on Handler 2 to prevent an easy bail-out reset back to center.",
+              "mirrorRole": "Dump Pressure (D2 on 2): Tighten up on Handler 2 to prevent an easy bail-out reset back to center."
+            },
+            {
+              "id": "d1",
+              "label": "D1 (Sag)",
+              "mirrorLabel": "D3 (Sag)",
+              "x": 146,
+              "y": 512,
+              "facing": 86,
+              "length": 34,
+              "role": "Weakside Handler Sag (D1): Sag off Handler 1 into the break/middle lane to bait and poach any floaty swing.",
+              "mirrorRole": "Weakside Handler Sag (D3): Sag off Handler 3 into the break/middle lane to bait and poach any floaty swing."
+            },
+            {
+              "id": "dd",
+              "label": "Dd",
+              "mirrorLabel": "Da",
+              "x": 372,
+              "y": 364,
+              "facing": 112,
+              "length": 34,
+              "role": "Trap Rail Sweep D (Dd on d): Stay hip-to-hip as d sweeps horizontally away from the right sideline!",
+              "mirrorRole": "Trap Rail Sweep D (Da on a): Stay hip-to-hip as a sweeps horizontally away from the left sideline!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    372,
+                    364
+                  ],
+                  [
+                    266,
+                    372
+                  ],
+                  [
+                    148,
+                    418
+                  ]
+                ],
+                "startAt": 0.38,
+                "endAt": 0.96,
+                "endFacing": 108
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 304,
+              "y": 356,
+              "facing": 108,
+              "length": 34,
+              "role": "Right-Mid D (Dc on c): Follow c's deep push and tight hairpin fill back into the right rail!",
+              "mirrorRole": "Left-Mid D (Db on b): Follow b's deep push and tight hairpin fill back into the left rail!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    304,
+                    356
+                  ],
+                  [
+                    296,
+                    188
+                  ],
+                  [
+                    322,
+                    172
+                  ],
+                  [
+                    358,
+                    264
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.7,
+                "endFacing": 68
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 216,
+              "y": 334,
+              "facing": 96,
+              "length": 34,
+              "role": "Mid Defender (Db on b): Track b deep and shout 'Sweep!' as d cuts underneath across the middle.",
+              "mirrorRole": "Mid Defender (Dc on c): Track c deep and shout 'Sweep!' as a cuts underneath across the middle.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    216,
+                    334
+                  ],
+                  [
+                    202,
+                    256
+                  ],
+                  [
+                    202,
+                    196
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.48,
+                "endFacing": 90
+              }
+            },
+            {
+              "id": "da",
+              "label": "Da (Help)",
+              "mirrorLabel": "Dd (Help)",
+              "x": 116,
+              "y": 248,
+              "facing": 88,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                0,
+                -18
+              ],
+              "role": "Weakside Deep Help (Da): Drop off weakside Cutter a into deep help over the top while trapping on the right rail.",
+              "mirrorRole": "Weakside Deep Help (Dd): Drop off weakside Cutter d into deep help over the top while trapping on the left rail."
+            }
+          ],
+          "routeOverrides": {
+            "b": {
+              "color": "cyan",
+              "curve": "bezier",
+              "points": [
+                [
+                  186,
+                  326
+                ],
+                [
+                  186,
+                  254
+                ],
+                [
+                  186,
+                  192
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.44
+            },
+            "c": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  294,
+                  326
+                ],
+                [
+                  288,
+                  182
+                ],
+                [
+                  320,
+                  176
+                ],
+                [
+                  376,
+                  274
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.66
+            },
+            "d": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  386,
+                  326
+                ],
+                [
+                  254,
+                  384
+                ],
+                [
+                  124,
+                  436
+                ]
+              ],
+              "startAt": 0.34,
+              "endAt": 0.94
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-3",
+              "label": "Setup (on 3)",
+              "mirrorLabel": "Setup (on 1)",
+              "t": 0,
+              "note": "Disc swung right to Handler 3—Cutters b & c clear deep first while Right Rail d prepares to sweep horizontally across the middle.",
+              "mirrorNote": "Disc swung left to Handler 1—Cutters c & b clear deep first while Left Rail a prepares to sweep horizontally across the middle."
+            },
+            {
+              "id": "bc-clear-r",
+              "label": "1. b & c Clear",
+              "mirrorLabel": "1. c & b Clear",
+              "t": 0.4,
+              "note": "Cutters b and c burst deep together, clearing Dc and Db away from the right-center turf.",
+              "mirrorNote": "Cutters c and b burst deep together, clearing Db and Dc away from the left-center turf."
+            },
+            {
+              "id": "d-sweep",
+              "label": "2. d Sweeps Left",
+              "mirrorLabel": "2. a Sweeps Right",
+              "t": 0.74,
+              "note": "Right Rail Cutter d jets horizontally across the open middle toward left-center while c hooks back into d's vacated right rail.",
+              "mirrorNote": "Left Rail Cutter a jets horizontally across the open middle toward right-center while b hooks back into a's vacated left rail."
+            },
+            {
+              "id": "flow-3",
+              "label": "3. Fill & Flow",
+              "mirrorLabel": "3. Fill & Flow",
+              "t": 1.0,
+              "note": "Cutter d finishes with lateral momentum across the middle while c fills the right rail in front of Handler 3.",
+              "mirrorNote": "Cutter a finishes with lateral momentum across the middle while b fills the left rail in front of Handler 1."
+            }
+          ],
+          "playerOverrides": {
+            "3": {
+              "x": 360,
+              "y": 664,
+              "role": "Active Thrower (3): Watch b & c clear deep, then hit d sweeping horizontally across or c filling back into the open right rail!",
+              "mirrorRole": "Active Thrower (1): Watch c & b clear deep, then hit a sweeping horizontally across or b filling back into the open left rail!"
+            },
+            "b": {
+              "x": 186,
+              "y": 326,
+              "role": "Left-Mid Clear (b — Clears 1st): Push straight deep with c to pull Db out of the middle lane.",
+              "mirrorRole": "Right-Mid Clear (c — Clears 1st): Push straight deep with b to pull Dc out of the middle lane."
+            },
+            "c": {
+              "x": 294,
+              "y": 326,
+              "role": "Right-Mid Clear (c — Clears 1st): Burst deep in sync with b, then hook back-right into d's vacated rail space in front of 3.",
+              "mirrorRole": "Left-Mid Clear (b — Clears 1st): Burst deep in sync with c, then hook back-left into a's vacated rail space in front of 1."
+            },
+            "d": {
+              "x": 386,
+              "y": 326,
+              "role": "Right Rail Sweep (d — Payoff): Wait half a beat as b & c clear deep, then sweep horizontally across to left-center turf.",
+              "mirrorRole": "Left Rail Sweep (a — Payoff): Wait half a beat as c & b clear deep, then sweep horizontally across to right-center turf."
+            },
+            "a": {
+              "x": 62,
+              "y": 326,
+              "role": "Weakside Rail (a): Hold wide left to pin Da (Help) out of the active sweeping corridor.",
+              "mirrorRole": "Weakside Rail (d): Hold wide right to pin Dd (Help) out of the active sweeping corridor."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "boston",
+      "name": "Boston / Coston",
+      "shifts": [
+        {
+          "id": "swing-left",
+          "label": "Swing → 1 (Left)",
+          "mirrorLabel": "Swing → 3 (Right)",
+          "note": "Swing left to Handler 1: Cutters b & c sweep right first to clear the left-center lane, d clears deep up the right rail, and Cutter a attacks with the Boston peak cut right in front of 1! Press Play to animate.",
+          "mirrorNote": "Swing right to Handler 3: Cutters c & b sweep left first to clear the right-center lane, a clears deep up the left rail, and Cutter d attacks with the Coston peak cut right in front of 3! Press Play to animate.",
+          "discHolderId": "1",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d1",
+              "label": "Mark (D1)",
+              "mirrorLabel": "Mark (D3)",
+              "x": 74,
+              "y": 556,
+              "facing": 52,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                38,
+                -14
+              ],
+              "role": "New Mark (D1 on 1): Close fast on the swing and seal the left-sideline up-the-line backhand—force Handler 1 back toward the middle/right.",
+              "mirrorRole": "New Mark (D3 on 3): Close fast on the swing and seal the right-sideline up-the-line flick—force Handler 3 back toward the middle/left."
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 196,
+              "y": 566,
+              "facing": 76,
+              "length": 34,
+              "role": "Off-Handler D (D2 on 2): Transition cleanly off the mark to front the center reset lane and prevent an effortless give-and-go back to 2.",
+              "mirrorRole": "Off-Handler D (D2 on 2): Transition cleanly off the mark to front the center reset lane and prevent an effortless give-and-go back to 2."
+            },
+            {
+              "id": "d3",
+              "label": "D3 (Sag)",
+              "mirrorLabel": "D1 (Sag)",
+              "x": 290,
+              "y": 518,
+              "facing": 96,
+              "length": 34,
+              "role": "Weakside Handler Sag (D3): Pinch inward off Handler 3 to poach the middle throwing lane while keeping eyes on both disc and 3.",
+              "mirrorRole": "Weakside Handler Sag (D1): Pinch inward off Handler 1 to poach the middle throwing lane while keeping eyes on both disc and 1."
+            },
+            {
+              "id": "da",
+              "label": "Da",
+              "mirrorLabel": "Dd",
+              "x": 66,
+              "y": 386,
+              "facing": 72,
+              "length": 34,
+              "role": "Active Rail D (Da on a): Respect a's diagonal deep push from the left rail, then drop hips fast to contest a's cutback in front of Handler 1!",
+              "mirrorRole": "Active Rail D (Dd on d): Respect d's diagonal deep push from the right rail, then drop hips fast to contest d's cutback in front of Handler 3!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    66,
+                    386
+                  ],
+                  [
+                    148,
+                    210
+                  ],
+                  [
+                    174,
+                    304
+                  ]
+                ],
+                "startAt": 0.5,
+                "endAt": 0.98,
+                "endFacing": 108
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 140,
+              "y": 378,
+              "facing": 64,
+              "length": 34,
+              "role": "Left-Mid D (Db on b): Track b sweeping underneath across to the right while communicating switches.",
+              "mirrorRole": "Right-Mid D (Dc on c): Track c sweeping underneath across to the left while communicating switches.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    140,
+                    378
+                  ],
+                  [
+                    202,
+                    408
+                  ],
+                  [
+                    264,
+                    420
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.46,
+                "endFacing": 70
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 240,
+              "y": 356,
+              "facing": 72,
+              "length": 34,
+              "role": "Right-Mid D (Dc on c): Follow c's layered sweep right without opening a throwing seam.",
+              "mirrorRole": "Left-Mid D (Db on b): Follow b's layered sweep left without opening a throwing seam.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    240,
+                    356
+                  ],
+                  [
+                    298,
+                    444
+                  ],
+                  [
+                    350,
+                    462
+                  ]
+                ],
+                "startAt": 0.14,
+                "endAt": 0.54,
+                "endFacing": 70
+              }
+            },
+            {
+              "id": "dd",
+              "label": "Dd (Help)",
+              "mirrorLabel": "Da (Help)",
+              "x": 312,
+              "y": 274,
+              "facing": 94,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -36,
+                18
+              ],
+              "role": "Weakside Deep Help (Dd on d): Stay over the top as d sprints straight deep up the far rail.",
+              "mirrorRole": "Weakside Deep Help (Da on a): Stay over the top as a sprints straight deep up the far rail.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    312,
+                    274
+                  ],
+                  [
+                    354,
+                    214
+                  ],
+                  [
+                    354,
+                    158
+                  ]
+                ],
+                "startAt": 0.28,
+                "endAt": 0.66,
+                "endFacing": 98
+              }
+            }
+          ],
+          "routeOverrides": {
+            "b": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  156,
+                  352
+                ],
+                [
+                  214,
+                  424
+                ],
+                [
+                  284,
+                  436
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.42
+            },
+            "c": {
+              "color": "sky",
+              "curve": "bezier",
+              "points": [
+                [
+                  272,
+                  352
+                ],
+                [
+                  312,
+                  470
+                ],
+                [
+                  372,
+                  482
+                ]
+              ],
+              "startAt": 0.1,
+              "endAt": 0.5
+            },
+            "d": {
+              "color": "cyan",
+              "curve": "bezier",
+              "points": [
+                [
+                  372,
+                  352
+                ],
+                [
+                  378,
+                  248
+                ],
+                [
+                  374,
+                  142
+                ]
+              ],
+              "startAt": 0.24,
+              "endAt": 0.62
+            },
+            "a": {
+              "color": "gold",
+              "curve": "polyline",
+              "points": [
+                [
+                  56,
+                  352
+                ],
+                [
+                  134,
+                  188
+                ],
+                [
+                  186,
+                  320
+                ]
+              ],
+              "startAt": 0.46,
+              "endAt": 0.96
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-1",
+              "label": "Setup (on 1)",
+              "mirrorLabel": "Setup (on 3)",
+              "t": 0,
+              "note": "Disc swung to Handler 1—b & c clear right first so Left Rail Cutter a can run the Boston peak cutback right in front of 1.",
+              "mirrorNote": "Disc swung to Handler 3—c & b clear left first so Right Rail Cutter d can run the Coston peak cutback right in front of 3."
+            },
+            {
+              "id": "bc-clear-l",
+              "label": "1. b & c Clear",
+              "mirrorLabel": "1. c & b Clear",
+              "t": 0.44,
+              "note": "Cutters b and c move first—sweeping underneath to the right to pull Db & Dc out of Handler 1's left-center lane.",
+              "mirrorNote": "Cutters c and b move first—sweeping underneath to the left to pull Dc & Db out of Handler 3's right-center lane."
+            },
+            {
+              "id": "rail-clear-l",
+              "label": "2. Rail Clear",
+              "mirrorLabel": "2. Rail Clear",
+              "t": 0.64,
+              "note": "Right Rail Cutter d sprints straight deep up the right sideline while Cutter a begins the diagonal deep push.",
+              "mirrorNote": "Left Rail Cutter a sprints straight deep up the left sideline while Cutter d begins the diagonal deep push."
+            },
+            {
+              "id": "a-peak",
+              "label": "3. a Peak Cut",
+              "mirrorLabel": "3. d Peak Cut",
+              "t": 1.0,
+              "note": "With the left-center lane wide open, Cutter a plants hard at the peak and snaps back under right in front of Handler 1!",
+              "mirrorNote": "With the right-center lane wide open, Cutter d plants hard at the peak and snaps back under right in front of Handler 3!"
+            }
+          ],
+          "playerOverrides": {
+            "1": {
+              "x": 84,
+              "y": 588,
+              "role": "Active Thrower (1): Watch b & c clear the left side first, then hit Cutter a planting sharply back under from the peak!",
+              "mirrorRole": "Active Thrower (3): Watch c & b clear the right side first, then hit Cutter d planting sharply back under from the peak!"
+            },
+            "b": {
+              "x": 156,
+              "y": 352,
+              "role": "Cutter b (Moves 1st): Sweep underneath diagonally right to pull Db away from the left-center pocket for Cutter a.",
+              "mirrorRole": "Cutter c (Moves 1st): Sweep underneath diagonally left to pull Dc away from the right-center pocket for Cutter d."
+            },
+            "c": {
+              "x": 272,
+              "y": 352,
+              "role": "Cutter c (Moves 1st): Layer a second under sweep right behind b so both middle defenders clear out of Handler 1's lane.",
+              "mirrorRole": "Cutter b (Moves 1st): Layer a second under sweep left behind c so both middle defenders clear out of Handler 3's lane."
+            },
+            "d": {
+              "x": 372,
+              "y": 352,
+              "role": "Right Rail Clear (d): Explode straight deep up the right sideline to pull Dd away from the sweeping lanes.",
+              "mirrorRole": "Left Rail Clear (a): Explode straight deep up the left sideline to pull Da away from the sweeping lanes."
+            },
+            "a": {
+              "x": 56,
+              "y": 352,
+              "role": "Left Rail Peak Cutter (a — Payoff): Wait a beat as b & c clear right, drive deep-center to the peak, and snap back under in front of 1!",
+              "mirrorRole": "Right Rail Peak Cutter (d — Payoff): Wait a beat as c & b clear left, drive deep-center to the peak, and snap back under in front of 3!"
+            }
+          }
+        },
+        {
+          "id": "swing-right",
+          "label": "Swing → 3 (Right)",
+          "mirrorLabel": "Swing → 1 (Left)",
+          "note": "Swing right to Handler 3: Cutters b & a clear left first, d stretches the right rail deep, and Cutter c runs the peak cutback right in front of Handler 3! Press Play to animate.",
+          "mirrorNote": "Swing left to Handler 1: Cutters c & d clear right first, a stretches the left rail deep, and Cutter b runs the peak cutback right in front of Handler 1! Press Play to animate.",
+          "discHolderId": "3",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d3",
+              "label": "Trap (D3)",
+              "mirrorLabel": "Trap (D1)",
+              "x": 318,
+              "y": 560,
+              "facing": 36,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -40,
+                -14
+              ],
+              "role": "Sideline Trap Mark (D3 on 3): Pin Handler 3 against the right sideline—NO around-backhand break back to the middle of the field!",
+              "mirrorRole": "Sideline Trap Mark (D1 on 1): Pin Handler 1 against the left sideline—NO around-flick break back to the middle of the field!"
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 236,
+              "y": 566,
+              "facing": 108,
+              "length": 34,
+              "role": "Dump Pressure (D2 on 2): Tighten up on Handler 2's upline and easy lateral dump to keep the disc trapped on the right sideline.",
+              "mirrorRole": "Dump Pressure (D2 on 2): Tighten up on Handler 2's upline and easy lateral dump to keep the disc trapped on the left sideline."
+            },
+            {
+              "id": "d1",
+              "label": "D1 (Sag)",
+              "mirrorLabel": "D3 (Sag)",
+              "x": 140,
+              "y": 514,
+              "facing": 86,
+              "length": 34,
+              "role": "Weakside Handler Sag (D1): Sag off Handler 1 into the break-side lane—if the trap holds, you can bait and poach any desperate floaty swing.",
+              "mirrorRole": "Weakside Handler Sag (D3): Sag off Handler 3 into the break-side lane—if the trap holds, you can bait and poach any desperate floaty swing."
+            },
+            {
+              "id": "dd",
+              "label": "Dd",
+              "mirrorLabel": "Da",
+              "x": 358,
+              "y": 386,
+              "facing": 112,
+              "length": 34,
+              "role": "Trap Rail D (Dd on d): Sprint deep with d along the trap sideline—don't surrender the deep rail huck!",
+              "mirrorRole": "Trap Rail D (Da on a): Sprint deep with a along the trap sideline—don't surrender the deep rail huck!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    358,
+                    386
+                  ],
+                  [
+                    356,
+                    246
+                  ],
+                  [
+                    354,
+                    162
+                  ]
+                ],
+                "startAt": 0.28,
+                "endAt": 0.66,
+                "endFacing": 100
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 286,
+              "y": 376,
+              "facing": 108,
+              "length": 34,
+              "role": "Active Lane D (Dc on c): Don't over-bite on c's diagonal deep push—drop hips fast to contest c's under cut in front of Handler 3!",
+              "mirrorRole": "Active Lane D (Db on b): Don't over-bite on b's diagonal deep push—drop hips fast to contest b's under cut in front of Handler 1!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    286,
+                    376
+                  ],
+                  [
+                    216,
+                    210
+                  ],
+                  [
+                    296,
+                    304
+                  ]
+                ],
+                "startAt": 0.5,
+                "endAt": 0.98,
+                "endFacing": 112
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 194,
+              "y": 346,
+              "facing": 98,
+              "length": 34,
+              "role": "Middle Shift (Db on b): Track b clearing away toward the left sideline while shouting switches.",
+              "mirrorRole": "Middle Shift (Dc on c): Track c clearing away toward the right sideline while shouting switches.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    194,
+                    346
+                  ],
+                  [
+                    134,
+                    404
+                  ],
+                  [
+                    86,
+                    420
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.46,
+                "endFacing": 114
+              }
+            },
+            {
+              "id": "da",
+              "label": "Da (Help)",
+              "mirrorLabel": "Dd (Help)",
+              "x": 116,
+              "y": 266,
+              "facing": 88,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                36,
+                18
+              ],
+              "role": "Weakside Deep Help (Da on a): Stay on top of a clearing straight up the weakside rail.",
+              "mirrorRole": "Weakside Deep Help (Dd on d): Stay on top of d clearing straight up the weakside rail.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    116,
+                    266
+                  ],
+                  [
+                    74,
+                    214
+                  ],
+                  [
+                    74,
+                    158
+                  ]
+                ],
+                "startAt": 0.14,
+                "endAt": 0.54,
+                "endFacing": 84
+              }
+            }
+          ],
+          "routeOverrides": {
+            "b": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  156,
+                  352
+                ],
+                [
+                  116,
+                  424
+                ],
+                [
+                  64,
+                  436
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.42
+            },
+            "a": {
+              "color": "sky",
+              "curve": "bezier",
+              "points": [
+                [
+                  56,
+                  352
+                ],
+                [
+                  50,
+                  248
+                ],
+                [
+                  52,
+                  142
+                ]
+              ],
+              "startAt": 0.1,
+              "endAt": 0.5
+            },
+            "d": {
+              "color": "cyan",
+              "curve": "bezier",
+              "points": [
+                [
+                  372,
+                  352
+                ],
+                [
+                  376,
+                  248
+                ],
+                [
+                  374,
+                  142
+                ]
+              ],
+              "startAt": 0.24,
+              "endAt": 0.62
+            },
+            "c": {
+              "color": "gold",
+              "curve": "polyline",
+              "points": [
+                [
+                  272,
+                  352
+                ],
+                [
+                  202,
+                  186
+                ],
+                [
+                  312,
+                  320
+                ]
+              ],
+              "startAt": 0.46,
+              "endAt": 0.96
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-3",
+              "label": "Setup (on 3)",
+              "mirrorLabel": "Setup (on 1)",
+              "t": 0,
+              "note": "Disc swung to Handler 3—b & a clear away left first, then d stretches deep and Cutter c attacks the peak cut right in front of 3.",
+              "mirrorNote": "Disc swung to Handler 1—c & d clear away right first, then a stretches deep and Cutter b attacks the peak cut right in front of 1."
+            },
+            {
+              "id": "ba-clear-r",
+              "label": "1. b & a Clear",
+              "mirrorLabel": "1. c & d Clear",
+              "t": 0.44,
+              "note": "Cutters b and a clear away to the left side first, pulling Db & Da far from Handler 3's right-side lane.",
+              "mirrorNote": "Cutters c and d clear away to the right side first, pulling Dc & Dd far from Handler 1's left-side lane."
+            },
+            {
+              "id": "d-rail-r",
+              "label": "2. Rail Clear",
+              "mirrorLabel": "2. Rail Clear",
+              "t": 0.64,
+              "note": "Right Rail Cutter d explodes straight deep up the right sideline to pull Dd off the right-under window.",
+              "mirrorNote": "Left Rail Cutter a explodes straight deep up the left sideline to pull Da off the left-under window."
+            },
+            {
+              "id": "c-peak-r",
+              "label": "3. c Peak Cut",
+              "mirrorLabel": "3. b Peak Cut",
+              "t": 1.0,
+              "note": "Cutter c drives deep-left to sell the huck, plants hard, and snaps back under toward the open right sideline in front of Handler 3!",
+              "mirrorNote": "Cutter b drives deep-right to sell the huck, plants hard, and snaps back under toward the open left sideline in front of Handler 1!"
+            }
+          ],
+          "playerOverrides": {
+            "3": {
+              "x": 344,
+              "y": 588,
+              "role": "Active Thrower (3): Watch b & a clear left and d clear deep up the rail, then step into Cutter c snapping back under in front of you!",
+              "mirrorRole": "Active Thrower (1): Watch c & d clear right and a clear deep up the rail, then step into Cutter b snapping back under in front of you!"
+            },
+            "b": {
+              "x": 156,
+              "y": 352,
+              "role": "Cutter b (Moves 1st): Sweep underneath diagonally left to vacate the middle and clear space for Cutter c.",
+              "mirrorRole": "Cutter c (Moves 1st): Sweep underneath diagonally right to vacate the middle and clear space for Cutter b."
+            },
+            "a": {
+              "x": 56,
+              "y": 352,
+              "role": "Weakside Rail Clear (a — Moves 1st): Push straight deep up the left rail to occupy Da (Help) away from Handler 3's side.",
+              "mirrorRole": "Weakside Rail Clear (d — Moves 1st): Push straight deep up the right rail to occupy Dd (Help) away from Handler 1's side."
+            },
+            "d": {
+              "x": 372,
+              "y": 352,
+              "role": "Right Rail Clear (d): Sprint straight deep up the right sideline to stretch Dd and open the right-under pocket.",
+              "mirrorRole": "Left Rail Clear (a): Sprint straight deep up the left sideline to stretch Da and open the left-under pocket."
+            },
+            "c": {
+              "x": 272,
+              "y": 352,
+              "role": "Active Peak Cutter (c — Payoff): Wait a beat as b & a clear left and d clears the rail, then drive deep-left and snap back under in front of 3!",
+              "mirrorRole": "Active Peak Cutter (b — Payoff): Wait a beat as c & d clear right and a clears the rail, then drive deep-right and snap back under in front of 1!"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "jet-sweep",
+      "name": "Jet Sweep",
+      "shifts": [
+        {
+          "id": "swing-left",
+          "label": "Swing → 1 (Left)",
+          "mirrorLabel": "Swing → 3 (Right)",
+          "note": "Post-swing look (Disc on 1): Cutters a & b right in front of 1 clear out right first, emptying the entire left side for Cutter c's butterfly slash and deep sprint up the left rail! Press Play to animate.",
+          "mirrorNote": "Post-swing look (Disc on 3): Cutters d & c right in front of 3 clear out left first, emptying the entire right side for Cutter b's butterfly slash and deep sprint up the right rail! Press Play to animate.",
+          "discHolderId": "1",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d1",
+              "label": "Mark (D1)",
+              "mirrorLabel": "Mark (D3)",
+              "x": 76,
+              "y": 562,
+              "facing": 48,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                38,
+                -14
+              ],
+              "role": "New Mark (D1 on 1): Close fast off the swing and seal the straight left-rail huck—force throws back toward the middle.",
+              "mirrorRole": "New Mark (D3 on 3): Close fast off the swing and seal the straight right-rail huck—force throws back toward the middle."
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 200,
+              "y": 564,
+              "facing": 76,
+              "length": 34,
+              "role": "Off-Handler D (D2 on 2): Drop off the mark to front Handler 2's center reset lane.",
+              "mirrorRole": "Off-Handler D (D2 on 2): Drop off the mark to front Handler 2's center reset lane."
+            },
+            {
+              "id": "d3",
+              "label": "D3 (Sag)",
+              "mirrorLabel": "D1 (Sag)",
+              "x": 294,
+              "y": 530,
+              "facing": 94,
+              "length": 34,
+              "role": "Weakside Handler Sag (D3): Pinch inward off Handler 3 to clog middle sweeping lanes.",
+              "mirrorRole": "Weakside Handler Sag (D1): Pinch inward off Handler 1 to clog middle sweeping lanes."
+            },
+            {
+              "id": "da",
+              "label": "Da",
+              "mirrorLabel": "Dd",
+              "x": 68,
+              "y": 400,
+              "facing": 70,
+              "length": 34,
+              "role": "Rail Clamp (Da on a): Sprint across with a's early jet sweep and shout 'Clear!' to Dc.",
+              "mirrorRole": "Rail Clamp (Dd on d): Sprint across with d's early jet sweep and shout 'Clear!' to Db.",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    68,
+                    400
+                  ],
+                  [
+                    82,
+                    474
+                  ],
+                  [
+                    318,
+                    474
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.54,
+                "endFacing": 74
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 146,
+              "y": 392,
+              "facing": 66,
+              "length": 34,
+              "role": "Lane Shift (Db on b): Track b's short under cut while keeping eyes on c slashing behind the stack.",
+              "mirrorRole": "Lane Shift (Dc on c): Track c's short under cut while keeping eyes on b slashing behind the stack.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    146,
+                    392
+                  ],
+                  [
+                    186,
+                    412
+                  ],
+                  [
+                    248,
+                    424
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.48,
+                "endFacing": 80
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 246,
+              "y": 376,
+              "facing": 76,
+              "length": 34,
+              "role": "Middle Shift (Dc on c): Track c's butterfly slash left behind the stack and turn hips early so you don't get burned up the empty left rail!",
+              "mirrorRole": "Middle Shift (Db on b): Track b's butterfly slash right behind the stack and turn hips early so you don't get burned up the empty right rail!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    246,
+                    376
+                  ],
+                  [
+                    268,
+                    286
+                  ],
+                  [
+                    84,
+                    286
+                  ],
+                  [
+                    84,
+                    166
+                  ]
+                ],
+                "startAt": 0.4,
+                "endAt": 0.98,
+                "endFacing": 82
+              }
+            },
+            {
+              "id": "dd",
+              "label": "Dd (Help)",
+              "mirrorLabel": "Da (Help)",
+              "x": 316,
+              "y": 292,
+              "facing": 94,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                0,
+                -18
+              ],
+              "role": "Weakside Deep Help (Dd): Drop into deep-middle help to protect against any deep rail shot from Handler 1!",
+              "mirrorRole": "Weakside Deep Help (Da): Drop into deep-middle help to protect against any deep rail shot from Handler 3!"
+            }
+          ],
+          "routeOverrides": {
+            "a": {
+              "color": "sky",
+              "curve": "polyline",
+              "points": [
+                [
+                  62,
+                  366
+                ],
+                [
+                  62,
+                  492
+                ],
+                [
+                  344,
+                  492
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.5
+            },
+            "b": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  164,
+                  366
+                ],
+                [
+                  176,
+                  424
+                ],
+                [
+                  240,
+                  444
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.44
+            },
+            "c": {
+              "color": "gold",
+              "curve": "polyline",
+              "points": [
+                [
+                  272,
+                  366
+                ],
+                [
+                  272,
+                  304
+                ],
+                [
+                  62,
+                  304
+                ],
+                [
+                  62,
+                  148
+                ]
+              ],
+              "startAt": 0.36,
+              "endAt": 0.96
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-1",
+              "label": "Setup (on 1)",
+              "mirrorLabel": "Setup (on 3)",
+              "t": 0,
+              "note": "Handler 1 already has the disc on the left rail—a & b clear out right first so Cutter c can butterfly deep up the empty left sideline.",
+              "mirrorNote": "Handler 3 already has the disc on the right rail—d & c clear out left first so Cutter b can butterfly deep up the empty right sideline."
+            },
+            {
+              "id": "ab-clear-1",
+              "label": "1. a & b Clear",
+              "mirrorLabel": "1. d & c Clear",
+              "t": 0.46,
+              "note": "Cutters a and b clear out first—a jets underneath across to the right while b drops mid-under, pulling Da & Db away from the left rail.",
+              "mirrorNote": "Cutters d and c clear out first—d jets underneath across to the left while c drops mid-under, pulling Dd & Dc away from the right rail."
+            },
+            {
+              "id": "c-slash-1",
+              "label": "2. c Slashes Left",
+              "mirrorLabel": "2. b Slashes Right",
+              "t": 0.74,
+              "note": "With the left half vacated by a & b, Cutter c slashes horizontally left behind the stack toward the empty rail.",
+              "mirrorNote": "With the right half vacated by d & c, Cutter b slashes horizontally right behind the stack toward the empty rail."
+            },
+            {
+              "id": "c-deep-1",
+              "label": "3. c Deep Rail",
+              "mirrorLabel": "3. b Deep Rail",
+              "t": 1.0,
+              "note": "Cutter c plants on the empty left sideline and explodes straight deep up the rail with Handler 1 ready to launch!",
+              "mirrorNote": "Cutter b plants on the empty right sideline and explodes straight deep up the rail with Handler 3 ready to launch!"
+            }
+          ],
+          "playerOverrides": {
+            "1": {
+              "x": 88,
+              "y": 594,
+              "role": "Active Thrower (1): Watch a & b clear out right in front of you, then hit Cutter c's butterfly up the emptied left rail!",
+              "mirrorRole": "Active Thrower (3): Watch d & c clear out right in front of you, then hit Cutter b's butterfly up the emptied right rail!"
+            },
+            "a": {
+              "x": 62,
+              "y": 366,
+              "role": "Left Rail Cutter (a — Clears 1st): Drop straight under and jet horizontally across to the right to clear out the left rail for Cutter c.",
+              "mirrorRole": "Right Rail Cutter (d — Clears 1st): Drop straight under and jet horizontally across to the left to clear out the right rail for Cutter b."
+            },
+            "b": {
+              "x": 164,
+              "y": 366,
+              "role": "Left-Mid Cutter (b — Clears 1st): Drop underneath into the middle-right lane in sync with a to clear out the left side.",
+              "mirrorRole": "Right-Mid Cutter (c — Clears 1st): Drop underneath into the middle-left lane in sync with d to clear out the right side."
+            },
+            "c": {
+              "x": 272,
+              "y": 366,
+              "role": "Right-Mid Cutter (c — Payoff Butterfly): Wait half a beat for a & b to clear, then slash left behind the stack and sprint straight deep up the left rail!",
+              "mirrorRole": "Left-Mid Cutter (b — Payoff Butterfly): Wait half a beat for d & c to clear, then slash right behind the stack and sprint straight deep up the right rail!"
+            }
+          }
+        },
+        {
+          "id": "swing-right",
+          "label": "Swing → 3 (Right)",
+          "mirrorLabel": "Swing → 1 (Left)",
+          "note": "Swing right to Handler 3: Mirrored right-rail Jet Sweep! Cutters d & c clear out left first, emptying the right sideline for Cutter b's butterfly slash-and-deep sprint! Press Play to animate.",
+          "mirrorNote": "Swing left to Handler 1: Left-rail Jet Sweep! Cutters a & b clear out right first, emptying the left sideline for Cutter c's butterfly slash-and-deep sprint! Press Play to animate.",
+          "discHolderId": "3",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d3",
+              "label": "Trap (D3)",
+              "mirrorLabel": "Trap (D1)",
+              "x": 322,
+              "y": 566,
+              "facing": 36,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -40,
+                -14
+              ],
+              "role": "Sideline Trap Mark (D3 on 3): Pin Handler 3 against the right sideline—NO around-backhand break back to the middle!",
+              "mirrorRole": "Sideline Trap Mark (D1 on 1): Pin Handler 1 against the left sideline—NO around-flick break back to the middle!"
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 240,
+              "y": 566,
+              "facing": 108,
+              "length": 34,
+              "role": "Dump Pressure (D2 on 2): Tighten up on Handler 2 to prevent an easy reset back to center and keep the disc trapped.",
+              "mirrorRole": "Dump Pressure (D2 on 2): Tighten up on Handler 2 to prevent an easy reset back to center and keep the disc trapped."
+            },
+            {
+              "id": "d1",
+              "label": "D1 (Sag)",
+              "mirrorLabel": "D3 (Sag)",
+              "x": 142,
+              "y": 528,
+              "facing": 86,
+              "length": 34,
+              "role": "Weakside Handler Sag (D1): Sag off Handler 1 into the break/middle lane to bait and poach any floaty bail-out swing.",
+              "mirrorRole": "Weakside Handler Sag (D3): Sag off Handler 3 into the break/middle lane to bait and poach any floaty bail-out swing."
+            },
+            {
+              "id": "dd",
+              "label": "Dd",
+              "mirrorLabel": "Da",
+              "x": 360,
+              "y": 400,
+              "facing": 112,
+              "length": 34,
+              "role": "Trap Rail D (Dd on d): Sprint across the width of the field with d's early jet sweep!",
+              "mirrorRole": "Trap Rail D (Da on a): Sprint across the width of the field with a's early jet sweep!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    360,
+                    400
+                  ],
+                  [
+                    354,
+                    474
+                  ],
+                  [
+                    118,
+                    474
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.54,
+                "endFacing": 106
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 290,
+              "y": 394,
+              "facing": 108,
+              "length": 34,
+              "role": "Right-Lane Shift (Dc on c): Match c's under cut while calling out b slashing behind the stack.",
+              "mirrorRole": "Left-Lane Shift (Db on b): Match b's under cut while calling out c slashing behind the stack.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    290,
+                    394
+                  ],
+                  [
+                    250,
+                    412
+                  ],
+                  [
+                    188,
+                    424
+                  ]
+                ],
+                "startAt": 0.1,
+                "endAt": 0.48,
+                "endFacing": 100
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 192,
+              "y": 374,
+              "facing": 96,
+              "length": 34,
+              "role": "Middle Shift (Db on b): Track b's butterfly slash right behind the stack and sprint to cover the empty right rail!",
+              "mirrorRole": "Middle Shift (Dc on c): Track c's butterfly slash left behind the stack and sprint to cover the empty left rail!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    192,
+                    374
+                  ],
+                  [
+                    168,
+                    286
+                  ],
+                  [
+                    352,
+                    286
+                  ],
+                  [
+                    352,
+                    166
+                  ]
+                ],
+                "startAt": 0.4,
+                "endAt": 0.98,
+                "endFacing": 98
+              }
+            },
+            {
+              "id": "da",
+              "label": "Da (Help)",
+              "mirrorLabel": "Dd (Help)",
+              "x": 118,
+              "y": 292,
+              "facing": 88,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                0,
+                -18
+              ],
+              "role": "Weakside Deep Help (Da): Drop off weakside Cutter a into deep help over the top while trapping on the right rail.",
+              "mirrorRole": "Weakside Deep Help (Dd): Drop off weakside Cutter d into deep help over the top while trapping on the left rail."
+            }
+          ],
+          "routeOverrides": {
+            "d": {
+              "color": "sky",
+              "curve": "polyline",
+              "points": [
+                [
+                  374,
+                  366
+                ],
+                [
+                  374,
+                  492
+                ],
+                [
+                  92,
+                  492
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.5
+            },
+            "c": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  272,
+                  366
+                ],
+                [
+                  260,
+                  424
+                ],
+                [
+                  196,
+                  444
+                ]
+              ],
+              "startAt": 0.06,
+              "endAt": 0.44
+            },
+            "b": {
+              "color": "gold",
+              "curve": "polyline",
+              "points": [
+                [
+                  164,
+                  366
+                ],
+                [
+                  164,
+                  304
+                ],
+                [
+                  374,
+                  304
+                ],
+                [
+                  374,
+                  148
+                ]
+              ],
+              "startAt": 0.36,
+              "endAt": 0.96
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-3",
+              "label": "Setup (on 3)",
+              "mirrorLabel": "Setup (on 1)",
+              "t": 0,
+              "note": "Disc swung to Handler 3 on the right rail—Cutters d & c in front of 3 clear out left first for Cutter b's butterfly.",
+              "mirrorNote": "Disc swung to Handler 1 on the left rail—Cutters a & b in front of 1 clear out right first for Cutter c's butterfly."
+            },
+            {
+              "id": "dc-clear-3",
+              "label": "1. d & c Clear",
+              "mirrorLabel": "1. a & b Clear",
+              "t": 0.46,
+              "note": "Cutters d and c clear out first—d jets underneath across to the left while c drops mid-under, emptying the right side for Cutter b!",
+              "mirrorNote": "Cutters a and b clear out first—a jets underneath across to the right while b drops mid-under, emptying the left side for Cutter c!"
+            },
+            {
+              "id": "b-slash-3",
+              "label": "2. b Slashes Right",
+              "mirrorLabel": "2. c Slashes Left",
+              "t": 0.74,
+              "note": "With the right half vacated by d & c, Cutter b slashes horizontally right behind the stack toward the open right sideline.",
+              "mirrorNote": "With the left half vacated by a & b, Cutter c slashes horizontally left behind the stack toward the open left sideline."
+            },
+            {
+              "id": "b-deep-3",
+              "label": "3. b Deep Rail",
+              "mirrorLabel": "3. c Deep Rail",
+              "t": 1.0,
+              "note": "Cutter b plants on the empty right rail and explodes straight deep with Handler 3 poised on the sideline!",
+              "mirrorNote": "Cutter c plants on the empty left rail and explodes straight deep with Handler 1 poised on the sideline!"
+            }
+          ],
+          "playerOverrides": {
+            "3": {
+              "x": 348,
+              "y": 594,
+              "role": "Active Thrower (3): Watch d & c clear out right in front of you (hitting d's jet sweep if open), then hit Cutter b streaking deep up the empty right rail!",
+              "mirrorRole": "Active Thrower (1): Watch a & b clear out right in front of you (hitting a's jet sweep if open), then hit Cutter c streaking deep up the empty left rail!"
+            },
+            "d": {
+              "x": 374,
+              "y": 366,
+              "role": "Right Rail Cutter (d — Clears 1st): Drop straight under below c's window and jet horizontally across to the left to empty the right side.",
+              "mirrorRole": "Left Rail Cutter (a — Clears 1st): Drop straight under below b's window and jet horizontally across to the right to empty the left side."
+            },
+            "c": {
+              "x": 272,
+              "y": 366,
+              "role": "Right-Mid Cutter (c — Clears 1st): Break underneath into the middle-left lane in sync with d to pull Dc away from the right rail.",
+              "mirrorRole": "Left-Mid Cutter (b — Clears 1st): Break underneath into the middle-right lane in sync with a to pull Db away from the left rail."
+            },
+            "b": {
+              "x": 164,
+              "y": 366,
+              "role": "Left-Mid Cutter (b — Payoff Butterfly): Wait half a beat for d & c to clear, then slash right behind the stack and explode straight deep up the open right rail!",
+              "mirrorRole": "Right-Mid Cutter (c — Payoff Butterfly): Wait half a beat for a & b to clear, then slash left behind the stack and explode straight deep up the open left rail!"
+            },
+            "a": {
+              "x": 62,
+              "y": 366,
+              "role": "Weakside Rail (a): Hold left width to pin Da (Help) out of Cutter b's right-rail deep lane.",
+              "mirrorRole": "Weakside Rail (d): Hold right width to pin Dd (Help) out of Cutter c's left-rail deep lane."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "moses",
+      "name": "Moses",
+      "shifts": [
+        {
+          "id": "swing-left",
+          "label": "Swing → 1 (Left)",
+          "mirrorLabel": "Swing → 3 (Right)",
+          "note": "Swing left to Handler 1: Front cutters a & b right in front of 1 part outward first (a up left rail, b across middle) so Cutters c & d fill the emptied left-center lane! Press Play to animate.",
+          "mirrorNote": "Swing right to Handler 3: Front cutters d & c right in front of 3 part outward first (d up right rail, c across middle) so Cutters b & a fill the emptied right-center lane! Press Play to animate.",
+          "discHolderId": "1",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d1",
+              "label": "Mark (D1)",
+              "mirrorLabel": "Mark (D3)",
+              "x": 78,
+              "y": 594,
+              "facing": 48,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                38,
+                -14
+              ],
+              "role": "New Mark (D1 on 1): Close quickly on the break swing and deny the straight left-rail throw—force Handler 1 back toward the middle.",
+              "mirrorRole": "New Mark (D3 on 3): Close quickly on the break swing and deny the straight right-rail throw—force Handler 3 back toward the middle."
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 200,
+              "y": 590,
+              "facing": 76,
+              "length": 34,
+              "showFieldLabel": false,
+              "fieldLabelOffset": [
+                -28,
+                -14
+              ],
+              "role": "Off-Handler D (D2 on 2): Drop off the mark to front the center reset lane and slow down the give-and-go back to 2.",
+              "mirrorRole": "Off-Handler D (D2 on 2): Drop off the mark to front the center reset lane and slow down the give-and-go back to 2."
+            },
+            {
+              "id": "d3",
+              "label": "D3 (Sag)",
+              "mirrorLabel": "D1 (Sag)",
+              "x": 294,
+              "y": 562,
+              "facing": 94,
+              "length": 34,
+              "role": "Weakside Handler Sag (D3): Pinch inward off Handler 3 to clog middle throwing lanes while watching for a big swing.",
+              "mirrorRole": "Weakside Handler Sag (D1): Pinch inward off Handler 1 to clog middle throwing lanes while watching for a big swing."
+            },
+            {
+              "id": "da",
+              "label": "Da",
+              "mirrorLabel": "Dd",
+              "x": 68,
+              "y": 500,
+              "facing": 70,
+              "length": 34,
+              "role": "Rail Clamp (Da on a): Track a pushing straight up the left sideline while calling out the parted middle.",
+              "mirrorRole": "Rail Clamp (Dd on d): Track d pushing straight up the right sideline while calling out the parted middle.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    68,
+                    500
+                  ],
+                  [
+                    62,
+                    372
+                  ],
+                  [
+                    64,
+                    272
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.48,
+                "endFacing": 80
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 146,
+              "y": 492,
+              "facing": 66,
+              "length": 34,
+              "role": "Lane Shift (Db on b): Track b clearing across the under lane—or recognize Moses and poach the vacated left-center pocket!",
+              "mirrorRole": "Lane Shift (Dc on c): Track c clearing across the under lane—or recognize Moses and poach the vacated right-center pocket!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    146,
+                    492
+                  ],
+                  [
+                    174,
+                    546
+                  ],
+                  [
+                    254,
+                    546
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.48,
+                "endFacing": 90
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 242,
+              "y": 476,
+              "facing": 76,
+              "length": 34,
+              "role": "Middle Shift (Dc on c): Brace for c's sharp diagonal cutback into the parted left-center lane in front of Handler 1!",
+              "mirrorRole": "Middle Shift (Db on b): Brace for b's sharp diagonal cutback into the parted right-center lane in front of Handler 3!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    242,
+                    476
+                  ],
+                  [
+                    234,
+                    290
+                  ],
+                  [
+                    158,
+                    376
+                  ]
+                ],
+                "startAt": 0.32,
+                "endAt": 0.82,
+                "endFacing": 108
+              }
+            },
+            {
+              "id": "dd",
+              "label": "Dd (Help)",
+              "mirrorLabel": "Da (Help)",
+              "x": 312,
+              "y": 392,
+              "facing": 94,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                28,
+                -20
+              ],
+              "role": "Deep Help D (Dd on d): Follow d's deep push and hard diagonal fill into the upper-middle continuation window.",
+              "mirrorRole": "Deep Help D (Da on a): Follow a's deep push and hard diagonal fill into the upper-middle continuation window.",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    312,
+                    392
+                  ],
+                  [
+                    318,
+                    224
+                  ],
+                  [
+                    244,
+                    274
+                  ]
+                ],
+                "startAt": 0.5,
+                "endAt": 0.98,
+                "endFacing": 112
+              }
+            }
+          ],
+          "routeOverrides": {
+            "a": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  62,
+                  466
+                ],
+                [
+                  42,
+                  368
+                ],
+                [
+                  44,
+                  260
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.44
+            },
+            "b": {
+              "color": "gold",
+              "curve": "polyline",
+              "points": [
+                [
+                  164,
+                  466
+                ],
+                [
+                  164,
+                  534
+                ],
+                [
+                  268,
+                  534
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.44
+            },
+            "c": {
+              "color": "cyan",
+              "curve": "polyline",
+              "points": [
+                [
+                  268,
+                  466
+                ],
+                [
+                  248,
+                  294
+                ],
+                [
+                  146,
+                  392
+                ]
+              ],
+              "startAt": 0.28,
+              "endAt": 0.78
+            },
+            "d": {
+              "color": "green",
+              "curve": "polyline",
+              "points": [
+                [
+                  370,
+                  466
+                ],
+                [
+                  336,
+                  214
+                ],
+                [
+                  218,
+                  298
+                ]
+              ],
+              "startAt": 0.46,
+              "endAt": 0.96
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-1",
+              "label": "Setup (on 1)",
+              "mirrorLabel": "Setup (on 3)",
+              "t": 0,
+              "note": "Disc swung left to Handler 1—Cutters a & b right in front of 1 part outward to open the left-center lane for c & d.",
+              "mirrorNote": "Disc swung right to Handler 3—Cutters d & c right in front of 3 part outward to open the right-center lane for b & a."
+            },
+            {
+              "id": "ab-part",
+              "label": "1. a & b Part",
+              "mirrorLabel": "1. d & c Part",
+              "t": 0.42,
+              "note": "Cutters a & b part outward simultaneously—a pushes straight up the left sideline while b clears underneath across to the middle.",
+              "mirrorNote": "Cutters d & c part outward simultaneously—d pushes straight up the right sideline while c clears underneath across to the middle."
+            },
+            {
+              "id": "c-fill",
+              "label": "2. c Fills Left",
+              "mirrorLabel": "2. b Fills Right",
+              "t": 0.74,
+              "note": "Cutter c pushes deep then slashes diagonally back into the wide-open left-center lane right in front of Handler 1!",
+              "mirrorNote": "Cutter b pushes deep then slashes diagonally back into the wide-open right-center lane right in front of Handler 3!"
+            },
+            {
+              "id": "d-fill-1",
+              "label": "3. d High Fill",
+              "mirrorLabel": "3. a High Fill",
+              "t": 1.0,
+              "note": "Cutter d drives deeper up the right lane and cuts diagonally into the upper-left continuation window behind c.",
+              "mirrorNote": "Cutter a drives deeper up the left lane and cuts diagonally into the upper-right continuation window behind b."
+            }
+          ],
+          "playerOverrides": {
+            "1": {
+              "x": 88,
+              "y": 626,
+              "role": "Active Thrower (1): Watch a & b part the left-center pocket right in front of you, then hit Cutter c slashing back under (or d deep behind)!",
+              "mirrorRole": "Active Thrower (3): Watch d & c part the right-center pocket right in front of you, then hit Cutter b slashing back under (or a deep behind)!"
+            },
+            "a": {
+              "x": 62,
+              "y": 466,
+              "role": "Left Rail Clear (a — Parts 1st): Push straight up the left sideline to drag Da clear of the left-center lane.",
+              "mirrorRole": "Right Rail Clear (d — Parts 1st): Push straight up the right sideline to drag Dd clear of the right-center lane."
+            },
+            "b": {
+              "x": 164,
+              "y": 466,
+              "role": "Left-Mid Clear (b — Parts 1st): Drop under and clear horizontally right into the middle in sync with a, parting the lane in front of Handler 1.",
+              "mirrorRole": "Right-Mid Clear (c — Parts 1st): Drop under and clear horizontally left into the middle in sync with d, parting the lane in front of Handler 3."
+            },
+            "c": {
+              "x": 268,
+              "y": 466,
+              "role": "1st Fill Cutter (c): Push upfield as a & b part, then slash diagonally back into the wide-open left-center lane in front of 1!",
+              "mirrorRole": "1st Fill Cutter (b): Push upfield as d & c part, then slash diagonally back into the wide-open right-center lane in front of 3!"
+            },
+            "d": {
+              "x": 370,
+              "y": 466,
+              "role": "2nd High Fill (d): Push deeper upfield and cut diagonally into the upper-middle continuation window behind c.",
+              "mirrorRole": "2nd High Fill (a): Push deeper upfield and cut diagonally into the upper-middle continuation window behind b."
+            }
+          }
+        },
+        {
+          "id": "swing-right",
+          "label": "Swing → 3 (Right)",
+          "mirrorLabel": "Swing → 1 (Left)",
+          "note": "Swing right to Handler 3: Front cutters c & d right in front of 3 part outward first (c across middle, d up right rail) so Cutters b & a fill the emptied right-center lane! Press Play to animate.",
+          "mirrorNote": "Swing left to Handler 1: Front cutters b & a right in front of 1 part outward first (b across middle, a up left rail) so Cutters c & d fill the emptied left-center lane! Press Play to animate.",
+          "discHolderId": "3",
+          "discSide": "top",
+          "discThrow": null,
+          "defenders": [
+            {
+              "id": "d3",
+              "label": "Trap (D3)",
+              "mirrorLabel": "Trap (D1)",
+              "x": 322,
+              "y": 598,
+              "facing": 36,
+              "length": 38,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -40,
+                -14
+              ],
+              "role": "Sideline Trap Mark (D3 on 3): Pin Handler 3 against the right sideline—NO around-backhand break back to the middle!",
+              "mirrorRole": "Sideline Trap Mark (D1 on 1): Pin Handler 1 against the left sideline—NO around-flick break back to the middle!"
+            },
+            {
+              "id": "mark",
+              "label": "D2",
+              "mirrorLabel": "D2",
+              "x": 240,
+              "y": 592,
+              "facing": 108,
+              "length": 34,
+              "role": "Dump Pressure (D2 on 2): Tighten up on Handler 2 to prevent an easy reset back to center and keep the disc trapped.",
+              "mirrorRole": "Dump Pressure (D2 on 2): Tighten up on Handler 2 to prevent an easy reset back to center and keep the disc trapped."
+            },
+            {
+              "id": "d1",
+              "label": "D1 (Sag)",
+              "mirrorLabel": "D3 (Sag)",
+              "x": 142,
+              "y": 560,
+              "facing": 86,
+              "length": 34,
+              "role": "Weakside Handler Sag (D1): Sag off Handler 1 into the break/middle lane to bait and poach any floaty bail-out swing.",
+              "mirrorRole": "Weakside Handler Sag (D3): Sag off Handler 3 into the break/middle lane to bait and poach any floaty bail-out swing."
+            },
+            {
+              "id": "dd",
+              "label": "Dd",
+              "mirrorLabel": "Da",
+              "x": 356,
+              "y": 500,
+              "facing": 112,
+              "length": 34,
+              "role": "Trap Rail D (Dd on d): Stay hip-to-hip as d clears straight up the trap sideline.",
+              "mirrorRole": "Trap Rail D (Da on a): Stay hip-to-hip as a clears straight up the trap sideline.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    356,
+                    500
+                  ],
+                  [
+                    366,
+                    372
+                  ],
+                  [
+                    364,
+                    272
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.48,
+                "endFacing": 100
+              }
+            },
+            {
+              "id": "dc",
+              "label": "Dc",
+              "mirrorLabel": "Db",
+              "x": 286,
+              "y": 494,
+              "facing": 108,
+              "length": 34,
+              "role": "Right-Lane Shift (Dc on c): Track c clearing across the under lane while alerting Db to the open pocket.",
+              "mirrorRole": "Left-Lane Shift (Db on b): Track b clearing across the under lane while alerting Dc to the open pocket.",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    286,
+                    494
+                  ],
+                  [
+                    258,
+                    546
+                  ],
+                  [
+                    176,
+                    546
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.48,
+                "endFacing": 90
+              }
+            },
+            {
+              "id": "db",
+              "label": "Db",
+              "mirrorLabel": "Dc",
+              "x": 192,
+              "y": 474,
+              "facing": 96,
+              "length": 34,
+              "role": "Middle Shift (Db on b): Anticipate b's sharp diagonal cutback into the parted right-center lane in front of Handler 3!",
+              "mirrorRole": "Middle Shift (Dc on c): Anticipate c's sharp diagonal cutback into the parted left-center lane in front of Handler 1!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    192,
+                    474
+                  ],
+                  [
+                    198,
+                    290
+                  ],
+                  [
+                    274,
+                    376
+                  ]
+                ],
+                "startAt": 0.32,
+                "endAt": 0.82,
+                "endFacing": 72
+              }
+            },
+            {
+              "id": "da",
+              "label": "Da (Help)",
+              "mirrorLabel": "Dd (Help)",
+              "x": 118,
+              "y": 392,
+              "facing": 88,
+              "length": 36,
+              "showFieldLabel": true,
+              "fieldLabelOffset": [
+                -28,
+                -20
+              ],
+              "role": "Deep Help D (Da on a): Follow a's deep push and hard diagonal fill into the upper-middle continuation window.",
+              "mirrorRole": "Deep Help D (Dd on d): Follow d's deep push and hard diagonal fill into the upper-middle continuation window.",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    118,
+                    392
+                  ],
+                  [
+                    114,
+                    224
+                  ],
+                  [
+                    184,
+                    274
+                  ]
+                ],
+                "startAt": 0.5,
+                "endAt": 0.98,
+                "endFacing": 68
+              }
+            }
+          ],
+          "routeOverrides": {
+            "c": {
+              "color": "gold",
+              "curve": "polyline",
+              "points": [
+                [
+                  268,
+                  466
+                ],
+                [
+                  268,
+                  534
+                ],
+                [
+                  162,
+                  534
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.44
+            },
+            "d": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  370,
+                  466
+                ],
+                [
+                  386,
+                  368
+                ],
+                [
+                  384,
+                  260
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.44
+            },
+            "b": {
+              "color": "cyan",
+              "curve": "polyline",
+              "points": [
+                [
+                  164,
+                  466
+                ],
+                [
+                  184,
+                  294
+                ],
+                [
+                  286,
+                  392
+                ]
+              ],
+              "startAt": 0.28,
+              "endAt": 0.78
+            },
+            "a": {
+              "color": "green",
+              "curve": "polyline",
+              "points": [
+                [
+                  62,
+                  466
+                ],
+                [
+                  96,
+                  214
+                ],
+                [
+                  214,
+                  298
+                ]
+              ],
+              "startAt": 0.46,
+              "endAt": 0.96
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-3",
+              "label": "Setup (on 3)",
+              "mirrorLabel": "Setup (on 1)",
+              "t": 0,
+              "note": "Disc swung right to Handler 3—Cutters c & d right in front of 3 part outward to open the right-center lane for b & a.",
+              "mirrorNote": "Disc swung left to Handler 1—Cutters b & a right in front of 1 part outward to open the left-center lane for c & d."
+            },
+            {
+              "id": "cd-part",
+              "label": "1. c & d Part",
+              "mirrorLabel": "1. b & a Part",
+              "t": 0.42,
+              "note": "Cutters c & d part outward simultaneously—c clears underneath across to the middle while d pushes straight up the right sideline.",
+              "mirrorNote": "Cutters b & a part outward simultaneously—b clears underneath across to the middle while a pushes straight up the left sideline."
+            },
+            {
+              "id": "b-fill-r",
+              "label": "2. b Fills Right",
+              "mirrorLabel": "2. c Fills Left",
+              "t": 0.74,
+              "note": "Cutter b pushes upfield then slashes diagonally back into the wide-open right-center lane right in front of Handler 3!",
+              "mirrorNote": "Cutter c pushes upfield then slashes diagonally back into the wide-open left-center lane right in front of Handler 1!"
+            },
+            {
+              "id": "a-fill-r",
+              "label": "3. a High Fill",
+              "mirrorLabel": "3. d High Fill",
+              "t": 1.0,
+              "note": "Cutter a drives deeper up the left rail and slashes into the upper-right continuation window behind b.",
+              "mirrorNote": "Cutter d drives deeper up the right rail and slashes into the upper-left continuation window behind c."
+            }
+          ],
+          "playerOverrides": {
+            "3": {
+              "x": 348,
+              "y": 626,
+              "role": "Active Thrower (3): Watch c & d part the right-center pocket right in front of you, then hit Cutter b slashing back under (or a deep behind)!",
+              "mirrorRole": "Active Thrower (1): Watch b & a part the left-center pocket right in front of you, then hit Cutter c slashing back under (or d deep behind)!"
+            },
+            "c": {
+              "x": 268,
+              "y": 466,
+              "role": "Right-Mid Clear (c — Parts 1st): Drop under and clear horizontally left into the middle in sync with d, parting the lane in front of Handler 3.",
+              "mirrorRole": "Left-Mid Clear (b — Parts 1st): Drop under and clear horizontally right into the middle in sync with a, parting the lane in front of Handler 1."
+            },
+            "d": {
+              "x": 370,
+              "y": 466,
+              "role": "Right Rail Clear (d — Parts 1st): Push straight up the right sideline to drag Dd clear of the right-center pocket.",
+              "mirrorRole": "Left Rail Clear (a — Parts 1st): Push straight up the left sideline to drag Da clear of the left-center pocket."
+            },
+            "b": {
+              "x": 164,
+              "y": 466,
+              "role": "1st Fill Cutter (b): Push upfield as c & d part, then slash diagonally back into the wide-open right-center lane in front of 3!",
+              "mirrorRole": "1st Fill Cutter (c): Push upfield as b & a part, then slash diagonally back into the wide-open left-center lane in front of 1!"
+            },
+            "a": {
+              "x": 62,
+              "y": 466,
+              "role": "2nd High Fill (a): Push deeper upfield and cut diagonally into the upper-middle continuation window behind b.",
+              "mirrorRole": "2nd High Fill (d): Push deeper upfield and cut diagonally into the upper-middle continuation window behind c."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
