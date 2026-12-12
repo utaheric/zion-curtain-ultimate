@@ -1439,141 +1439,44 @@
           ]
         },
         {
-          "id": "swing-reset",
-          "label": "Swing → 7 (Reset)",
-          "mirrorLabel": "Swing → 7 (Reset)",
-          "note": "Dump/swing reset to Handler 7: D7 closes fast to set the new Force-Flick mark, former Mark (D6) fronts Handler 6's upline strike, and downfield defenders shift with the disc!",
-          "mirrorNote": "Dump/swing reset to Handler 7: D7 closes fast to set the new Force-Backhand mark, former Mark (D6) fronts Handler 6's upline strike, and downfield defenders shift with the disc!",
-          "discHolderId": "7",
-          "discSide": "top",
-          "discThrow": null,
-          "defenders": [
-            {
-              "id": "d7",
-              "label": "Mark (D7)",
-              "mirrorLabel": "Mark (D7)",
-              "x": 114,
-              "y": 548,
-              "facing": 46,
-              "length": 38,
-              "showFieldLabel": true,
-              "fieldLabelOffset": [
-                38,
-                -14
-              ],
-              "role": "New Mark (D7 on 7): Close immediately on the reset pass, take away the easy around break, and reset the stall count fast!",
-              "mirrorRole": "New Mark (D7 on 7): Close immediately on the reset pass, take away the easy around break, and reset the stall count fast!"
-            },
-            {
-              "id": "mark",
-              "label": "D6",
-              "mirrorLabel": "D6",
-              "x": 248,
-              "y": 576,
-              "facing": 82,
-              "length": 34,
-              "role": "Off-Handler D (D6 on 6): Transition immediately off the mark to deny Handler 6's power-position upline strike cut!",
-              "mirrorRole": "Off-Handler D (D6 on 6): Transition immediately off the mark to deny Handler 6's power-position upline strike cut!"
-            },
-            {
-              "id": "d1",
-              "label": "D1",
-              "mirrorLabel": "D1",
-              "x": 74,
-              "y": 504,
-              "facing": 68,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Matchup (D1 on 1): Adjust underneath shading toward Handler 7's new throwing angle so there is no easy continuation.",
-              "mirrorRole": "Shifted Matchup (D1 on 1): Adjust underneath shading toward Handler 7's new throwing angle so there is no easy continuation."
-            },
-            {
-              "id": "d2",
-              "label": "D2",
-              "mirrorLabel": "D2",
-              "x": 74,
-              "y": 420,
-              "facing": 68,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Matchup (D2 on 2): Adjust underneath shading toward Handler 7's new throwing angle so there is no easy continuation.",
-              "mirrorRole": "Shifted Matchup (D2 on 2): Adjust underneath shading toward Handler 7's new throwing angle so there is no easy continuation."
-            },
-            {
-              "id": "d3",
-              "label": "D3",
-              "mirrorLabel": "D3",
-              "x": 74,
-              "y": 338,
-              "facing": 68,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Matchup (D3 on 3): Adjust underneath shading toward Handler 7's new throwing angle so there is no easy continuation.",
-              "mirrorRole": "Shifted Matchup (D3 on 3): Adjust underneath shading toward Handler 7's new throwing angle so there is no easy continuation."
-            },
-            {
-              "id": "d4",
-              "label": "D4",
-              "mirrorLabel": "D4",
-              "x": 314,
-              "y": 460,
-              "facing": 68,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Matchup (D4 on 4): Adjust underneath shading toward Handler 7's new throwing angle so there is no easy continuation.",
-              "mirrorRole": "Shifted Matchup (D4 on 4): Adjust underneath shading toward Handler 7's new throwing angle so there is no easy continuation."
-            },
-            {
-              "id": "d5",
-              "label": "D5 (Help)",
-              "mirrorLabel": "D5 (Help)",
-              "x": 314,
-              "y": 268,
-              "facing": 90,
-              "length": 36,
-              "showFieldLabel": true,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Deep Help (D5): Drop slightly deeper off Cutter 5 to protect the deep space while the mark resets on Handler 7.",
-              "mirrorRole": "Deep Help (D5): Drop slightly deeper off Cutter 5 to protect the deep space while the mark resets on Handler 7."
-            }
-          ]
-        },
-        {
           "id": "trap-sideline",
           "label": "Trap Sideline",
           "mirrorLabel": "Trap Sideline",
-          "note": "Force-Flick sideline trap: Handler 6 is pinned on the right rail, Mark clamps the around break, D7 pressures the dump-back, and weakside deep help protects over the top!",
-          "mirrorNote": "Force-Backhand sideline trap: Handler 6 is pinned on the left rail, Mark clamps the around break, D7 pressures the dump-back, and weakside deep help protects over the top!",
+          "note": "Force-Flick sideline trap: Handler 6 is pinned on the right rail—press Play to animate Cutter 4's tight inside deep twist and Cutter 5 filling down the trap rail!",
+          "mirrorNote": "Force-Backhand sideline trap: Handler 6 is pinned on the left rail—press Play to animate Cutter 4's tight inside deep twist and Cutter 5 filling down the left trap rail!",
           "discHolderId": "6",
           "discSide": "top",
           "discThrow": null,
           "playerOverrides": {
             "6": {
               "x": 342,
-              "y": 608
+              "y": 608,
+              "role": "Trapped Thrower (6): Eye Cutter 4 twisting deep past 5 first, then hit Cutter 5 diving cleanly down the open right rail!",
+              "mirrorRole": "Trapped Thrower (6): Eye Cutter 4 twisting deep past 5 first, then hit Cutter 5 diving cleanly down the open left rail!"
             },
             "7": {
               "x": 236,
-              "y": 646
+              "y": 646,
+              "role": "Dump / Reset Handler (7): Stay calm behind the trap for an around/swing bail-out if D5 takes away Cutter 5's under fill.",
+              "mirrorRole": "Dump / Reset Handler (7): Stay calm behind the trap for an around/swing bail-out if D5 takes away Cutter 5's under fill."
+            },
+            "3": {
+              "x": 96,
+              "y": 322,
+              "role": "Fill Cutter (3 — Top of 3-Side): Hold weakside discipline while 4 & 5 twist, staying ready to sprint across if both iso looks are bracketed.",
+              "mirrorRole": "Fill Cutter (3 — Top of 3-Side): Hold weakside discipline while 4 & 5 twist, staying ready to sprint across if both iso looks are bracketed."
+            },
+            "4": {
+              "x": 336,
+              "y": 444,
+              "role": "Shallow Iso Cutter (4 — Twists 1st): Twist tightly inside just past Cutter 5 and explode straight deep—staying clear of the 3-side defenders while clearing D4 out for 5!",
+              "mirrorRole": "Shallow Iso Cutter (4 — Twists 1st): Twist tightly inside just past Cutter 5 and explode straight deep—staying clear of the 3-side defenders while clearing D4 out for 5!"
+            },
+            "5": {
+              "x": 336,
+              "y": 326,
+              "role": "Deep Iso Cutter (5 — Fills Rail): Wait half a beat as 4 clears deep, then dive cleanly underneath down the right rail straight into trapped Handler 6's throwing window!",
+              "mirrorRole": "Deep Iso Cutter (5 — Fills Rail): Wait half a beat as 4 clears deep, then dive cleanly underneath down the left rail straight into trapped Handler 6's throwing window!"
             }
           },
           "defenders": [
@@ -1606,26 +1509,26 @@
             },
             {
               "id": "d1",
-              "label": "D1 (Help)",
-              "mirrorLabel": "D1 (Help)",
+              "label": "D1",
+              "mirrorLabel": "D1",
               "x": 124,
-              "y": 424,
-              "facing": 88,
+              "y": 492,
+              "facing": 108,
               "length": 36,
-              "showFieldLabel": true,
+              "showFieldLabel": false,
               "fieldLabelOffset": [
                 0,
                 -18
               ],
-              "role": "Weakside Deep Help (D1): Drop off weakside Cutter 1 to cap any desperation deep throw from the sideline trap.",
-              "mirrorRole": "Weakside Deep Help (D1): Drop off weakside Cutter 1 to cap any desperation deep throw from the sideline trap."
+              "role": "3-Side Front D (D1 on 1): Hold underneath leverage on Cutter 1—pinch toward middle without colliding with D2.",
+              "mirrorRole": "3-Side Front D (D1 on 1): Hold underneath leverage on Cutter 1—pinch toward middle without colliding with D2."
             },
             {
               "id": "d2",
               "label": "D2",
               "mirrorLabel": "D2",
               "x": 124,
-              "y": 424,
+              "y": 412,
               "facing": 110,
               "length": 34,
               "showFieldLabel": false,
@@ -1633,24 +1536,24 @@
                 0,
                 -18
               ],
-              "role": "Trap-Side Clamp (D2 on 2): Pinch toward the force sideline to suffocate the narrow sideline throwing lane.",
-              "mirrorRole": "Trap-Side Clamp (D2 on 2): Pinch toward the force sideline to suffocate the narrow sideline throwing lane."
+              "role": "3-Side Mid D (D2 on 2): Keep eyes upfield on both Cutter 2 and the active Twist lane.",
+              "mirrorRole": "3-Side Mid D (D2 on 2): Keep eyes upfield on both Cutter 2 and the active Twist lane."
             },
             {
               "id": "d3",
-              "label": "D3",
-              "mirrorLabel": "D3",
-              "x": 124,
-              "y": 342,
-              "facing": 110,
+              "label": "D3 (Help)",
+              "mirrorLabel": "D3 (Help)",
+              "x": 154,
+              "y": 240,
+              "facing": 88,
               "length": 34,
-              "showFieldLabel": false,
+              "showFieldLabel": true,
               "fieldLabelOffset": [
                 0,
                 -18
               ],
-              "role": "Trap-Side Clamp (D3 on 3): Pinch toward the force sideline to suffocate the narrow sideline throwing lane.",
-              "mirrorRole": "Trap-Side Clamp (D3 on 3): Pinch toward the force sideline to suffocate the narrow sideline throwing lane."
+              "role": "Weakside Deep Help (D3 on 3): Drop off weakside Cutter 3 to protect the deep lane while Handler 6 is trapped on the sideline!",
+              "mirrorRole": "Weakside Deep Help (D3 on 3): Drop off weakside Cutter 3 to protect the deep lane while Handler 6 is trapped on the sideline!"
             },
             {
               "id": "d4",
@@ -1665,8 +1568,32 @@
                 0,
                 -18
               ],
-              "role": "Trap-Side Clamp (D4 on 4): Pinch toward the force sideline to suffocate the narrow sideline throwing lane.",
-              "mirrorRole": "Trap-Side Clamp (D4 on 4): Pinch toward the force sideline to suffocate the narrow sideline throwing lane."
+              "role": "Trap Iso D (D4 on 4): Fight tightly around the close twist past Cutter 5 as 4 explodes deep—communicate 'Switch!' if needed.",
+              "mirrorRole": "Trap Iso D (D4 on 4): Fight tightly around the close twist past Cutter 5 as 4 explodes deep—communicate 'Switch!' if needed.",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    364,
+                    464
+                  ],
+                  [
+                    292,
+                    434
+                  ],
+                  [
+                    286,
+                    356
+                  ],
+                  [
+                    290,
+                    198
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.76,
+                "endFacing": 90
+              }
             },
             {
               "id": "d5",
@@ -1681,8 +1608,104 @@
                 0,
                 -18
               ],
-              "role": "Trap-Side Clamp (D5 on 5): Pinch toward the force sideline to suffocate the narrow sideline throwing lane.",
-              "mirrorRole": "Trap-Side Clamp (D5 on 5): Pinch toward the force sideline to suffocate the narrow sideline throwing lane."
+              "role": "Trap Rail D (D5 on 5): Anticipate 5 diving underneath down the force rail—close hard down the line to contest the catch!",
+              "mirrorRole": "Trap Rail D (D5 on 5): Anticipate 5 diving underneath down the force rail—close hard down the line to contest the catch!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    364,
+                    346
+                  ],
+                  [
+                    364,
+                    404
+                  ],
+                  [
+                    368,
+                    466
+                  ]
+                ],
+                "startAt": 0.38,
+                "endAt": 0.92,
+                "endFacing": 114
+              }
+            }
+          ],
+          "routeOverrides": {
+            "4": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  336,
+                  444
+                ],
+                [
+                  270,
+                  448
+                ],
+                [
+                  268,
+                  368
+                ],
+                [
+                  272,
+                  184
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.72
+            },
+            "5": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  336,
+                  326
+                ],
+                [
+                  344,
+                  386
+                ],
+                [
+                  350,
+                  456
+                ]
+              ],
+              "startAt": 0.34,
+              "endAt": 0.88
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-trap",
+              "label": "Setup (Trap)",
+              "t": 0,
+              "note": "Handler 6 is trapped on the right rail against a 3-2 Split Stack, with D3 dropping into weakside deep help.",
+              "mirrorNote": "Handler 6 is trapped on the left rail against a 3-2 Split Stack, with D3 dropping into weakside deep help."
+            },
+            {
+              "id": "4-twist-trap",
+              "label": "1. 4 Twists Deep",
+              "t": 0.42,
+              "note": "Shallow iso Cutter 4 twists tightly inside past Cutter 5 and drives straight deep, clearing D4 out of the sideline lane.",
+              "mirrorNote": "Shallow iso Cutter 4 twists tightly inside past Cutter 5 and drives straight deep, clearing D4 out of the left sideline lane."
+            },
+            {
+              "id": "5-rail-trap",
+              "label": "2. 5 Fills Rail",
+              "t": 0.78,
+              "note": "Deep iso Cutter 5 slices sharply underneath down the right rail straight toward trapped Handler 6!",
+              "mirrorNote": "Deep iso Cutter 5 slices sharply underneath down the left rail straight toward trapped Handler 6!"
+            },
+            {
+              "id": "trap-read",
+              "label": "3. Trap Read",
+              "t": 1.0,
+              "note": "Handler 6 hits Cutter 5 cleanly down the trap rail to break out of the sideline trap (or hits 4 deep if D3 trails).",
+              "mirrorNote": "Handler 6 hits Cutter 5 cleanly down the left trap rail to break out of the sideline trap (or hits 4 deep if D3 trails)."
             }
           ]
         }
