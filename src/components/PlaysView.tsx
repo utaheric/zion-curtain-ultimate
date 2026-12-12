@@ -39,19 +39,28 @@ type StackFilter = 'All' | 'Vertical Stack' | '3-2 / Split' | 'Horizontal';
 type PlayFocusFilter = 'All' | 'Deep Shot' | 'Under / Iso' | 'Has Counters' | 'Game Film';
 type DetailTab = 'steps' | 'reads' | 'film';
 
-const STACK_FILTERS: { id: StackFilter; label: string }[] = [
-  { id: 'All', label: 'All Stacks' },
-  { id: 'Vertical Stack', label: 'Vertical Stack' },
-  { id: '3-2 / Split', label: '3-2 / Split' },
-  { id: 'Horizontal', label: 'Horizontal' },
+const SITUATION_SHORT_LABELS: Record<'All' | PlaySituation, string> = {
+  All: 'All',
+  'Pull Play': 'Pull',
+  'Midfield Offense': 'Midfield',
+  Endzone: 'Endzone',
+  'Zone Offense': 'Zone',
+  Defense: 'Defense',
+};
+
+const STACK_FILTERS: { id: StackFilter; label: string; shortLabel: string }[] = [
+  { id: 'All', label: 'All Stacks', shortLabel: 'All' },
+  { id: 'Vertical Stack', label: 'Vertical Stack', shortLabel: 'Vert' },
+  { id: '3-2 / Split', label: '3-2 / Split', shortLabel: '3-2' },
+  { id: 'Horizontal', label: 'Horizontal', shortLabel: 'Ho' },
 ];
 
-const FOCUS_FILTERS: { id: PlayFocusFilter; label: string }[] = [
-  { id: 'All', label: 'All Focuses' },
-  { id: 'Deep Shot', label: 'Deep Shot' },
-  { id: 'Under / Iso', label: 'Under / Iso' },
-  { id: 'Has Counters', label: 'Has Counters' },
-  { id: 'Game Film', label: 'Game Film' },
+const FOCUS_FILTERS: { id: PlayFocusFilter; label: string; shortLabel: string }[] = [
+  { id: 'All', label: 'All Focuses', shortLabel: 'All' },
+  { id: 'Deep Shot', label: 'Deep Shot', shortLabel: 'Deep' },
+  { id: 'Under / Iso', label: 'Under / Iso', shortLabel: 'Under' },
+  { id: 'Has Counters', label: 'Has Counters', shortLabel: 'Counters' },
+  { id: 'Game Film', label: 'Game Film', shortLabel: 'Film' },
 ];
 
 const DEEP_SHOT_PLAY_IDS = new Set([
@@ -643,23 +652,23 @@ export function PlaysView({
       </div>
 
       {/* Search & Filter Header */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-xs space-y-3">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-2.5 sm:p-4 shadow-xs space-y-2 sm:space-y-2.5">
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search plays, formations, or steps (e.g. Twist, Zipper, Dominator)..."
             aria-label="Search set plays"
-            className="w-full pl-10 pr-10 py-2.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+            className="w-full pl-9 pr-9 py-2 min-h-[40px] sm:min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -667,7 +676,7 @@ export function PlaysView({
         </div>
 
         {/* Situation Pills (non-empty only) */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
           {(['All', ...availableSituations] as const).map((sit) => {
             const active = situation === sit;
             return (
@@ -683,21 +692,22 @@ export function PlaysView({
                     }
                   }
                 }}
-                className={`px-2.5 sm:px-3 py-1 min-h-[32px] sm:min-h-[34px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-2 sm:px-3 py-1 min-h-[30px] sm:min-h-[34px] rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-[var(--accent)] text-white shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
-                {sit}
+                <span className="sm:hidden">{SITUATION_SHORT_LABELS[sit]}</span>
+                <span className="hidden sm:inline">{sit}</span>
               </button>
             );
           })}
         </div>
 
         {/* Stack / Style Pills */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
+        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+          <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
             Stack:
           </span>
           {STACK_FILTERS.map((st) => {
@@ -712,22 +722,23 @@ export function PlaysView({
                     setSituation('All');
                   }
                 }}
-                className={`px-2.5 sm:px-3 py-1 min-h-[32px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-2 sm:px-3 py-1 min-h-[30px] sm:min-h-[32px] rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-teal-600 text-white shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
-                {st.label}
+                <span className="sm:hidden">{st.shortLabel}</span>
+                <span className="hidden sm:inline">{st.label}</span>
               </button>
             );
           })}
         </div>
 
         {/* Focus Pills + Count */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+            <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
               Focus:
             </span>
             {FOCUS_FILTERS.map((f) => {
@@ -742,13 +753,14 @@ export function PlaysView({
                       setSituation('All');
                     }
                   }}
-                  className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`px-2 sm:px-2.5 py-1 min-h-[30px] sm:min-h-[32px] rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
                     active
                       ? 'border-[var(--accent)] bg-orange-500/10 text-[var(--accent)]'
                       : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'
                   }`}
                 >
-                  {f.label}
+                  <span className="sm:hidden">{f.shortLabel}</span>
+                  <span className="hidden sm:inline">{f.label}</span>
                 </button>
               );
             })}
