@@ -2,29 +2,38 @@ import { useState, useEffect, useCallback } from 'react';
 
 export type AppTab = 'glossary' | 'plays' | 'flashcards';
 
-export interface RouteState {
+interface RouteState {
   tab: AppTab;
   termId: string | null;
   playId: string | null;
 }
 
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return '';
+  }
+}
+
 function parseHash(hash: string): RouteState {
-  const clean = hash.replace(/^#\/?/, '').trim();
-  if (!clean || clean === 'plays') {
+  const clean = hash.replace(/^#\/?/, '').replace(/\/+$/, '').trim();
+  const lower = clean.toLowerCase();
+  if (!lower || lower === 'plays') {
     return { tab: 'plays', termId: null, playId: null };
   }
-  if (clean === 'glossary') {
+  if (lower === 'glossary') {
     return { tab: 'glossary', termId: null, playId: null };
   }
-  if (clean.startsWith('term/')) {
-    const id = decodeURIComponent(clean.slice('term/'.length)).trim();
+  if (lower.startsWith('term/')) {
+    const id = safeDecode(clean.slice('term/'.length)).trim();
     return { tab: 'glossary', termId: id || null, playId: null };
   }
-  if (clean.startsWith('play/')) {
-    const id = decodeURIComponent(clean.slice('play/'.length)).trim();
+  if (lower.startsWith('play/')) {
+    const id = safeDecode(clean.slice('play/'.length)).trim();
     return { tab: 'plays', termId: null, playId: id || null };
   }
-  if (clean === 'flashcards') {
+  if (lower === 'flashcards') {
     return { tab: 'flashcards', termId: null, playId: null };
   }
   return { tab: 'plays', termId: null, playId: null };

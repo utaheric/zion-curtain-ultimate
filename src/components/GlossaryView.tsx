@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Search,
   X,
@@ -20,7 +20,7 @@ interface GlossaryViewProps {
   onSelectTerm: (termId: string) => void;
 }
 
-const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const ALPHABET = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
 
 function getInitialLetter(termName: string): string {
   const ch = termName.trim().charAt(0).toUpperCase();
@@ -38,38 +38,41 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
     return map;
   }, [terms]);
 
-  // If deep-linked or cross-linked to a term hidden by active filters, reset filters so it is visible
-  useEffect(() => {
-    if (!activeTermId) return;
-    const target = termMap.get(activeTermId);
-    if (!target) return;
+  const termMapRef = useRef(termMap);
+  termMapRef.current = termMap;
+  const searchRef = useRef(search);
+  searchRef.current = search;
+  const categoryRef = useRef(category);
+  categoryRef.current = category;
+  const pendingScrollIdRef = useRef<string | null>(null);
 
-    const q = search.trim().toLowerCase();
+  // Only react when activeTermId itself changes; reset filters if the target is hidden
+  useEffect(() => {
+    if (!activeTermId) {
+      pendingScrollIdRef.current = null;
+      return;
+    }
+    const target = termMapRef.current.get(activeTermId);
+    if (!target) {
+      pendingScrollIdRef.current = null;
+      return;
+    }
+
+    pendingScrollIdRef.current = activeTermId;
+    const q = searchRef.current.trim().toLowerCase();
     const matchesSearch =
       !q ||
       target.term.toLowerCase().includes(q) ||
       target.aliases.some((a) => a.toLowerCase().includes(q)) ||
       target.definition.toLowerCase().includes(q) ||
       target.onFieldTip.toLowerCase().includes(q);
-    const matchesCat = category === 'All' || target.category === category;
+    const matchesCat = categoryRef.current === 'All' || target.category === categoryRef.current;
 
     if (!matchesSearch || !matchesCat) {
       setSearch('');
       setCategory('All');
     }
-  }, [activeTermId, termMap]); // intentionally only react when activeTermId changes
-
-  // Scroll highlighted term card into view
-  useEffect(() => {
-    if (!activeTermId) return;
-    const timer = window.setTimeout(() => {
-      const el = document.getElementById(`term-card-${activeTermId}`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }, 60);
-    return () => window.clearTimeout(timer);
-  }, [activeTermId, search, category]);
+  }, [activeTermId]);
 
   const filteredTerms = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -86,6 +89,22 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
       })
       .sort((a, b) => a.term.localeCompare(b.term));
   }, [terms, search, category]);
+
+  // Scroll highlighted term card into view once when pendingScrollIdRef matches a rendered card
+  useEffect(() => {
+    const targetId = pendingScrollIdRef.current;
+    if (!targetId || targetId !== activeTermId) return;
+    if (!filteredTerms.some((t) => t.id === targetId)) return;
+
+    pendingScrollIdRef.current = null;
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(`term-card-${targetId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [activeTermId, filteredTerms]);
 
   const groupedByLetter = useMemo(() => {
     const groups = new Map<string, GlossaryTerm[]>();
@@ -157,6 +176,7 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
+                aria-pressed={active}
                 className={`px-2.5 sm:px-3 py-1 min-h-[32px] sm:min-h-[34px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-[var(--accent)] text-white shadow-xs'
@@ -168,6 +188,10 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
             );
           })}
         </div>
+
+        <span role="status" aria-live="polite" className="sr-only">
+          {copiedId ? 'Term link copied to clipboard' : ''}
+        </span>
 
         {/* Result Count & Reset */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs text-slate-500 dark:text-slate-400">
@@ -191,28 +215,35 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
         </div>
 
         {/* A-Z Quick Jump Bar */}
-        <div
-          aria-label="Alphabetical quick jump"
-          className="flex items-center gap-0.5 overflow-x-auto no-scrollbar pt-1 border-t border-slate-100 dark:border-slate-800"
-        >
-          {ALPHABET.map((letter) => {
-            const enabled = availableLetters.has(letter);
-            return (
-              <button
-                key={letter}
-                type="button"
-                disabled={!enabled}
-                onClick={() => scrollToLetter(letter)}
-                className={`shrink-0 w-7 h-7 rounded-md text-[11px] font-bold transition-colors ${
-                  enabled
-                    ? 'text-slate-700 dark:text-slate-200 hover:bg-orange-500/15 hover:text-[var(--accent)] cursor-pointer'
-                    : 'text-slate-300 dark:text-slate-700 cursor-default'
-                }`}
-              >
-                {letter}
-              </button>
-            );
-          })}
+        <div className="relative pt-1 border-t border-slate-100 dark:border-slate-800">
+          <div
+            aria-label="Alphabetical quick jump"
+            className="flex items-center gap-0.5 pr-6 overflow-x-auto no-scrollbar"
+          >
+            {ALPHABET.map((letter) => {
+              const enabled = availableLetters.has(letter);
+              return (
+                <button
+                  key={letter}
+                  type="button"
+                  disabled={!enabled}
+                  onClick={() => scrollToLetter(letter)}
+                  aria-label={letter === '#' ? 'Jump to numbers and symbols' : `Jump to ${letter}`}
+                  className={`shrink-0 w-7 h-7 rounded-md text-[11px] font-bold transition-colors ${
+                    enabled
+                      ? 'text-slate-700 dark:text-slate-200 hover:bg-orange-500/15 hover:text-[var(--accent)] cursor-pointer'
+                      : 'text-slate-300 dark:text-slate-700 cursor-default'
+                  }`}
+                >
+                  {letter}
+                </button>
+              );
+            })}
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-1 bottom-0 w-6 bg-gradient-to-l from-white dark:from-slate-900 to-transparent"
+          />
         </div>
       </div>
 

@@ -24,7 +24,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/icon.svg', 'icons/pwa-192x192.png', 'icons/pwa-512x512.png', 'icons/apple-touch-icon.png', 'diagrams/*'],
+      includeManifestIcons: false,
       manifest: {
         name: config.title,
         short_name: config.shortName,
@@ -61,4 +61,23 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/src/data/plays.json') || id.includes('\\src\\data\\plays.json')) {
+            return 'plays-data';
+          }
+          if (
+            id.includes('/node_modules/react/') ||
+            id.includes('/node_modules/react-dom/') ||
+            id.includes('/node_modules/scheduler/') ||
+            id.includes('/node_modules/lucide-react/')
+          ) {
+            return 'vendor';
+          }
+        },
+      },
+    },
+  },
 });

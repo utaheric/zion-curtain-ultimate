@@ -5,6 +5,7 @@
     "situation": "Pull Play",
     "formation": "Vert Stack",
     "level": "Beginner",
+    "focus": "deep",
     "summary": "A classic Vert Stack pull play where the pull catcher centers the disc and immediately streaks deep while the front of the stack fills underneath.",
     "setupHistory": "Vertical Stack with 2 Handlers and 5 Cutters in the stack. Popularized by Colorado Mamabird during the 2014 championship run.",
     "steps": [
@@ -737,6 +738,7 @@
     "situation": "Pull Play",
     "formation": "Vert Stack",
     "level": "Beginner",
+    "focus": "deep",
     "summary": "A two-threat Vert Stack opener sending the front of the stack deep to clear space for the back of the stack to cut under on the opposite side.",
     "setupHistory": "Vertical Stack with 2 Handlers and 5 Cutters. Run for decades by top club programs including Johnny Bravo and Colony.",
     "steps": [
@@ -817,7 +819,8 @@
           "label": "4",
           "x": 214,
           "y": 246,
-          "role": "Stack Mid-Back (4): Hold tight stack line so both the left deep lane and right under lane stay completely unobstructed."
+          "role": "Stack Mid-Back (4): Hold tight stack line so both the left deep lane and right under lane stay completely unobstructed.",
+          "mirrorRole": "Stack Mid-Back (4): Hold tight stack line so both the right deep lane and left under lane stay completely unobstructed."
         },
         {
           "id": "3",
@@ -858,14 +861,16 @@
             ],
             "startAt": 0.04,
             "endAt": 0.7
-          }
+          },
+          "mirrorRole": "Front of Stack (1 — Moves 1st): Explode straight deep up the break/right lane immediately off the snap to stretch D1 and pull last-back help!"
         },
         {
           "id": "6",
           "label": "6",
           "x": 196,
           "y": 560,
-          "role": "Primary Thrower (6): Eye Cutter 1 streaking deep up the left lane first, then step cleanly into Cutter 5 slashing under on the open right side."
+          "role": "Primary Thrower (6): Eye Cutter 1 streaking deep up the left lane first, then step cleanly into Cutter 5 slashing under on the open right side.",
+          "mirrorRole": "Primary Thrower (6): Eye Cutter 1 streaking deep up the right lane first, then step cleanly into Cutter 5 slashing under on the open left side."
         },
         {
           "id": "7",
@@ -898,7 +903,8 @@
           "id": "read",
           "label": "3. Two-Threat Read",
           "t": 1.0,
-          "note": "Handler 6 has both Cutter 1 deep left and Cutter 5 wide open underneath on the right—high-low pressure on the defense."
+          "note": "Handler 6 has both Cutter 1 deep left and Cutter 5 wide open underneath on the right—high-low pressure on the defense.",
+          "mirrorNote": "Handler 6 has both Cutter 1 deep right and Cutter 5 wide open underneath on the left—high-low pressure on the defense."
         }
       ],
       "shifts": [
@@ -1498,6 +1504,7 @@
     "situation": "Pull Play",
     "formation": "Split Stack",
     "level": "Intermediate",
+    "focus": "deep",
     "summary": "A 3-2 Split Stack action where two isolated cutters cross—one slashing deep across the middle while the other fills underneath—and a Fill Cutter reloads from the 3-side.",
     "setupHistory": "Split Stack (3 cutters on the reset side, 2 isolated cutters on the active side). Popularized by GOAT and North Carolina teams.",
     "steps": [
@@ -2067,6 +2074,7 @@
     "situation": "Midfield Offense",
     "formation": "Split Stack",
     "level": "Intermediate",
+    "focus": "under",
     "summary": "Both isolated cutters clear deep together to pull deep help away, letting the Fill Cutter from the top of the 3-side Side Stack sprint into wide-open under space.",
     "setupHistory": "3-person Side Stack with 2 isolated Cutters (stacked horizontally or in a Split Stack). Frequently featured by UNC Pleiades and Truck Stop.",
     "steps": [
@@ -2158,7 +2166,7 @@
           "label": "4",
           "x": 252,
           "y": 322,
-          "role": "Inner Iso Cutter (4 — Clears 1st): Sprint straight deep right off the snap in sync with Cutter 5 to pull D4 and deep help away from the middle.",
+          "role": "Inner Iso Cutter (4 — Clears 1st): Sprint straight deep immediately off the snap in sync with Cutter 5 to pull D4 and deep help away from the middle.",
           "route": {
             "color": "gold",
             "curve": "bezier",
@@ -2702,6 +2710,7 @@
     "situation": "Midfield Offense",
     "formation": "Side Stack",
     "level": "Intermediate",
+    "focus": "under",
     "summary": "Isolated cutter clears deep while the Side Stack floods across the middle—freeing the deepest Fill Cutter to slice back under into an empty lane.",
     "setupHistory": "Side Stack with at least 1 isolated cutter acting as a deep decoy. Used at the highest club levels by Machine and Brute Squad.",
     "steps": [
@@ -2803,7 +2812,8 @@
             ],
             "startAt": 0.26,
             "endAt": 0.74
-          }
+          },
+          "mirrorRole": "Mid Side Stack (2 — Floods): Flood across the middle in sync with Cutter 1, pulling D2 out of the right sideline pocket."
         },
         {
           "id": "3",
@@ -2857,7 +2867,8 @@
             ],
             "startAt": 0.08,
             "endAt": 0.64
-          }
+          },
+          "mirrorRole": "Inner Iso Cutter (4 — Clears 1st): Drive straight deep then hook back-right to stretch deep help and keep the middle wide open."
         },
         {
           "id": "5",
@@ -2884,7 +2895,8 @@
             ],
             "startAt": 0.04,
             "endAt": 0.46
-          }
+          },
+          "mirrorRole": "Outer Iso Cutter (5 — Clears 1st): Sprint straight deep up the left rail to pin D5 and deep help far away from the flooding stack."
         },
         {
           "id": "6",
@@ -2906,7 +2918,8 @@
           "id": "setup",
           "label": "Setup",
           "t": 0,
-          "note": "Side Stack (1, 2, 3) on the left rail paired with isolated cutters 4 & 5 downfield."
+          "note": "Side Stack (1, 2, 3) on the left rail paired with isolated cutters 4 & 5 downfield.",
+          "mirrorNote": "Side Stack (1, 2, 3) on the right rail paired with isolated cutters 4 & 5 downfield."
         },
         {
           "id": "iso-deep",
@@ -3076,7 +3089,8 @@
                 "startAt": 0.12,
                 "endAt": 0.68,
                 "endFacing": 106
-              }
+              },
+              "mirrorRole": "Inner Iso D (on 4): Match 4's deep push and respect the hook cutback toward the right-middle."
             },
             {
               "id": "d5",
@@ -3105,7 +3119,8 @@
                 "startAt": 0.08,
                 "endAt": 0.5,
                 "endFacing": 96
-              }
+              },
+              "mirrorRole": "Outer Iso D (on 5): Stay over the top of 5's deep sprint down the left rail."
             }
           ]
         },
@@ -3366,6 +3381,7 @@
     "situation": "Midfield Offense",
     "formation": "Side Stack",
     "level": "Intermediate",
+    "focus": "deep",
     "summary": "A misdirection Side Stack counter where the deepest cutters flood across the middle while the shallowest Side Stack player streaks deep behind sleepy defenders.",
     "setupHistory": "Side Stack with 1+ isolated decoy cutter in the lane. Run effectively by Johnny Bravo against tight lane-clogging defenses.",
     "steps": [
@@ -3433,7 +3449,8 @@
             ],
             "startAt": 0.3,
             "endAt": 0.96
-          }
+          },
+          "mirrorRole": "Shallowest Side Stack (1 — Payoff Deep!): Wait a beat as 2 & 3 flood across to pull defenders inside, then burst around the right rail straight deep behind sleepy defenders!"
         },
         {
           "id": "2",
@@ -3491,21 +3508,24 @@
             ],
             "startAt": 0.1,
             "endAt": 0.68
-          }
+          },
+          "mirrorRole": "Deep Side Stack (3 — Floods & Loops): Flood across left in sync with 2, then loop back underneath into the vacated lane as a safe secondary under option."
         },
         {
           "id": "4",
           "label": "4",
           "x": 356,
           "y": 424,
-          "role": "Decoy Iso (4): Hold wide right to pin D4 away from the active left-rail deep lane."
+          "role": "Decoy Iso (4): Hold wide right to pin D4 away from the active left-rail deep lane.",
+          "mirrorRole": "Decoy Iso (4): Hold wide left to pin D4 away from the active right-rail deep lane."
         },
         {
           "id": "5",
           "label": "5",
           "x": 356,
           "y": 322,
-          "role": "Deep Decoy Iso (5): Hold deep-right width so D5 cannot drift over to help on Cutter 1's surprise deep rail sprint."
+          "role": "Deep Decoy Iso (5): Hold deep-right width so D5 cannot drift over to help on Cutter 1's surprise deep rail sprint.",
+          "mirrorRole": "Deep Decoy Iso (5): Hold deep-left width so D5 cannot drift over to help on Cutter 1's surprise deep rail sprint."
         },
         {
           "id": "6",
@@ -3527,7 +3547,8 @@
           "id": "setup",
           "label": "Setup",
           "t": 0,
-          "note": "Side Stack (1, 2, 3) set on the left with decoys 4 & 5 holding wide right."
+          "note": "Side Stack (1, 2, 3) set on the left with decoys 4 & 5 holding wide right.",
+          "mirrorNote": "Side Stack (1, 2, 3) set on the right with decoys 4 & 5 holding wide left."
         },
         {
           "id": "23-flood",
@@ -3685,7 +3706,8 @@
               "y": 414,
               "facing": 108,
               "length": 34,
-              "role": "Right Iso D (on 4): Hold width on decoy Cutter 4 while staying alert for continuation."
+              "role": "Right Iso D (on 4): Hold width on decoy Cutter 4 while staying alert for continuation.",
+              "mirrorRole": "Left Iso D (on 4): Hold width on decoy Cutter 4 while staying alert for continuation."
             },
             {
               "id": "d5",
@@ -4103,7 +4125,8 @@
                 "startAt": 0.16,
                 "endAt": 0.62,
                 "endFacing": 100
-              }
+              },
+              "mirrorRole": "Left Iso D (on 4): Hold width on decoy Cutter 4 while staying alert for continuation."
             },
             {
               "id": "d5",
@@ -4217,13 +4240,15 @@
               "id": "flood",
               "label": "1. 2, 3 & 4 Clear",
               "t": 0.4,
-              "note": "2 & 3 flood across the middle (with 3 looping back) while 4 pushes up the right rail to pull D1's help."
+              "note": "2 & 3 flood across the middle (with 3 looping back) while 4 pushes up the right rail to pull D1's help.",
+              "mirrorNote": "2 & 3 flood across the middle (with 3 looping back) while 4 pushes up the left rail to pull D1's help."
             },
             {
               "id": "sell-deep",
               "label": "2. 1 Sells Deep",
               "t": 0.72,
-              "note": "Shallow Cutter 1 sprints up the left rail—D1 anticipates the Reverse Flood huck and turns their hips deep."
+              "note": "Shallow Cutter 1 sprints up the left rail—D1 anticipates the Reverse Flood huck and turns their hips deep.",
+              "mirrorNote": "Shallow Cutter 1 sprints up the right rail—D1 anticipates the Reverse Flood huck and turns their hips deep."
             },
             {
               "id": "hook",
@@ -4242,6 +4267,7 @@
     "situation": "Midfield Offense",
     "formation": "Split Stack",
     "level": "Advanced",
+    "focus": "under",
     "summary": "Activates the Ace (front of the 3-side) to slash across the middle soft spot before connecting into a 32 Twist / Wave from the isolated pair.",
     "setupHistory": "3-person Side Stack with 2 vertically stacked isolated cutters. Popularized by Cal Poly SLO.",
     "steps": [
@@ -4315,7 +4341,8 @@
             ],
             "startAt": 0.24,
             "endAt": 0.86
-          }
+          },
+          "mirrorRole": "Shallow Iso (1 — Deep Wave): Wait for Ace 3 to pull attention middle, then loop left and explode straight deep up the center-right lane!"
         },
         {
           "id": "2",
@@ -4346,7 +4373,8 @@
             ],
             "startAt": 0.4,
             "endAt": 0.96
-          }
+          },
+          "mirrorRole": "Deep Iso (2 — Under Wave): Loop up-right to sell deep, then dive sharply underneath along the right sideline into 1's vacated space."
         },
         {
           "id": "3",
@@ -4373,21 +4401,24 @@
             ],
             "startAt": 0.04,
             "endAt": 0.44
-          }
+          },
+          "mirrorRole": "The Ace (3 — Moves 1st): Immediately slash laterally right from the front of the 3-side into the soft middle pocket between handlers and cutters."
         },
         {
           "id": "4",
           "label": "4",
           "x": 378,
           "y": 424,
-          "role": "3-Side Mid (4): Hold stack width on the right rail to pin D4 outside while Ace 3 attacks the middle."
+          "role": "3-Side Mid (4): Hold stack width on the right rail to pin D4 outside while Ace 3 attacks the middle.",
+          "mirrorRole": "3-Side Mid (4): Hold stack width on the left rail to pin D4 outside while Ace 3 attacks the middle."
         },
         {
           "id": "5",
           "label": "5",
           "x": 378,
           "y": 344,
-          "role": "3-Side Deep (5): Hold deep-right width as the secondary fill cutter if the Wave gets bracketed."
+          "role": "3-Side Deep (5): Hold deep-right width as the secondary fill cutter if the Wave gets bracketed.",
+          "mirrorRole": "3-Side Deep (5): Hold deep-left width as the secondary fill cutter if the Wave gets bracketed."
         },
         {
           "id": "6",
@@ -4401,7 +4432,8 @@
           "label": "7",
           "x": 298,
           "y": 666,
-          "role": "Reset Handler (7): Maintain clean trailing reset depth on the right side."
+          "role": "Reset Handler (7): Maintain clean trailing reset depth on the right side.",
+          "mirrorRole": "Reset Handler (7): Maintain clean trailing reset depth on the left side."
         }
       ],
       "beats": [
@@ -4409,7 +4441,8 @@
           "id": "setup",
           "label": "Setup",
           "t": 0,
-          "note": "2-3 Split Stack with isolated pair (1, 2) on the left and the 3-side stack (3, 4, 5) on the right with Ace 3 at the front."
+          "note": "2-3 Split Stack with isolated pair (1, 2) on the left and the 3-side stack (3, 4, 5) on the right with Ace 3 at the front.",
+          "mirrorNote": "2-3 Split Stack with isolated pair (1, 2) on the right and the 3-side stack (3, 4, 5) on the left with Ace 3 at the front."
         },
         {
           "id": "ace",
@@ -4427,7 +4460,8 @@
           "id": "wave-under",
           "label": "3. 2 Loops Under",
           "t": 1.0,
-          "note": "Deep iso Cutter 2 loops up-and-under down the left sideline into wide-open continuation space."
+          "note": "Deep iso Cutter 2 loops up-and-under down the left sideline into wide-open continuation space.",
+          "mirrorNote": "Deep iso Cutter 2 loops up-and-under down the right sideline into wide-open continuation space."
         }
       ],
       "shifts": [
@@ -4529,7 +4563,8 @@
                 "startAt": 0.44,
                 "endAt": 0.98,
                 "endFacing": 70
-              }
+              },
+              "mirrorRole": "Deep Iso D (on 2): Don't get hooked too deep on 2's top loop—drop sharply to contest the right-rail under cut!"
             },
             {
               "id": "d3",
@@ -4837,6 +4872,7 @@
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Beginner",
+    "focus": "under",
     "summary": "A vintage Horizontal Stack play pairing the two middle cutters (b & c) in the center of the field to create immediate under and deep continuation threats.",
     "setupHistory": "Horizontal Stack with 4 Cutters (a, b, c, d) and 3 Handlers (1, 2, 3). A staple taught to youth and pro teams alike.",
     "steps": [
@@ -5658,6 +5694,7 @@
     "situation": "Pull Play",
     "formation": "Ho Stack",
     "level": "Intermediate",
+    "focus": "under",
     "summary": "A Horizontal Stack pull play where a handler clears upline after centering to clear space for the same-side Rail Cutter (a) to slash under on the break side.",
     "setupHistory": "Horizontal Stack with 4 Cutters (a, b, c, d) and 3 Handlers (1, 2, 3). Named after San Francisco Fury and frequently used across women's, mixed, and open divisions.",
     "steps": [
@@ -6689,6 +6726,7 @@
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Intermediate",
+    "focus": "under",
     "summary": "Misdirection Horizontal Stack play where cutters b, c, and d push deep first to clear downfield while isolated rail cutter a sweeps horizontally across the width of the field.",
     "setupHistory": "Horizontal Stack with 4 Cutters (a, b, c, d) and 3 Handlers (1, 2, 3). Run at the highest level by DC Breeze, Canada Mixed, and Brute Squad.",
     "steps": [
@@ -8033,7 +8071,8 @@
               "id": "sweep",
               "label": "2. Reverse Sweep Under",
               "t": 0.76,
-              "note": "Cutter c slashes diagonally across the middle toward the break/left lane with speed."
+              "note": "Cutter c slashes diagonally across the middle toward the break/left lane with speed.",
+              "mirrorNote": "Cutter c slashes diagonally across the middle toward the break/right lane with speed."
             },
             {
               "id": "flow",
@@ -8315,7 +8354,8 @@
               "id": "deep-loop",
               "label": "1. Deep Loop & Clear",
               "t": 0.42,
-              "note": "Cutter c loops deep and back toward mid-left while d drives deep to stretch help defenders."
+              "note": "Cutter c loops deep and back toward mid-left while d drives deep to stretch help defenders.",
+              "mirrorNote": "Cutter c loops deep and back toward mid-right while d drives deep to stretch help defenders."
             },
             {
               "id": "dual-under",
@@ -8340,6 +8380,7 @@
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Intermediate",
+    "focus": "under",
     "summary": "A coordinated Horizontal Stack play where cutters c and d move first—sweeping underneath to the left to clear out the right side—while left rail cutter a stretches deep and cutter b attacks the vacated space with a deep-and-under peak cut (call 'Coston' to flip sides).",
     "setupHistory": "Horizontal Stack with 3 Handlers (1, 2, 3) and 4 Cutters (a, b, c, d). Named team Ho Stack play designed to flood the underneath lanes in waves while stretching deep; Coston mirrors the entire action to the opposite side.",
     "steps": [
@@ -9067,6 +9108,7 @@
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Intermediate",
+    "focus": "deep",
     "summary": "A Coston-style Horizontal Stack play built around a handler swing from 2 to 1 where cutters a and b initiate first—clearing underneath to the right to empty the entire left side for cutter c's butterfly slash-and-deep cut up the left rail.",
     "setupHistory": "Horizontal Stack with 3 Handlers (1, 2, 3) and 4 Cutters (a, b, c, d). Combines Coston handler swing flow with a butterfly cut to stretch the defense horizontally and deep.",
     "steps": [
@@ -9092,7 +9134,6 @@
       "slash-cut",
       "continuation-cut"
     ],
-    "videoUrl": "",
     "interactive": {
       "mode": "offense",
       "baseForceLabel": "Force Flick · Jet Sweep",
@@ -9770,6 +9811,7 @@
     "situation": "Midfield Offense",
     "formation": "Ho Stack",
     "level": "Beginner",
+    "focus": "under",
     "summary": "A Horizontal Stack play where the middle two cutters (b and c) part outward to the sidelines to clear the middle lane, and rail cutters a and d fill that open middle space (call out who cuts first between a and d).",
     "setupHistory": "Horizontal Stack with 3 Handlers (1, 2, 3) and 4 Cutters (a, b, c, d). Listed in the Shrimp Glossary (MOSES)—the middle parts like the sea so the rails can attack center turf.",
     "steps": [
@@ -9794,7 +9836,6 @@
       "slash-cut",
       "continuation-cut"
     ],
-    "videoUrl": "",
     "interactive": {
       "mode": "offense",
       "baseForceLabel": "Force Flick · Moses",
@@ -10365,6 +10406,7 @@
     "situation": "Pull Play",
     "formation": "Vert Stack",
     "level": "Beginner",
+    "focus": "deep",
     "summary": "A timeless 3-threat Vert Stack opener where Cutters 5 and 4 split under to opposite sides while Cutter 3 attacks deep from mid-stack.",
     "setupHistory": "Vertical Stack with 5 Cutters and 2 Handlers. One of the oldest and most effective pull plays in Ultimate.",
     "steps": [
@@ -10437,7 +10479,8 @@
             ],
             "startAt": 0.06,
             "endAt": 0.66
-          }
+          },
+          "mirrorRole": "Back of Stack (5 — Splits Left): Break simultaneously opposite Cutter 4, slashing diagonally under toward the open left sideline."
         },
         {
           "id": "4",
@@ -10464,7 +10507,8 @@
             ],
             "startAt": 0.06,
             "endAt": 0.66
-          }
+          },
+          "mirrorRole": "Stack #4 (Splits Right): Break sharply under toward the break/right lane simultaneously opposite Cutter 5 to unzip the back of the stack."
         },
         {
           "id": "3",
@@ -11232,7 +11276,8 @@
               "id": "unzip",
               "label": "1. 2–5 Unzip Outward",
               "t": 0.42,
-              "note": "5 & 3 break right while 4 & 2 break left—clearing every defender out of the central highway."
+              "note": "5 & 3 break right while 4 & 2 break left—clearing every defender out of the central highway.",
+              "mirrorNote": "5 & 3 break left while 4 & 2 break right—clearing every defender out of the central highway."
             },
             {
               "id": "1-deep",
@@ -11423,7 +11468,8 @@
               "id": "sell-under",
               "label": "1. 4 Sells Break Under",
               "t": 0.42,
-              "note": "5 clears under-right while 4 drives diagonally under toward the break side to pull D4 downhill."
+              "note": "5 clears under-right while 4 drives diagonally under toward the break side to pull D4 downhill.",
+              "mirrorNote": "5 clears under-left while 4 drives diagonally under toward the break side to pull D4 downhill."
             },
             {
               "id": "plant-deep",
@@ -11435,7 +11481,8 @@
               "id": "huck-look",
               "label": "3. Backhand / IO Huck",
               "t": 1.0,
-              "note": "With D4 caught facing toward the disc, Handler 6 can put an easy leading huck into space."
+              "note": "With D4 caught facing toward the disc, Handler 6 can put an easy leading huck into space.",
+              "mirrorLabel": "3. Flick / IO Huck"
             }
           ]
         }
@@ -11448,6 +11495,7 @@
     "situation": "Midfield Offense",
     "formation": "Vert Stack",
     "level": "Intermediate",
+    "focus": "under",
     "summary": "A Vertical Stack isolation cut where Cutter 2 jabs break side to draw their defender, then wraps cleanly in front of Cutter 1 back to the open side for an easy under pass from Handler 6.",
     "setupHistory": "Vertical Stack with 5 Cutters (1–5, front to back) and 2 Handlers (6, 7). Named after the team's Pioneer Cut.",
     "steps": [
@@ -11473,7 +11521,6 @@
       "continuation-cut",
       "clear"
     ],
-    "videoUrl": "",
     "interactive": {
       "mode": "offense",
       "baseForceLabel": "Force Flick · Pioneer",
@@ -11493,7 +11540,8 @@
           "label": "4",
           "x": 214,
           "y": 246,
-          "role": "Stack #4: Keep your defender pinned in the middle lane so the open right side stays completely clear for Cutter 2."
+          "role": "Stack #4: Keep your defender pinned in the middle lane so the open right side stays completely clear for Cutter 2.",
+          "mirrorRole": "Stack #4: Keep your defender pinned in the middle lane so the open left side stays completely clear for Cutter 2."
         },
         {
           "id": "3",
@@ -11531,21 +11579,23 @@
             ],
             "startAt": 0.06,
             "endAt": 0.94
-          }
+          },
+          "mirrorRole": "Isolated Cutter (2 — Jab & Wrap): Burst diagonally break-side right for 2–3 hard strides to turn D2's hips, then plant sharply and wrap cleanly in front of Cutter 1 to the open left lane!"
         },
         {
           "id": "1",
           "label": "1",
           "x": 214,
           "y": 434,
-          "role": "Front of Stack (1 — Anchor): Hold rock-solid stack discipline! Give Cutter 2 clean room to wrap right underneath your front shoulder without drawing a pick."
+          "role": "Front of Stack (1 — Anchor): Hold rock-solid stack discipline! Give Cutter 2 clean room to wrap directly underneath your front shoulder without drawing a pick."
         },
         {
           "id": "6",
           "label": "6",
           "x": 178,
           "y": 578,
-          "role": "Primary Thrower (6): Stay patient through Cutter 2's break-side jab, then step smoothly into an easy open-side flick as 2 wraps in front of Cutter 1."
+          "role": "Primary Thrower (6): Stay patient through Cutter 2's break-side jab, then step smoothly into an easy open-side flick as 2 wraps in front of Cutter 1.",
+          "mirrorRole": "Primary Thrower (6): Stay patient through Cutter 2's break-side jab, then step smoothly into an easy open-side backhand as 2 wraps in front of Cutter 1."
         },
         {
           "id": "7",
@@ -11566,7 +11616,8 @@
           "id": "jab",
           "label": "1. 2 Jabs Break",
           "t": 0.36,
-          "note": "Cutter 2 bursts hard diagonally toward the break (left) side for 2–3 decisive strides to make D2 turn and overcommit."
+          "note": "Cutter 2 bursts hard diagonally toward the break (left) side for 2–3 decisive strides to make D2 turn and overcommit.",
+          "mirrorNote": "Cutter 2 bursts hard diagonally toward the break (right) side for 2–3 decisive strides to make D2 turn and overcommit."
         },
         {
           "id": "wrap",
@@ -11656,7 +11707,8 @@
                 "startAt": 0.12,
                 "endAt": 0.98,
                 "endFacing": 114
-              }
+              },
+              "mirrorRole": "Iso Defender (on 2): Trust your mark on the break-side jab! Don't overcommit right—stay underneath and sprint cleanly around Cutter 1 to contest the open side!"
             },
             {
               "id": "d3",
@@ -11944,6 +11996,7 @@
     "situation": "Endzone",
     "formation": "Split Stack",
     "level": "Advanced",
+    "focus": "under",
     "summary": "A high-tempo 3-person backfield weave (TOS GOS / TAD BAD) operating at staggered vertical depths to isolate your quickest players in open space or near the endzone.",
     "setupHistory": "3-person triangle weave with downfield cutters pushed deeper to give space. Refined by North Carolina club/college teams and Brown BMo.",
     "steps": [
@@ -12091,7 +12144,8 @@
             ],
             "startAt": 0.04,
             "endAt": 0.44
-          }
+          },
+          "mirrorRole": "Deep Wall #4 (Clears 1st): Push straight deep along the left rail to anchor D4 far from the front triangle."
         },
         {
           "id": "5",
@@ -12118,7 +12172,8 @@
             ],
             "startAt": 0.36,
             "endAt": 0.94
-          }
+          },
+          "mirrorRole": "Dominator Apex (5 — Isolated Attack): Attack either right or left across the massive vacated turf—jab hard break-side then burst across to the open side (or reverse on Defender leverage)!"
         },
         {
           "id": "6",
@@ -12339,7 +12394,8 @@
                 "startAt": 0.08,
                 "endAt": 0.48,
                 "endFacing": 96
-              }
+              },
+              "mirrorRole": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-left endzone cone."
             }
           ]
         },
@@ -12753,7 +12809,8 @@
               "y": 156,
               "facing": 106,
               "length": 34,
-              "role": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-right endzone cone."
+              "role": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-right endzone cone.",
+              "mirrorRole": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-left endzone cone."
             }
           ],
           "routeOverrides": {
@@ -12971,7 +13028,8 @@
               "y": 156,
               "facing": 106,
               "length": 34,
-              "role": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-right endzone cone."
+              "role": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-right endzone cone.",
+              "mirrorRole": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-left endzone cone."
             }
           ],
           "routeOverrides": {
@@ -13189,7 +13247,8 @@
               "y": 148,
               "facing": 106,
               "length": 34,
-              "role": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-right endzone cone."
+              "role": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-right endzone cone.",
+              "mirrorRole": "Deep Wall D (on 4): Stay tight on Cutter 4 along the front-left endzone cone."
             }
           ],
           "routeOverrides": {
@@ -13297,7 +13356,6 @@
       "fire",
       "press-defense"
     ],
-    "videoUrl": "",
     "interactive": {
       "mode": "defense",
       "baseForceLabel": "Flat Mark · Defensive SAG",
@@ -13712,7 +13770,6 @@
       "fire",
       "up-call"
     ],
-    "videoUrl": "",
     "interactive": {
       "mode": "defense",
       "baseForceLabel": "Diamond Zone · Force Flick",
@@ -14189,7 +14246,6 @@
       "force-middle",
       "zone"
     ],
-    "videoUrl": "",
     "interactive": {
       "mode": "defense",
       "baseForceLabel": "2-4-1 · Cup & Wrinkles",
@@ -15320,7 +15376,6 @@
       "back-pocket",
       "split-stack"
     ],
-    "videoUrl": "",
     "interactive": {
       "mode": "defense",
       "baseForceLabel": "Bracketing · Pattern Match",

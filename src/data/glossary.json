@@ -16,8 +16,7 @@
       "over-the-top",
       "bullet-defense",
       "zone"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "ace",
@@ -33,8 +32,7 @@
     "relatedTerms": [
       "split-stack",
       "fill-cutter"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "aggressive-uplines",
@@ -52,8 +50,7 @@
       "blasting",
       "burrow",
       "speed-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "around-and-inside",
@@ -67,9 +64,9 @@
     "onFieldTip": "Listen to your sideline—they can see where the cutters are moving behind your back.",
     "relatedTerms": [
       "inside-out",
-      "flat-mark"
-    ],
-    "videoUrl": ""
+      "flat-mark",
+      "travel"
+    ]
   },
   {
     "id": "attack-the-edges",
@@ -86,8 +83,7 @@
       "wide-cut",
       "clear",
       "cfos"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "back-pocket",
@@ -104,8 +100,7 @@
       "front-pocket",
       "backing-and-fronting",
       "orbit"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "backing-and-fronting",
@@ -122,8 +117,7 @@
       "back-pocket",
       "front-pocket",
       "last-back"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "blasting",
@@ -141,8 +135,7 @@
       "speed-cut",
       "dump-driven-reset",
       "reset-box"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "blood-mark",
@@ -159,8 +152,7 @@
       "flat-mark",
       "around-and-inside",
       "force"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "bracketing",
@@ -180,8 +172,7 @@
       "switch",
       "front-pocket",
       "back-pocket"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "bullet-defense",
@@ -199,8 +190,7 @@
       "press-defense",
       "front-pocket",
       "fire"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "bump",
@@ -216,8 +206,7 @@
       "dump",
       "swing",
       "hitch"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "burrow",
@@ -233,8 +222,7 @@
       "blasting",
       "speed-cut",
       "aggressive-uplines"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "butterfly-cut",
@@ -250,8 +238,7 @@
       "slash-cut",
       "wide-cut",
       "continuation-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "cfos",
@@ -267,8 +254,7 @@
       "shrimp-in-motion",
       "clear",
       "continuation-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "clear",
@@ -284,8 +270,7 @@
       "cfos",
       "vert-stack",
       "handler-clear-to-continuation"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "color-call",
@@ -304,8 +289,7 @@
     "relatedTerms": [
       "wide-cut",
       "slash-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "contest",
@@ -317,8 +301,10 @@
     "level": "Beginner",
     "definition": "When a player disagrees with a foul, strip, or violation call made against them; the disc goes back to the previous thrower and the stall count resets or adjusts by rule.",
     "onFieldTip": "Stay calm, explain clearly what you saw in one sentence, and say 'contest' respectfully if you truly disagree.",
-    "relatedTerms": [],
-    "videoUrl": ""
+    "relatedTerms": [
+      "pick",
+      "travel"
+    ]
   },
   {
     "id": "continuation-cut",
@@ -335,8 +321,7 @@
       "disc-moves-in-5",
       "shrimp-in-motion",
       "cfos"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "counters-cut",
@@ -352,8 +337,7 @@
       "reset-box",
       "primary-cut",
       "secondary-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "cover-3",
@@ -370,8 +354,7 @@
       "scram",
       "slot-down",
       "poach"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "cup",
@@ -386,8 +369,7 @@
     "relatedTerms": [
       "zone",
       "defensive-sag"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "cutter",
@@ -402,8 +384,7 @@
     "relatedTerms": [
       "vert-stack",
       "power-cuts"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "defensive-sag",
@@ -420,8 +401,7 @@
       "poach",
       "hitch",
       "cup"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "disc-moves-in-5",
@@ -436,9 +416,9 @@
     "onFieldTip": "By stall 3, your eyes should already be shifting from downfield cutters to your reset handler.",
     "relatedTerms": [
       "dump-driven-reset",
-      "continuation-cut"
-    ],
-    "videoUrl": ""
+      "continuation-cut",
+      "universe-point"
+    ]
   },
   {
     "id": "dump",
@@ -456,8 +436,7 @@
       "dump-driven-reset",
       "reset-box",
       "bump"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "dump-driven-reset",
@@ -473,9 +452,9 @@
       "dump",
       "reset-box",
       "positive-reset-position",
-      "blasting"
-    ],
-    "videoUrl": ""
+      "blasting",
+      "in-it"
+    ]
   },
   {
     "id": "endzone-concept",
@@ -490,8 +469,7 @@
     "relatedTerms": [
       "cutter",
       "yo-yo"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "fastbreak",
@@ -508,8 +486,7 @@
       "shrimp-in-motion",
       "continuation-cut",
       "disc-moves-in-5"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "fill-cutter",
@@ -526,8 +503,7 @@
       "ace",
       "clear",
       "continuation-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "fire",
@@ -543,8 +519,7 @@
       "defensive-sag",
       "taco",
       "lock"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "flash-and-recover",
@@ -560,8 +535,7 @@
       "taco",
       "scram",
       "poach"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "flat-mark",
@@ -578,9 +552,9 @@
     "relatedTerms": [
       "force",
       "around-and-inside",
-      "trap-mark"
-    ],
-    "videoUrl": ""
+      "trap-mark",
+      "left-hand-right-hand"
+    ]
   },
   {
     "id": "force",
@@ -598,8 +572,7 @@
     "relatedTerms": [
       "force-middle",
       "around-and-inside"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "force-middle",
@@ -617,8 +590,7 @@
       "switch",
       "taco",
       "strike-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "front-pocket",
@@ -635,8 +607,7 @@
       "over-the-top",
       "lock",
       "backing-and-fronting"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "handler-clear-to-continuation",
@@ -652,8 +623,7 @@
       "clear",
       "continuation-cut",
       "aggressive-uplines"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "hitch",
@@ -669,8 +639,7 @@
       "bump",
       "swing",
       "defensive-sag"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "house-cut",
@@ -684,8 +653,7 @@
     "onFieldTip": "Give a clear step to the open side first, then sprint hard across to the break-side back cone.",
     "relatedTerms": [
       "vert-stack"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "in-it",
@@ -700,8 +668,7 @@
     "relatedTerms": [
       "dump-driven-reset",
       "reset-box"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "inside-out",
@@ -715,8 +682,7 @@
     "onFieldTip": "Drop the outside edge slightly and snap hard with plenty of spin so the disc doesn't turn over early.",
     "relatedTerms": [
       "outside-in"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "last-back",
@@ -732,8 +698,7 @@
       "back-pocket",
       "backing-and-fronting",
       "over-the-top"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "left-hand-right-hand",
@@ -748,8 +713,7 @@
     "relatedTerms": [
       "around-and-inside",
       "flat-mark"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "lock",
@@ -765,8 +729,7 @@
       "front-pocket",
       "orbit",
       "fire"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "option-cut",
@@ -781,8 +744,7 @@
     "relatedTerms": [
       "cutter",
       "split-stack"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "orbit",
@@ -799,8 +761,7 @@
       "front-pocket",
       "lock",
       "force-middle"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "outside-in",
@@ -815,8 +776,7 @@
     "relatedTerms": [
       "inside-out",
       "swing"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "over-the-top",
@@ -833,8 +793,7 @@
       "last-back",
       "with-me",
       "poach"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "pick",
@@ -848,9 +807,9 @@
     "onFieldTip": "You can only call a pick if you were actually guarding your person closely (within about 10 feet) and trying to follow them.",
     "relatedTerms": [
       "switch",
-      "vert-stack"
-    ],
-    "videoUrl": ""
+      "vert-stack",
+      "contest"
+    ]
   },
   {
     "id": "pioneer-cut",
@@ -866,8 +825,7 @@
       "power-cuts",
       "wide-cut",
       "slash-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "poach",
@@ -885,8 +843,7 @@
       "over-the-top",
       "scram",
       "switch"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "positive-reset-position",
@@ -902,8 +859,7 @@
       "reset-corner",
       "reset-box",
       "dump-driven-reset"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "power-cuts",
@@ -920,8 +876,7 @@
       "cutter",
       "pioneer-cut",
       "clear"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "press-defense",
@@ -938,8 +893,7 @@
       "defensive-sag",
       "taco",
       "dump-driven-reset"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "primary-cut",
@@ -955,8 +909,7 @@
       "secondary-cut",
       "reset-box",
       "counters-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "rail-cutter",
@@ -972,8 +925,7 @@
     "relatedTerms": [
       "attack-the-edges",
       "last-back"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "reset-box",
@@ -993,8 +945,7 @@
       "primary-cut",
       "secondary-cut",
       "dump-driven-reset"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "reset-corner",
@@ -1010,8 +961,7 @@
       "reset-box",
       "positive-reset-position",
       "force"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "scram",
@@ -1027,8 +977,7 @@
       "cover-3",
       "taco",
       "poach"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "secondary-cut",
@@ -1044,8 +993,7 @@
       "primary-cut",
       "reset-box",
       "aggressive-uplines"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "shown-space",
@@ -1060,8 +1008,7 @@
     "relatedTerms": [
       "shrimp-in-motion",
       "continuation-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "shrimp-in-motion",
@@ -1078,8 +1025,7 @@
       "aggressive-uplines",
       "shown-space",
       "fastbreak"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "slash-cut",
@@ -1096,8 +1042,7 @@
       "sweep-cut",
       "butterfly-cut",
       "color-call"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "slot-down",
@@ -1113,8 +1058,7 @@
       "cover-3",
       "taco",
       "endzone-concept"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "speed-cut",
@@ -1130,8 +1074,7 @@
       "blasting",
       "burrow",
       "aggressive-uplines"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "split-stack",
@@ -1147,8 +1090,7 @@
     "relatedTerms": [
       "vert-stack",
       "attack-the-edges"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "stack-movements",
@@ -1166,8 +1108,7 @@
       "vert-stack",
       "clear",
       "reset-box"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "strike-cut",
@@ -1184,8 +1125,7 @@
       "swing",
       "dump",
       "force-middle"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "sweep-cut",
@@ -1201,8 +1141,7 @@
       "slash-cut",
       "wide-cut",
       "continuation-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "swing",
@@ -1219,8 +1158,7 @@
       "bump",
       "hitch",
       "strike-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "switch",
@@ -1237,8 +1175,7 @@
       "pick",
       "force-middle",
       "poach"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "taco",
@@ -1256,8 +1193,7 @@
       "cover-3",
       "scram",
       "force-middle"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "tos-gos-tad-bad",
@@ -1275,8 +1211,7 @@
       "dump",
       "strike-cut",
       "endzone-concept"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "trap-mark",
@@ -1294,8 +1229,7 @@
       "blood-mark",
       "force-middle",
       "around-and-inside"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "travel",
@@ -1307,8 +1241,10 @@
     "level": "Beginner",
     "definition": "A violation called when the thrower slides or lifts their pivot foot before releasing the disc, or fails to slow down smoothly after catching on the run.",
     "onFieldTip": "Plant one pivot foot firmly on the turf before winding up for a big huck or break throw.",
-    "relatedTerms": [],
-    "videoUrl": ""
+    "relatedTerms": [
+      "contest",
+      "around-and-inside"
+    ]
   },
   {
     "id": "universe-point",
@@ -1323,8 +1259,7 @@
     "onFieldTip": "Take a deep breath, trust your teammates, and play clean fundamentals—don't force risky throws!",
     "relatedTerms": [
       "disc-moves-in-5"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "up-call",
@@ -1339,8 +1274,7 @@
     "relatedTerms": [
       "last-back",
       "around-and-inside"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "vert-stack",
@@ -1355,9 +1289,9 @@
     "relatedTerms": [
       "split-stack",
       "stack-movements",
-      "clear"
-    ],
-    "videoUrl": ""
+      "clear",
+      "house-cut"
+    ]
   },
   {
     "id": "wide-cut",
@@ -1373,8 +1307,7 @@
       "slash-cut",
       "attack-the-edges",
       "color-call"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "with-me",
@@ -1390,8 +1323,7 @@
       "over-the-top",
       "switch",
       "poach"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "yo-yo",
@@ -1406,8 +1338,7 @@
     "relatedTerms": [
       "endzone-concept",
       "continuation-cut"
-    ],
-    "videoUrl": ""
+    ]
   },
   {
     "id": "zone",
@@ -1425,7 +1356,6 @@
       "cup",
       "poach",
       "defensive-sag"
-    ],
-    "videoUrl": ""
+    ]
   }
 ]

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Zion Curtain Ultimate — Glossary &amp; Set Plays</title>
+    <title>Zion Curtain Ultimate — Team Glossary &amp; Set Plays</title>
     <meta name="description" content="Team Ultimate Frisbee Glossary, Set Plays, and Flashcards for Zion Curtain Ultimate." />
     <meta name="theme-color" content="#0f172a" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,8 +16,13 @@
         try {
           var saved = localStorage.getItem('zcu_theme_v1');
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
+          var dark = saved === 'dark' || (!saved && prefersDark);
+          if (dark) {
             document.documentElement.classList.add('dark');
+          }
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', dark ? '#0f172a' : '#f8fafc');
           }
         } catch (e) {}
       })();

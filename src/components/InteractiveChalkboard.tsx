@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useMemo, useId } from 'react';
 import {
   Play,
   Pause,
+  SkipBack,
   RotateCcw,
   Repeat,
   FlipHorizontal2,
@@ -236,9 +237,11 @@ export function InteractiveChalkboard({
   const [showDefense, setShowDefense] = useState(
     spec.mode === 'defense' ? true : (spec.defaultShowDefense ?? true),
   );
+  const effectiveShowDefense = spec.mode === 'defense' ? true : showDefense;
   const [shiftIdx, setShiftIdx] = useState(0);
   const [counterIdx, setCounterIdx] = useState<number | null>(null);
   const [t, setT] = useState(0);
+  const tRef = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [loop, setLoop] = useState(false);
   const [speed, setSpeed] = useState<0.5 | 1>(1);
@@ -253,7 +256,15 @@ export function InteractiveChalkboard({
   const [morphSnap, setMorphSnap] = useState<MorphSnapshot>(initialSnap);
   const morphSnapRef = useRef<MorphSnapshot>(initialSnap);
   const morphRafRef = useRef<number | null>(null);
+  const morphGenRef = useRef(0);
+  const activePlayIdRef = useRef(playId);
+  activePlayIdRef.current = playId;
   const playRafRef = useRef<number | null>(null);
+
+  const updateT = (next: number) => {
+    tRef.current = next;
+    setT(next);
+  };
 
   const activeShift = shifts[shiftIdx] ?? primaryShift;
   const activeCounter = counterIdx !== null ? counters[counterIdx] ?? null : null;
@@ -265,59 +276,80 @@ export function InteractiveChalkboard({
   const shiftIsPlayable = isBaseShift || Boolean(effectiveShift.routeOverrides);
   const activeBeatsList = effectiveShift.beats ?? spec.beats;
 
-  const getActiveRoute = (p: InteractivePlayer): InteractivePlayerRoute | undefined => {
-    if (effectiveShift.routeOverrides) {
-      return effectiveShift.routeOverrides[p.id] ?? undefined;
-    }
-    return p.route;
-  };
-
-  // Reset morph snapshot cleanly if play changes
+  // Reset chalkboard state cleanly and cancel any in-flight animations on play change
   useEffect(() => {
+    morphGenRef.current += 1;
+    if (morphRafRef.current !== null) {
+      cancelAnimationFrame(morphRafRef.current);
+      morphRafRef.current = null;
+    }
+    if (playRafRef.current !== null) {
+      cancelAnimationFrame(playRafRef.current);
+      playRafRef.current = null;
+    }
     const snap = buildShiftSnapshot(shifts[0], spec.players);
     morphSnapRef.current = snap;
     setMorphSnap(snap);
+    setShowDefense(spec.mode === 'defense' ? true : (spec.defaultShowDefense ?? true));
     setShiftIdx(0);
     setCounterIdx(null);
-    setT(0);
+    updateT(0);
     setPlaying(false);
     setSpotlight(null);
     setShowSpotlightChips(false);
-  }, [playId, shifts, spec.players]);
+  }, [playId, shifts, spec.players, spec.mode, spec.defaultShowDefense]);
 
   // Playback loop (timeline 0 -> 1)
   useEffect(() => {
     if (!playing) {
-      if (playRafRef.current) cancelAnimationFrame(playRafRef.current);
+      if (playRafRef.current !== null) {
+        cancelAnimationFrame(playRafRef.current);
+        playRafRef.current = null;
+      }
       return;
     }
 
     let last = performance.now();
     const tick = (now: number) => {
-      const dt = (now - last) / 1000;
+      const dt = Math.min(now - last, 50) / 1000;
       last = now;
-      setT((prev) => {
-        const next = prev + (dt * 1000 * speed) / durationMs;
-        if (next >= 1) {
-          if (loop) return 0;
+      const next = tRef.current + (dt * 1000 * speed) / durationMs;
+      if (next >= 1) {
+        if (loop) {
+          updateT(0);
+          playRafRef.current = requestAnimationFrame(tick);
+        } else {
+          updateT(1);
+          playRafRef.current = null;
           setPlaying(false);
-          return 1;
         }
-        return next;
-      });
+        return;
+      }
+      updateT(next);
       playRafRef.current = requestAnimationFrame(tick);
     };
     playRafRef.current = requestAnimationFrame(tick);
 
     return () => {
-      if (playRafRef.current) cancelAnimationFrame(playRafRef.current);
+      if (playRafRef.current !== null) {
+        cancelAnimationFrame(playRafRef.current);
+        playRafRef.current = null;
+      }
     };
   }, [playing, speed, durationMs, loop]);
 
   // Cleanup morph RAF on unmount
   useEffect(() => {
     return () => {
-      if (morphRafRef.current) cancelAnimationFrame(morphRafRef.current);
+      morphGenRef.current += 1;
+      if (morphRafRef.current !== null) {
+        cancelAnimationFrame(morphRafRef.current);
+        morphRafRef.current = null;
+      }
+      if (playRafRef.current !== null) {
+        cancelAnimationFrame(playRafRef.current);
+        playRafRef.current = null;
+      }
     };
   }, []);
 
@@ -325,11 +357,19 @@ export function InteractiveChalkboard({
     const start = morphSnapRef.current;
     const target = buildShiftSnapshot(targetState, spec.players);
 
-    if (morphRafRef.current) cancelAnimationFrame(morphRafRef.current);
+    const gen = ++morphGenRef.current;
+    const targetPlayId = playId;
+    if (morphRafRef.current !== null) {
+      cancelAnimationFrame(morphRafRef.current);
+      morphRafRef.current = null;
+    }
     const t0 = performance.now();
     const morphMs = 520;
 
     const step = (now: number) => {
+      if (morphGenRef.current !== gen || activePlayIdRef.current !== targetPlayId) {
+        return;
+      }
       const u = easeInOutCubic(clamp01((now - t0) / morphMs));
 
       const nextPlayers: Record<string, [number, number]> = {};
@@ -376,10 +416,27 @@ export function InteractiveChalkboard({
 
       if (u < 1) {
         morphRafRef.current = requestAnimationFrame(step);
+      } else {
+        morphRafRef.current = null;
       }
     };
 
     morphRafRef.current = requestAnimationFrame(step);
+  };
+
+  const snapToShift = (nextIdx: number) => {
+    const targetShift = shifts[nextIdx];
+    if (!targetShift) return;
+    morphGenRef.current += 1;
+    if (morphRafRef.current !== null) {
+      cancelAnimationFrame(morphRafRef.current);
+      morphRafRef.current = null;
+    }
+    const snap = buildShiftSnapshot(targetShift, spec.players);
+    morphSnapRef.current = snap;
+    setMorphSnap(snap);
+    setCounterIdx(null);
+    setShiftIdx(nextIdx);
   };
 
   const transitionToShift = (nextIdx: number) => {
@@ -391,7 +448,7 @@ export function InteractiveChalkboard({
       setShowDefense(true);
     }
     setPlaying(false);
-    setT(0);
+    updateT(0);
     setCounterIdx(null);
     setShiftIdx(nextIdx);
     animateMorphTo(targetShift);
@@ -402,7 +459,7 @@ export function InteractiveChalkboard({
     if (nextCounterIdx !== null && !counters[nextCounterIdx]) return;
 
     setPlaying(false);
-    setT(0);
+    updateT(0);
     setShiftIdx(0);
     setCounterIdx(nextCounterIdx);
 
@@ -415,30 +472,37 @@ export function InteractiveChalkboard({
 
   const handleTogglePlay = () => {
     if (!shiftIsPlayable) {
-      transitionToShift(0);
-      setT(0);
+      snapToShift(0);
+      updateT(0);
       setPlaying(true);
       return;
     }
-    if (t >= 0.99) setT(0);
+    if (tRef.current >= 0.99) updateT(0);
     setPlaying((p) => !p);
   };
 
   const handleSeek = (nextT: number) => {
     if (!shiftIsPlayable) {
-      transitionToShift(0);
+      snapToShift(0);
     }
     setPlaying(false);
-    setT(clamp01(nextT));
+    updateT(clamp01(nextT));
+  };
+
+  const handleRewind = () => {
+    setPlaying(false);
+    updateT(0);
   };
 
   const handleReset = () => {
     setPlaying(false);
-    setT(0);
+    updateT(0);
+    setSpotlight(null);
     if (counterIdx !== null || shiftIdx !== 0) {
       transitionToCounter(null);
+    } else {
+      snapToShift(0);
     }
-    setSpotlight(null);
   };
 
   const toggleSpotlight = (kind: 'offense' | 'defense', id: string) => {
@@ -510,6 +574,24 @@ export function InteractiveChalkboard({
     });
   }, [effectiveShift.defenders, morphSnap.defenders, shiftIsPlayable, t, mirrored]);
 
+  // Memoize static cut routes for current shift/mirroring so 60fps playback doesn't rebuild path strings
+  const staticRoutes = useMemo(() => {
+    return spec.players
+      .map((player) => {
+        const route = effectiveShift.routeOverrides
+          ? effectiveShift.routeOverrides[player.id] ?? undefined
+          : player.route;
+        if (!route) return null;
+        return {
+          playerId: player.id,
+          route,
+          dPath: buildRoutePath(route, mirrored),
+          colorHex: ARROW_HEX[route.color] ?? ARROW_HEX.cyan,
+        };
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null);
+  }, [spec.players, effectiveShift.routeOverrides, mirrored]);
+
   // Compute glowing gold Frisbee position
   const activeThrow =
     effectiveShift.discThrow !== undefined
@@ -517,6 +599,18 @@ export function InteractiveChalkboard({
       : isBaseShift
         ? spec.discThrow
         : null;
+
+  const throwPreviewPath = useMemo(() => {
+    if (!activeThrow) return null;
+    const fx = mirrorX(activeThrow.from[0], mirrored);
+    const fy = activeThrow.from[1];
+    const tx = mirrorX(activeThrow.to[0], mirrored);
+    const ty = activeThrow.to[1];
+    const arc = activeThrow.arc ?? 14;
+    const cx = (fx + tx) / 2;
+    const cy = (fy + ty) / 2 - 2 * arc;
+    return `M ${fx.toFixed(1)} ${fy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+  }, [activeThrow, mirrored]);
 
   const discXY = useMemo<[number, number]>(() => {
     let dx = morphSnap.disc[0];
@@ -592,7 +686,6 @@ export function InteractiveChalkboard({
           stroke={stroke}
           strokeWidth={2.5}
           strokeDasharray={dash}
-          filter={`url(#chalk-${uid})`}
         />
       );
     }
@@ -614,7 +707,6 @@ export function InteractiveChalkboard({
           stroke={stroke}
           strokeWidth={2.5}
           strokeDasharray={dash}
-          filter={`url(#chalk-${uid})`}
         />
       );
     }
@@ -632,7 +724,6 @@ export function InteractiveChalkboard({
           strokeWidth={2.5}
           strokeDasharray={dash}
           strokeLinejoin="round"
-          filter={`url(#chalk-${uid})`}
         />
       );
     }
@@ -661,7 +752,7 @@ export function InteractiveChalkboard({
                 });
               }}
               aria-pressed={showDefense}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10.5px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-lg text-[10.5px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 showDefense
                   ? 'bg-rose-500/20 text-rose-300 border border-rose-500/50'
                   : 'bg-slate-800 text-slate-400 border border-slate-700 hover:text-white'
@@ -675,7 +766,7 @@ export function InteractiveChalkboard({
             type="button"
             onClick={() => setMirrored((m) => !m)}
             aria-pressed={mirrored}
-            className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10.5px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-lg text-[10.5px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
               mirrored
                 ? 'bg-[var(--accent)] text-white border border-orange-400/60 shadow-xs'
                 : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
@@ -696,7 +787,7 @@ export function InteractiveChalkboard({
           <button
             type="button"
             onClick={() => transitionToCounter(null)}
-            className={`shrink-0 px-2.5 py-1 min-h-[30px] rounded-lg text-[11px] font-bold leading-tight transition-colors cursor-pointer ${
+            className={`shrink-0 px-2.5 py-1.5 min-h-[34px] rounded-lg text-[11px] font-bold leading-tight transition-colors cursor-pointer ${
               counterIdx === null && shiftIdx === 0
                 ? 'bg-teal-600 text-white border border-teal-400/70 shadow-xs'
                 : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
@@ -712,7 +803,7 @@ export function InteractiveChalkboard({
                 key={c.id}
                 type="button"
                 onClick={() => transitionToCounter(idx)}
-                className={`shrink-0 px-2.5 py-1 min-h-[30px] rounded-lg text-[11px] font-bold leading-tight transition-colors cursor-pointer ${
+                className={`shrink-0 px-2.5 py-1.5 min-h-[34px] rounded-lg text-[11px] font-bold leading-tight transition-colors cursor-pointer ${
                   selected
                     ? 'bg-teal-600 text-white border border-teal-400/70 shadow-xs'
                     : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
@@ -768,10 +859,10 @@ export function InteractiveChalkboard({
               <filter
                 id={`chalk-${uid}`}
                 filterUnits="userSpaceOnUse"
-                x="0"
-                y="0"
-                width={CANVAS_W}
-                height={CANVAS_H}
+                x="-16"
+                y="-16"
+                width={CANVAS_W + 32}
+                height={CANVAS_H + 32}
               >
                 <feTurbulence
                   type="fractalNoise"
@@ -820,20 +911,15 @@ export function InteractiveChalkboard({
               ))}
             </defs>
 
-            {/* Zone overlays (for defensive or bracket looks) */}
-            {showDefense &&
-              effectiveShift.zones &&
-              effectiveShift.zones.map((z, i) => renderZone(z, i))}
+            {/* Static Chalk Layer: zone overlays + cut routes share one filter pass */}
+            <g filter={`url(#chalk-${uid})`}>
+              {effectiveShowDefense &&
+                effectiveShift.zones &&
+                effectiveShift.zones.map((z, i) => renderZone(z, i))}
 
-            {/* Chalk cut routes */}
-            <g>
-              {spec.players.map((p) => {
-                const route = getActiveRoute(p);
-                if (!route) return null;
-                const dPath = buildRoutePath(route, mirrored);
-                const colorHex = ARROW_HEX[route.color] ?? ARROW_HEX.cyan;
+              {staticRoutes.map(({ playerId, route, dPath, colorHex }) => {
                 const isSelected =
-                  spotlight?.kind === 'offense' && spotlight.id === p.id;
+                  spotlight?.kind === 'offense' && spotlight.id === playerId;
                 const dimForShift = !shiftIsPlayable;
                 const dimForSpotlight =
                   Boolean(spotlight) && !isSelected;
@@ -847,7 +933,11 @@ export function InteractiveChalkboard({
                       : 0.92;
 
                 return (
-                  <g key={`route-${effectiveShift.id}-${p.id}`} style={{ transition: 'opacity 180ms ease' }} opacity={opacity}>
+                  <g
+                    key={`route-${effectiveShift.id}-${playerId}`}
+                    style={{ transition: 'opacity 180ms ease' }}
+                    opacity={opacity}
+                  >
                     <path
                       d={dPath}
                       fill="none"
@@ -857,15 +947,77 @@ export function InteractiveChalkboard({
                       strokeLinejoin="round"
                       strokeDasharray={route.dashed || dimForShift ? '10 8' : undefined}
                       markerEnd={`url(#arr-${route.color}-${uid})`}
-                      filter={`url(#chalk-${uid})`}
                     />
                   </g>
                 );
               })}
             </g>
 
-            {/* Option D Coral Straight-Line Defenders (interactive tap-to-spotlight) */}
-            {showDefense && (
+            {/* Paused gold throw-arc preview */}
+            {shiftIsPlayable && !playing && throwPreviewPath && (
+              <path
+                d={throwPreviewPath}
+                fill="none"
+                stroke="#facc15"
+                strokeWidth={2.4}
+                strokeDasharray="6 6"
+                strokeLinecap="round"
+                opacity={0.45}
+                className="pointer-events-none"
+              />
+            )}
+
+            {/* Dynamic Chalk Layer: coral defender bars + teal O rings share one filter pass */}
+            <g filter={`url(#chalk-${uid})`} className="pointer-events-none">
+              {effectiveShowDefense &&
+                renderedDefenders.map(({ defender, x, y, facing, length }) => {
+                  const rad = (facing * Math.PI) / 180 + Math.PI / 2;
+                  const half = length / 2;
+                  const x1 = x - Math.cos(rad) * half;
+                  const y1 = y - Math.sin(rad) * half;
+                  const x2 = x + Math.cos(rad) * half;
+                  const y2 = y + Math.sin(rad) * half;
+                  const isSelected =
+                    spotlight?.kind === 'defense' && spotlight.id === defender.id;
+                  const dimmed = Boolean(spotlight) && !isSelected;
+                  return (
+                    <line
+                      key={`chalk-def-${defender.id}`}
+                      x1={x1}
+                      y1={y1}
+                      x2={x2}
+                      y2={y2}
+                      stroke={isSelected ? '#ff8573' : '#f46a55'}
+                      strokeWidth={isSelected ? 7.4 : 6.2}
+                      strokeLinecap="round"
+                      opacity={dimmed ? 0.35 : 1}
+                      style={{ transition: 'opacity 180ms ease' }}
+                    />
+                  );
+                })}
+
+              {renderedPlayers.map(({ player, x, y }) => {
+                const isSelected =
+                  spotlight?.kind === 'offense' && spotlight.id === player.id;
+                const dimmed = Boolean(spotlight) && !isSelected;
+                return (
+                  <circle
+                    key={`chalk-off-${player.id}`}
+                    cx={x}
+                    cy={y}
+                    r={isSelected ? 19 : 17.5}
+                    fill="rgba(20, 31, 48, 0.94)"
+                    stroke={isSelected ? '#5eead4' : '#2aedc1'}
+                    strokeWidth={isSelected ? 3.8 : 3.2}
+                    opacity={dimmed ? 0.42 : 1}
+                    style={{ transition: 'opacity 180ms ease' }}
+                  />
+                );
+              })}
+            </g>
+
+            {/* Interactive Defenders (hit area, highlight, spotlight halo, focus ring, clamped badge) */}
+            {effectiveShowDefense && (
               <g>
                 {renderedDefenders.map(({ defender, x, y, facing, length, displayLabel }) => {
                   const rad = (facing * Math.PI) / 180 + Math.PI / 2;
@@ -885,6 +1037,13 @@ export function InteractiveChalkboard({
                       : defender.fieldLabelOffset[0]
                     : 0;
                   const offsetY = defender.fieldLabelOffset ? defender.fieldLabelOffset[1] : -18;
+                  const badgeHalfW = Math.max(18, displayLabel.length * 4.4 + 8);
+                  const badgeWidth = badgeHalfW * 2;
+                  const badgeX = Math.max(
+                    badgeHalfW + 6,
+                    Math.min(CANVAS_W - badgeHalfW - 6, x + offsetX),
+                  );
+                  const badgeY = Math.max(16, Math.min(CANVAS_H - 14, y + offsetY));
 
                   return (
                     <g
@@ -902,10 +1061,22 @@ export function InteractiveChalkboard({
                           toggleSpotlight('defense', defender.id);
                         }
                       }}
-                      className="cursor-pointer focus:outline-none"
+                      className="group cursor-pointer focus:outline-none"
                       opacity={dimmed ? 0.35 : 1}
                       style={{ transition: 'opacity 180ms ease' }}
                     >
+                      {/* Keyboard focus-visible indicator */}
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r={24}
+                        fill="none"
+                        stroke="#fef08a"
+                        strokeWidth={2.5}
+                        strokeDasharray="4 3"
+                        className="pointer-events-none opacity-0 group-focus-visible:opacity-100"
+                      />
+
                       {/* Spotlight halo */}
                       {isSelected && (
                         <>
@@ -942,17 +1113,6 @@ export function InteractiveChalkboard({
                         strokeLinecap="round"
                       />
 
-                      {/* Option D straight grainy coral chalk bar */}
-                      <line
-                        x1={x1}
-                        y1={y1}
-                        x2={x2}
-                        y2={y2}
-                        stroke={isSelected ? '#ff8573' : '#f46a55'}
-                        strokeWidth={isSelected ? 7.4 : 6.2}
-                        strokeLinecap="round"
-                        filter={`url(#chalk-${uid})`}
-                      />
                       <line
                         x1={x1}
                         y1={y1}
@@ -962,15 +1122,16 @@ export function InteractiveChalkboard({
                         strokeWidth={1.6}
                         strokeLinecap="round"
                         opacity={0.5}
+                        className="pointer-events-none"
                       />
 
                       {/* Subtle field tag (always on for showFieldLabel or when spotlighted) */}
                       {(defender.showFieldLabel || isSelected) && (
-                        <g transform={`translate(${x + offsetX}, ${y + offsetY})`}>
+                        <g transform={`translate(${badgeX}, ${badgeY})`}>
                           <rect
-                            x={-Math.max(18, displayLabel.length * 4.4 + 8)}
+                            x={-badgeHalfW}
                             y={-10}
-                            width={Math.max(36, displayLabel.length * 8.8 + 16)}
+                            width={badgeWidth}
                             height={18}
                             rx={6}
                             fill={isSelected ? '#9f1239' : 'rgba(15, 23, 42, 0.82)'}
@@ -979,8 +1140,9 @@ export function InteractiveChalkboard({
                           />
                           <text
                             x={0}
-                            y={2.5}
+                            y={-1}
                             textAnchor="middle"
+                            dominantBaseline="central"
                             fill={isSelected ? '#fff1f2' : '#fecdd3'}
                             fontSize="10.5"
                             fontWeight="800"
@@ -996,7 +1158,7 @@ export function InteractiveChalkboard({
               </g>
             )}
 
-            {/* Option 2 Teal Chalk O Offensive Players (interactive tap-to-spotlight) */}
+            {/* Interactive Offensive Players (compact hit target, focus ring, crisp label) */}
             <g>
               {renderedPlayers.map(({ player, x, y, displayLabel }) => {
                 const isSelected =
@@ -1019,12 +1181,24 @@ export function InteractiveChalkboard({
                         toggleSpotlight('offense', player.id);
                       }
                     }}
-                    className="cursor-pointer focus:outline-none"
+                    className="group cursor-pointer focus:outline-none"
                     opacity={dimmed ? 0.42 : 1}
                     style={{ transition: 'opacity 180ms ease' }}
                   >
-                    {/* Generous mobile touch hit area */}
-                    <circle cx={x} cy={y} r={26} fill="transparent" />
+                    {/* Compact mobile touch hit area so tight defenders stay tappable */}
+                    <circle cx={x} cy={y} r={20} fill="transparent" />
+
+                    {/* Keyboard focus-visible indicator */}
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={23}
+                      fill="none"
+                      stroke="#fef08a"
+                      strokeWidth={2.5}
+                      strokeDasharray="4 3"
+                      className="pointer-events-none opacity-0 group-focus-visible:opacity-100"
+                    />
 
                     {/* Spotlight halo */}
                     {isSelected && (
@@ -1039,26 +1213,17 @@ export function InteractiveChalkboard({
                       />
                     )}
 
-                    {/* Dark slate interior + Option 2 powdery teal chalk O ring */}
-                    <circle
-                      cx={x}
-                      cy={y}
-                      r={isSelected ? 19 : 17.5}
-                      fill="rgba(20, 31, 48, 0.94)"
-                      stroke={isSelected ? '#5eead4' : '#2aedc1'}
-                      strokeWidth={isSelected ? 3.8 : 3.2}
-                      filter={`url(#chalk-${uid})`}
-                    />
-
                     {/* Crisp centered white label */}
                     <text
                       x={x}
-                      y={y + 5.5}
+                      y={y}
                       textAnchor="middle"
+                      dominantBaseline="central"
                       fill="#f8fafc"
                       fontSize="16"
                       fontWeight="800"
                       fontFamily="system-ui, -apple-system, sans-serif"
+                      className="pointer-events-none"
                     >
                       {displayLabel}
                     </text>
@@ -1094,17 +1259,26 @@ export function InteractiveChalkboard({
 
       {/* Interactive Controls Deck */}
       <div className="p-3 bg-slate-900/95 border-t border-slate-800 space-y-2.5">
-        {/* 1. Playback Scrubber & Beats */}
+        {/* 1. Playback Scrubber & Beats (2 clean rows on mobile for full-width scrubber) */}
         {hasRoutes && (
           <div className="space-y-2">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleTogglePlay}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-extrabold transition-colors cursor-pointer shrink-0"
+                title={!shiftIsPlayable ? 'Return to Base Play and play animation' : undefined}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-extrabold transition-colors cursor-pointer shrink-0"
               >
                 {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                <span>{playing ? 'Pause' : t >= 0.99 ? 'Replay' : 'Play'}</span>
+                <span>
+                  {playing
+                    ? 'Pause'
+                    : !shiftIsPlayable
+                      ? 'Play Base'
+                      : t >= 0.99
+                        ? 'Replay'
+                        : 'Play'}
+                </span>
               </button>
 
               <input
@@ -1114,41 +1288,57 @@ export function InteractiveChalkboard({
                 value={Math.round(t * 100)}
                 aria-label="Play timeline scrubber"
                 onChange={(e) => handleSeek(Number(e.target.value) / 100)}
-                className="flex-1 min-w-0 accent-orange-500 cursor-pointer h-2"
+                className="flex-1 min-w-0 accent-orange-500 cursor-pointer h-3"
               />
+            </div>
 
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setLoop((l) => !l)}
                 aria-pressed={loop}
                 title={loop ? 'Looping on' : 'Loop playback'}
                 aria-label={loop ? 'Turn off loop playback' : 'Loop playback'}
-                className={`p-2 min-h-[36px] rounded-lg border transition-colors cursor-pointer shrink-0 ${
+                className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${
                   loop
                     ? 'bg-teal-500/20 text-teal-300 border-teal-500/50'
                     : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
                 }`}
               >
                 <Repeat className="w-3.5 h-3.5" />
+                <span>Loop</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setSpeed((s) => (s === 1 ? 0.5 : 1))}
                 title="Toggle playback speed"
-                className="px-2 py-1.5 min-h-[36px] rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer shrink-0"
+                aria-label={`Playback speed ${speed}x, toggle speed`}
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center px-2.5 py-1.5 min-h-[36px] rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer"
               >
                 {speed}×
               </button>
 
               <button
                 type="button"
+                onClick={handleRewind}
+                title="Rewind current view to start"
+                aria-label="Rewind to start"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer"
+              >
+                <SkipBack className="w-3.5 h-3.5" />
+                <span>Rewind</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={handleReset}
-                title="Reset chalkboard"
-                aria-label="Reset chalkboard"
-                className="p-2 min-h-[36px] rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 cursor-pointer shrink-0"
+                title="Reset to Base Play"
+                aria-label="Reset to Base Play"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-300 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
+                <span>Reset</span>
               </button>
             </div>
 
@@ -1162,7 +1352,7 @@ export function InteractiveChalkboard({
                       key={b.id}
                       type="button"
                       onClick={() => handleSeek(b.t)}
-                      className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1.5 min-h-[34px] rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                         active
                           ? 'bg-teal-500/20 text-teal-300 border border-teal-500/50'
                           : 'bg-slate-800/90 text-slate-300 border border-slate-700/80 hover:bg-slate-700'
@@ -1191,7 +1381,7 @@ export function InteractiveChalkboard({
             </div>
             <div
               className={`grid gap-1.5 ${
-                shifts.length === 2 || shifts.length === 4 ? 'grid-cols-2' : 'grid-cols-3'
+                shifts.length === 2 || shifts.length === 4 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3'
               }`}
             >
               {shifts.map((sh, idx) => {
@@ -1202,7 +1392,7 @@ export function InteractiveChalkboard({
                     key={sh.id}
                     type="button"
                     onClick={() => transitionToShift(idx)}
-                    className={`px-2 py-1.5 min-h-[34px] rounded-lg text-[11px] font-bold text-center leading-tight transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1.5 min-h-[38px] rounded-lg text-[11px] font-bold text-center leading-tight transition-colors cursor-pointer ${
                       selected
                         ? 'bg-rose-600 text-white border border-rose-400/70 shadow-xs'
                         : 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700'
@@ -1294,7 +1484,7 @@ export function InteractiveChalkboard({
 
           {showSpotlightChips && (
             <div className="space-y-1.5 pt-2">
-              {showDefense && renderedDefenders.length > 0 && (
+              {effectiveShowDefense && renderedDefenders.length > 0 && (
                 <div className="flex items-center gap-1 flex-wrap">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-300 mr-1">
                     Defense:
@@ -1307,7 +1497,7 @@ export function InteractiveChalkboard({
                         key={defender.id}
                         type="button"
                         onClick={() => toggleSpotlight('defense', defender.id)}
-                        className={`px-2 py-0.5 min-h-[26px] rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                        className={`px-2.5 py-1 min-h-[32px] rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
                           selected
                             ? 'bg-rose-500 text-white border border-rose-300'
                             : 'bg-slate-800/90 text-rose-200 border border-rose-500/30 hover:border-rose-400'
@@ -1332,7 +1522,7 @@ export function InteractiveChalkboard({
                       key={player.id}
                       type="button"
                       onClick={() => toggleSpotlight('offense', player.id)}
-                      className={`px-2 py-0.5 min-h-[26px] rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 min-h-[32px] rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
                         selected
                           ? 'bg-teal-500 text-slate-950 border border-teal-200'
                           : 'bg-slate-800/90 text-teal-200 border border-teal-500/30 hover:border-teal-400'

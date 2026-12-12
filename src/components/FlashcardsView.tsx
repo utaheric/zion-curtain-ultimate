@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Shuffle,
   ChevronLeft,
@@ -30,7 +30,7 @@ function shuffleArray<T>(list: T[]): T[] {
 
 export function FlashcardsView({ terms, onSelectTerm }: FlashcardsViewProps) {
   const [category, setCategory] = useState<'All' | GlossaryCategory>('All');
-  const [deck, setDeck] = useState<GlossaryTerm[]>(() => terms);
+  const [deckIds, setDeckIds] = useState<string[]>(() => terms.map((t) => t.id));
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [gotItIds, setGotItIds] = useState<Set<string>>(() => new Set());
@@ -44,19 +44,36 @@ export function FlashcardsView({ terms, onSelectTerm }: FlashcardsViewProps) {
     });
   }, [terms, category]);
 
+  const filteredById = useMemo(() => {
+    return new Map(filteredBase.map((t) => [t.id, t]));
+  }, [filteredBase]);
+
+  const deck = useMemo(() => {
+    return deckIds
+      .map((id) => filteredById.get(id))
+      .filter((t): t is GlossaryTerm => Boolean(t));
+  }, [deckIds, filteredById]);
+
+  const prevCategoryRef = useRef(category);
+  const filteredBaseRef = useRef(filteredBase);
+  filteredBaseRef.current = filteredBase;
+
   useEffect(() => {
-    setDeck(filteredBase);
+    if (prevCategoryRef.current === category) return;
+    prevCategoryRef.current = category;
+    setDeckIds(filteredBaseRef.current.map((t) => t.id));
     setIndex(0);
     setFlipped(false);
     setGotItIds(new Set());
     setMissedIds(new Set());
     setCompleted(false);
-  }, [filteredBase]);
+  }, [category]);
 
-  const currentCard = deck[index];
+  const safeIndex = deck.length > 0 ? Math.min(index, deck.length - 1) : 0;
+  const currentCard = deck[safeIndex];
 
   const handleShuffle = () => {
-    setDeck((prev) => shuffleArray(prev));
+    setDeckIds(shuffleArray(deck.map((c) => c.id)));
     setIndex(0);
     setFlipped(false);
     setCompleted(false);
@@ -64,18 +81,18 @@ export function FlashcardsView({ terms, onSelectTerm }: FlashcardsViewProps) {
 
   const advance = () => {
     setFlipped(false);
-    if (index + 1 >= deck.length) {
+    if (safeIndex + 1 >= deck.length) {
       setCompleted(true);
     } else {
-      setIndex((i) => i + 1);
+      setIndex(safeIndex + 1);
     }
   };
 
   const handlePrev = () => {
-    if (index > 0) {
+    if (safeIndex > 0) {
       setFlipped(false);
       setCompleted(false);
-      setIndex((i) => i - 1);
+      setIndex(safeIndex - 1);
     }
   };
 
@@ -102,9 +119,9 @@ export function FlashcardsView({ terms, onSelectTerm }: FlashcardsViewProps) {
   };
 
   const handleStudyMissed = () => {
-    const missedDeck = deck.filter((c) => missedIds.has(c.id));
+    const missedDeck = deck.filter((c) => missedIds.has(c.id)).map((c) => c.id);
     if (missedDeck.length === 0) return;
-    setDeck(shuffleArray(missedDeck));
+    setDeckIds(shuffleArray(missedDeck));
     setIndex(0);
     setFlipped(false);
     setMissedIds(new Set());
@@ -112,7 +129,7 @@ export function FlashcardsView({ terms, onSelectTerm }: FlashcardsViewProps) {
   };
 
   const handleRestartDeck = () => {
-    setDeck(filteredBase);
+    setDeckIds(filteredBase.map((t) => t.id));
     setIndex(0);
     setFlipped(false);
     setGotItIds(new Set());
@@ -163,7 +180,7 @@ export function FlashcardsView({ terms, onSelectTerm }: FlashcardsViewProps) {
         {deck.length > 0 && (
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1">
             <span>
-              Card <strong className="text-slate-900 dark:text-white">{Math.min(index + 1, deck.length)}</strong> of{' '}
+              Card <strong className="text-slate-900 dark:text-white">{Math.min(safeIndex + 1, deck.length)}</strong> of{' '}
               <strong className="text-slate-900 dark:text-white">{deck.length}</strong>
             </span>
             <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
@@ -230,78 +247,95 @@ export function FlashcardsView({ terms, onSelectTerm }: FlashcardsViewProps) {
             {/* Interactive 3D Flip Card */}
             <div className="perspective">
               <div
-                role="button"
-                tabIndex={0}
-                aria-label={flipped ? 'Flashcard back. Click to show term.' : 'Flashcard front. Click to reveal definition.'}
-                onClick={() => setFlipped((f) => !f)}
-                onKeyDown={(e) => {
-                  if (e.key === ' ' || e.key === 'Enter') {
-                    e.preventDefault();
-                    setFlipped((f) => !f);
-                  }
-                }}
-                className={`relative w-full min-h-[280px] sm:min-h-[300px] transition-transform duration-500 transform-style-3d cursor-pointer focus:outline-none ${
+                className={`grid w-full min-h-[280px] sm:min-h-[300px] transition-transform duration-500 transform-style-3d ${
                   flipped ? 'rotate-y-180' : ''
                 }`}
               >
                 {/* Front Face */}
-                <div className="absolute inset-0 backface-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm flex flex-col justify-between">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                      {currentCard.category}
-                    </span>
-                  </div>
-
-                  <div className="text-center space-y-2 my-auto py-4">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                      {currentCard.term}
+                <div
+                  aria-hidden={flipped}
+                  inert={flipped}
+                  className="col-start-1 row-start-1 backface-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm"
+                >
+                  <button
+                    type="button"
+                    tabIndex={flipped ? -1 : 0}
+                    onClick={() => setFlipped(true)}
+                    aria-label={`Flashcard front: ${currentCard.term}. Tap to reveal definition.`}
+                    className="w-full h-full p-6 flex flex-col justify-between text-left rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        {currentCard.category}
+                      </span>
                     </div>
-                    {currentCard.aliases.length > 0 && (
-                      <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                        Also known as: {currentCard.aliases.join(' · ')}
-                      </div>
-                    )}
-                  </div>
 
-                  <div className="text-center text-xs font-semibold text-slate-400 dark:text-slate-500 flex items-center justify-center gap-1.5">
-                    <RotateCw className="w-3.5 h-3.5" />
-                    <span>Tap card to reveal definition</span>
-                  </div>
+                    <div className="text-center space-y-2 my-auto py-4 w-full">
+                      <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                        {currentCard.term}
+                      </div>
+                      {currentCard.aliases.length > 0 && (
+                        <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                          Also known as: {currentCard.aliases.join(' · ')}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="w-full text-center text-xs font-semibold text-slate-400 dark:text-slate-500 flex items-center justify-center gap-1.5">
+                      <RotateCw className="w-3.5 h-3.5" />
+                      <span>Tap card to reveal definition</span>
+                    </div>
+                  </button>
                 </div>
 
                 {/* Back Face */}
-                <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border border-[var(--accent)] bg-white dark:bg-slate-900 p-6 shadow-sm flex flex-col justify-between gap-3">
+                <div
+                  aria-hidden={!flipped}
+                  inert={!flipped}
+                  onClick={(e) => {
+                    if (!(e.target as HTMLElement).closest('button')) {
+                      setFlipped(false);
+                    }
+                  }}
+                  className="col-start-1 row-start-1 backface-hidden rotate-y-180 rounded-2xl border border-[var(--accent)] bg-white dark:bg-slate-900 p-6 shadow-sm flex flex-col justify-between gap-3"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">
                       {currentCard.term}
                     </span>
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectTerm(currentCard.id);
-                      }}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[var(--accent)] cursor-pointer"
+                      tabIndex={flipped ? 0 : -1}
+                      onClick={() => onSelectTerm(currentCard.id)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[var(--accent)] rounded-lg px-1.5 py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>View in Glossary</span>
                     </button>
                   </div>
 
-                  <div className="space-y-3 my-auto">
-                    <p className="text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-100 font-medium">
-                      {currentCard.definition}
-                    </p>
-                    {currentCard.onFieldTip && (
-                      <div className="rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200/80 dark:border-orange-900/50 p-3 text-xs leading-relaxed text-slate-800 dark:text-orange-100">
-                        <strong>On-Field Tip:</strong> {currentCard.onFieldTip}
-                      </div>
-                    )}
-                  </div>
+                  <button
+                    type="button"
+                    tabIndex={flipped ? 0 : -1}
+                    onClick={() => setFlipped(false)}
+                    aria-label={`Flashcard back for ${currentCard.term}. Tap to flip back.`}
+                    className="flex-1 flex flex-col justify-between gap-3 text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
+                  >
+                    <div className="space-y-3 my-auto">
+                      <p className="text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-100 font-medium">
+                        {currentCard.definition}
+                      </p>
+                      {currentCard.onFieldTip && (
+                        <div className="rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200/80 dark:border-orange-900/50 p-3 text-xs leading-relaxed text-slate-800 dark:text-orange-100">
+                          <strong>On-Field Tip:</strong> {currentCard.onFieldTip}
+                        </div>
+                      )}
+                    </div>
 
-                  <div className="text-center text-xs text-slate-400 dark:text-slate-500">
-                    Tap card to flip back
-                  </div>
+                    <div className="w-full text-center text-xs text-slate-400 dark:text-slate-500">
+                      Tap card to flip back
+                    </div>
+                  </button>
                 </div>
               </div>
             </div>
@@ -312,7 +346,7 @@ export function FlashcardsView({ terms, onSelectTerm }: FlashcardsViewProps) {
                 <button
                   type="button"
                   onClick={handlePrev}
-                  disabled={index === 0}
+                  disabled={safeIndex === 0}
                   className="inline-flex items-center gap-1 px-3 py-2.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />

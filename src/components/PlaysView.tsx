@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Search,
   X,
@@ -16,6 +16,7 @@ import {
   Compass,
   Sparkles,
   BookOpen,
+  AlertCircle,
 } from 'lucide-react';
 import {
   PLAY_SITUATIONS,
@@ -72,19 +73,6 @@ const DEEP_SHOT_PLAY_IDS = new Set([
   'jet-sweep',
 ]);
 
-const UNDER_ISO_PLAY_IDS = new Set([
-  '32-fill',
-  '32-flood',
-  '23-split-ace',
-  'iron-diamond',
-  'buddy',
-  'millsap',
-  'boston',
-  'moses',
-  'pioneer',
-  'dominator',
-]);
-
 function matchesStackFilter(play: SetPlay, stack: StackFilter): boolean {
   if (stack === 'All') return true;
   if (play.situation === 'Defense') return false;
@@ -115,12 +103,43 @@ function matchesFocusFilter(play: SetPlay, focus: PlayFocusFilter): boolean {
   }
   if (play.situation === 'Defense') return false;
   if (focus === 'Deep Shot') {
-    return DEEP_SHOT_PLAY_IDS.has(play.id);
+    return play.focus ? play.focus === 'deep' : DEEP_SHOT_PLAY_IDS.has(play.id);
   }
   if (focus === 'Under / Iso') {
-    return UNDER_ISO_PLAY_IDS.has(play.id) || !DEEP_SHOT_PLAY_IDS.has(play.id);
+    return play.focus ? play.focus === 'under' : !DEEP_SHOT_PLAY_IDS.has(play.id);
   }
   return true;
+}
+
+function PlayDiagramFallback({
+  playName,
+  formation,
+  situation,
+  diagramUrl,
+  diagramAlt,
+}: {
+  playName: string;
+  formation: string;
+  situation: string;
+  diagramUrl?: string;
+  diagramAlt?: string;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (diagramUrl && !imgFailed) {
+    return (
+      <div className="rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-sm">
+        <img
+          src={diagramUrl}
+          alt={diagramAlt || `${playName} diagram`}
+          onError={() => setImgFailed(true)}
+          className="w-full h-auto block object-contain bg-slate-950"
+        />
+      </div>
+    );
+  }
+
+  return <FieldPlaceholder formation={formation} situation={situation} />;
 }
 
 export function PlaysView({
@@ -139,6 +158,9 @@ export function PlaysView({
   const [philosophyTab, setPhilosophyTab] = useState<'offense' | 'defense'>('offense');
   const [detailTab, setDetailTab] = useState<DetailTab>('steps');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+  const playsRef = useRef(plays);
+  playsRef.current = plays;
 
   const termMap = useMemo(() => {
     const map = new Map<string, GlossaryTerm>();
@@ -158,7 +180,7 @@ export function PlaysView({
 
   useEffect(() => {
     if (!activePlayId) return;
-    const target = plays.find((p) => p.id === activePlayId);
+    const target = playsRef.current.find((p) => p.id === activePlayId);
     if (!target) return;
 
     setDetailTab('steps');
@@ -166,7 +188,15 @@ export function PlaysView({
       setPhilosophyTab('defense');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activePlayId, plays]);
+  }, [activePlayId]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (situation === 'Defense') {
@@ -198,7 +228,13 @@ export function PlaysView({
     try {
       await navigator.clipboard.writeText(url);
       setCopiedId(id);
-      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1800);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedId((prev) => (prev === id ? null : prev));
+        copyTimerRef.current = null;
+      }, 1800);
     } catch {
       onSelectPlay(id);
     }
@@ -243,6 +279,28 @@ export function PlaysView({
           : detailTab;
 
     const counterCount = activePlay.interactive?.counters?.length ?? 0;
+    const fallbackDiagram = activePlay.diagrams?.[0];
+    const fallbackDiagramUrl = activePlay.diagramUrl || fallbackDiagram?.url;
+    const availableTabs: DetailTab[] = [
+      'steps',
+      ...(hasReads ? (['reads'] as const) : []),
+      ...(filmList.length > 0 ? (['film'] as const) : []),
+    ];
+
+    const handleTabKeyDown = (e: React.KeyboardEvent, currentTab: DetailTab) => {
+      const idx = availableTabs.indexOf(currentTab);
+      if (idx === -1) return;
+      let nextIdx: number | null = null;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % availableTabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + availableTabs.length) % availableTabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = availableTabs.length - 1;
+      if (nextIdx === null) return;
+      e.preventDefault();
+      const nextTab = availableTabs[nextIdx];
+      setDetailTab(nextTab);
+      document.getElementById(`play-tab-${nextTab}`)?.focus();
+    };
 
     return (
       <section aria-label={activePlay.name} className="space-y-3.5">
@@ -331,17 +389,22 @@ export function PlaysView({
 
         {/* Chalkboard + Tabbed Play Breakdown */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 lg:sticky lg:top-16">
             {activePlay.interactive ? (
               <InteractiveChalkboard
+                key={activePlay.id}
                 playId={activePlay.id}
                 playName={activePlay.name}
                 spec={activePlay.interactive}
               />
             ) : (
-              <FieldPlaceholder
+              <PlayDiagramFallback
+                key={`${activePlay.id}-${fallbackDiagramUrl ?? 'placeholder'}`}
+                playName={activePlay.name}
                 formation={activePlay.formation}
                 situation={activePlay.situation}
+                diagramUrl={fallbackDiagramUrl}
+                diagramAlt={fallbackDiagram?.label ? `${activePlay.name} — ${fallbackDiagram.label}` : undefined}
               />
             )}
           </div>
@@ -355,9 +418,13 @@ export function PlaysView({
             >
               <button
                 type="button"
+                id="play-tab-steps"
                 role="tab"
                 aria-selected={effectiveTab === 'steps'}
+                aria-controls="play-tabpanel-steps"
+                tabIndex={effectiveTab === 'steps' ? 0 : -1}
                 onClick={() => setDetailTab('steps')}
+                onKeyDown={(e) => handleTabKeyDown(e, 'steps')}
                 className={`flex-1 px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                   effectiveTab === 'steps'
                     ? 'bg-white dark:bg-slate-900 text-[var(--accent)] shadow-xs'
@@ -370,9 +437,13 @@ export function PlaysView({
               {hasReads && (
                 <button
                   type="button"
+                  id="play-tab-reads"
                   role="tab"
                   aria-selected={effectiveTab === 'reads'}
+                  aria-controls="play-tabpanel-reads"
+                  tabIndex={effectiveTab === 'reads' ? 0 : -1}
                   onClick={() => setDetailTab('reads')}
+                  onKeyDown={(e) => handleTabKeyDown(e, 'reads')}
                   className={`flex-1 px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                     effectiveTab === 'reads'
                       ? 'bg-white dark:bg-slate-900 text-[var(--accent)] shadow-xs'
@@ -386,9 +457,13 @@ export function PlaysView({
               {filmList.length > 0 && (
                 <button
                   type="button"
+                  id="play-tab-film"
                   role="tab"
                   aria-selected={effectiveTab === 'film'}
+                  aria-controls="play-tabpanel-film"
+                  tabIndex={effectiveTab === 'film' ? 0 : -1}
                   onClick={() => setDetailTab('film')}
+                  onKeyDown={(e) => handleTabKeyDown(e, 'film')}
                   className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                     effectiveTab === 'film'
                       ? 'bg-white dark:bg-slate-900 text-[var(--accent)] shadow-xs'
@@ -402,7 +477,13 @@ export function PlaysView({
             </div>
 
             {/* Active Tab Panel */}
-            <div className="p-4 space-y-4">
+            <div
+              role="tabpanel"
+              id={`play-tabpanel-${effectiveTab}`}
+              aria-labelledby={`play-tab-${effectiveTab}`}
+              tabIndex={0}
+              className="p-4 space-y-4 focus:outline-none"
+            >
               {effectiveTab === 'steps' && (
                 <>
                   <div>
@@ -536,6 +617,28 @@ export function PlaysView({
   // MODE B: Playbook Index Screen
   return (
     <section aria-label="Set Plays" className="space-y-4">
+      {activePlayId && !activePlay && plays.length > 0 && (
+        <div
+          role="status"
+          className="flex items-center justify-between gap-2 rounded-xl border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/40 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-200"
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <AlertCircle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
+            <span className="truncate">
+              Play &ldquo;{activePlayId}&rdquo; was not found. Showing all plays.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onClosePlay}
+            aria-label="Dismiss missing play notice"
+            className="shrink-0 p-1 rounded-lg hover:bg-amber-200/60 dark:hover:bg-amber-900/50 cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
       {/* Collapsible Playbook Philosophy Banner (Offense & Defense) */}
       <div className="bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 px-4 py-3 shadow-xs">
         <button
@@ -613,7 +716,7 @@ export function PlaysView({
                     <span>+</span>
                     <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-semibold">Handler Stunt</span>
                     <span className="text-slate-400">→</span>
-                    <code className="text-[11px] text-slate-200 bg-slate-800 px-2 py-0.5 rounded">
+                    <code className="text-[11px] text-slate-200 bg-slate-800 px-2 py-0.5 rounded break-all sm:break-normal max-w-full">
                       (Flat-)Forehand-Front-SagOpen-PressBreak
                     </code>
                   </div>
@@ -624,7 +727,7 @@ export function PlaysView({
                     <span>+</span>
                     <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 font-semibold">Secondary D</span>
                     <span className="text-slate-400">→</span>
-                    <code className="text-[11px] text-slate-200 bg-slate-800 px-2 py-0.5 rounded">
+                    <code className="text-[11px] text-slate-200 bg-slate-800 px-2 py-0.5 rounded break-all sm:break-normal max-w-full">
                       Zone-TrapForehand-FireBackhand
                     </code>
                     <span className="text-[11px] text-slate-400">(shift on &ldquo;Fire&rdquo; or &ldquo;2&rdquo;)</span>
@@ -692,7 +795,7 @@ export function PlaysView({
                     }
                   }
                 }}
-                className={`px-2 sm:px-3 py-1 min-h-[30px] sm:min-h-[34px] rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-[34px] rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-[var(--accent)] text-white shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -722,7 +825,7 @@ export function PlaysView({
                     setSituation('All');
                   }
                 }}
-                className={`px-2 sm:px-3 py-1 min-h-[30px] sm:min-h-[32px] rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-[34px] rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-teal-600 text-white shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -753,7 +856,7 @@ export function PlaysView({
                       setSituation('All');
                     }
                   }}
-                  className={`px-2 sm:px-2.5 py-1 min-h-[30px] sm:min-h-[32px] rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`px-2.5 sm:px-2.5 py-1.5 min-h-[36px] sm:min-h-[34px] rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
                     active
                       ? 'border-[var(--accent)] bg-orange-500/10 text-[var(--accent)]'
                       : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'

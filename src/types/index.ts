@@ -193,6 +193,7 @@ export interface SetPlay {
   situation: PlaySituation;
   formation: string;
   level: SkillLevel;
+  focus?: 'deep' | 'under';
   summary: string;
   setupHistory?: string;
   steps: string[];

@@ -45,13 +45,13 @@ export function Layout({
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       {/* Top Athletic Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+      <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
         <div className="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
           {/* Brand */}
           <button
             type="button"
             onClick={() => onSelectTab('plays')}
-            className="flex items-center gap-2.5 text-left min-w-0 group focus:outline-none cursor-pointer"
+            className="flex items-center gap-2.5 text-left min-w-0 group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 cursor-pointer"
           >
             <img
               src="./icons/icon.svg"
@@ -80,7 +80,8 @@ export function Layout({
                   key={id}
                   type="button"
                   onClick={() => onSelectTab(id)}
-                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
+                  aria-current={active ? 'page' : undefined}
+                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer ${
                     active
                       ? 'bg-[var(--accent)] text-white shadow-sm'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-700/60'
@@ -126,7 +127,7 @@ export function Layout({
       </main>
 
       {/* Subtle Team Footer with Coach Mode */}
-      <footer className="max-w-5xl w-full mx-auto px-3 sm:px-6 pt-2 pb-24 md:pb-8 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <footer className="max-w-5xl w-full mx-auto px-3 sm:px-6 pt-2 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-8 border-t border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
         <span className="font-semibold truncate">{config.shortName}</span>
         <button
           type="button"
@@ -158,7 +159,8 @@ export function Layout({
                 key={id}
                 type="button"
                 onClick={() => onSelectTab(id)}
-                className={`flex flex-col items-center justify-center gap-1 text-xs font-semibold transition-colors cursor-pointer ${
+                aria-current={active ? 'page' : undefined}
+                className={`flex flex-col items-center justify-center gap-1 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] cursor-pointer ${
                   active
                     ? 'text-[var(--accent)]'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
