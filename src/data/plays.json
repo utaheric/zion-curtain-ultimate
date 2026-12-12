@@ -311,141 +311,32 @@
           ]
         },
         {
-          "id": "swing-reset",
-          "label": "Swing → 7 (Reset)",
-          "mirrorLabel": "Swing → 7 (Reset)",
-          "note": "Reset swing to Handler 7: D7 closes fast to set the new Force-Flick mark, former Mark (D6) fronts Handler 6's upline strike, and stack defenders shift with the disc!",
-          "mirrorNote": "Reset swing to Handler 7: D7 closes fast to set the new Force-Backhand mark, former Mark (D6) fronts Handler 6's upline strike, and stack defenders shift with the disc!",
-          "discHolderId": "7",
-          "discSide": "top",
-          "discThrow": null,
-          "defenders": [
-            {
-              "id": "d7",
-              "label": "Mark (D7)",
-              "mirrorLabel": "Mark (D7)",
-              "x": 250,
-              "y": 628,
-              "facing": 40,
-              "length": 38,
-              "showFieldLabel": true,
-              "fieldLabelOffset": [
-                -40,
-                -14
-              ],
-              "role": "New Mark (D7 on 7): Close immediately on the reset pass, deny the easy around break, and reset the stall count fast!",
-              "mirrorRole": "New Mark (D7 on 7): Close immediately on the reset pass, deny the easy around break, and reset the stall count fast!"
-            },
-            {
-              "id": "mark",
-              "label": "D6",
-              "mirrorLabel": "D6",
-              "x": 158,
-              "y": 532,
-              "facing": 106,
-              "length": 34,
-              "role": "Off-Handler D (D6 on 6): Transition off the mark immediately to deny Handler 6's upline strike / give-and-go cut.",
-              "mirrorRole": "Off-Handler D (D6 on 6): Transition off the mark immediately to deny Handler 6's upline strike / give-and-go cut."
-            },
-            {
-              "id": "d1",
-              "label": "D1",
-              "mirrorLabel": "D1",
-              "x": 242,
-              "y": 442,
-              "facing": 108,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Stack D (D1 on 1): Shade firmly on the open side relative to Handler 7's new throwing angle.",
-              "mirrorRole": "Shifted Stack D (D1 on 1): Shade firmly on the open side relative to Handler 7's new throwing angle."
-            },
-            {
-              "id": "d2",
-              "label": "D2",
-              "mirrorLabel": "D2",
-              "x": 242,
-              "y": 378,
-              "facing": 108,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Stack D (D2 on 2): Shade firmly on the open side relative to Handler 7's new throwing angle.",
-              "mirrorRole": "Shifted Stack D (D2 on 2): Shade firmly on the open side relative to Handler 7's new throwing angle."
-            },
-            {
-              "id": "d3",
-              "label": "D3",
-              "mirrorLabel": "D3",
-              "x": 242,
-              "y": 316,
-              "facing": 108,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Stack D (D3 on 3): Shade firmly on the open side relative to Handler 7's new throwing angle.",
-              "mirrorRole": "Shifted Stack D (D3 on 3): Shade firmly on the open side relative to Handler 7's new throwing angle."
-            },
-            {
-              "id": "d4",
-              "label": "D4",
-              "mirrorLabel": "D4",
-              "x": 242,
-              "y": 254,
-              "facing": 108,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Stack D (D4 on 4): Shade firmly on the open side relative to Handler 7's new throwing angle.",
-              "mirrorRole": "Shifted Stack D (D4 on 4): Shade firmly on the open side relative to Handler 7's new throwing angle."
-            },
-            {
-              "id": "d5",
-              "label": "D5 (Help)",
-              "mirrorLabel": "D5 (Help)",
-              "x": 242,
-              "y": 154,
-              "facing": 90,
-              "length": 36,
-              "showFieldLabel": true,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Last-Back Deep Help (D5): Drop slightly deeper behind the stack to protect deep while the mark resets on Handler 7.",
-              "mirrorRole": "Last-Back Deep Help (D5): Drop slightly deeper behind the stack to protect deep while the mark resets on Handler 7."
-            }
-          ]
-        },
-        {
           "id": "trap-sideline",
           "label": "Trap Sideline",
           "mirrorLabel": "Trap Sideline",
-          "note": "Force-Flick sideline trap: Handler 6 is pinned on the right rail, Trap (D6) denies the around break, D7 fronts the dump-back, and D5 drops into deep help!",
-          "mirrorNote": "Force-Backhand sideline trap: Handler 6 is pinned on the left rail, Trap (D6) denies the around break, D7 fronts the dump-back, and D5 drops into deep help!",
+          "note": "Force-Flick sideline trap: Handler 6 is pinned on the right rail—press Play to animate Handler 7's deep upline streak & curl-back plus Cutter 1's under fill!",
+          "mirrorNote": "Force-Backhand sideline trap: Handler 6 is pinned on the left rail—press Play to animate Handler 7's deep upline streak & curl-back plus Cutter 1's under fill!",
           "discHolderId": "6",
           "discSide": "top",
           "discThrow": null,
           "playerOverrides": {
             "6": {
               "x": 342,
-              "y": 560
+              "y": 560,
+              "role": "Trapped Thrower (6): Look upfield from the right sideline for Handler 7 streaking past the stack or Cutter 1 filling underneath.",
+              "mirrorRole": "Trapped Thrower (6): Look upfield from the left sideline for Handler 7 streaking past the stack or Cutter 1 filling underneath."
             },
             "7": {
               "x": 236,
-              "y": 602
+              "y": 602,
+              "role": "Animated Pull Catcher / Reset (7 — Moves 1st): Burst upline through the open lane past trapped Handler 6 and streak deep—if not thrown deep, curl back under along the rail!",
+              "mirrorRole": "Animated Pull Catcher / Reset (7 — Moves 1st): Burst upline through the open lane past trapped Handler 6 and streak deep—if not thrown deep, curl back under along the rail!"
+            },
+            "1": {
+              "x": 214,
+              "y": 434,
+              "role": "Front of Stack (1 — Under Fill): Wait half a beat for Handler 7 to clear past you, then fill underneath toward the right-side trap pocket.",
+              "mirrorRole": "Front of Stack (1 — Under Fill): Wait half a beat for Handler 7 to clear past you, then fill underneath toward the left-side trap pocket."
             }
           },
           "defenders": [
@@ -473,8 +364,32 @@
               "y": 572,
               "facing": 108,
               "length": 34,
-              "role": "Dump Denial (D7 on 7): Front tightly on Handler 7 to prevent an easy reset back to center.",
-              "mirrorRole": "Dump Denial (D7 on 7): Front tightly on Handler 7 to prevent an easy reset back to center."
+              "role": "Dump & Chase D (D7 on 7): SPRINT! Stop 7's immediate upline burst out of the trap and stay on top of the deep streak & curl-back!",
+              "mirrorRole": "Dump & Chase D (D7 on 7): SPRINT! Stop 7's immediate upline burst out of the trap and stay on top of the deep streak & curl-back!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    254,
+                    572
+                  ],
+                  [
+                    282,
+                    474
+                  ],
+                  [
+                    304,
+                    216
+                  ],
+                  [
+                    352,
+                    318
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.96,
+                "endFacing": 118
+              }
             },
             {
               "id": "d1",
@@ -489,8 +404,28 @@
                 0,
                 -18
               ],
-              "role": "Trap-Side Clamp (D1 on 1): Pinch toward the force sideline to take away the narrow sideline continuation lane.",
-              "mirrorRole": "Trap-Side Clamp (D1 on 1): Pinch toward the force sideline to take away the narrow sideline continuation lane."
+              "role": "Trap-Side Under D (D1 on 1): Pinch hard down the trap lane to contest Cutter 1's under fill!",
+              "mirrorRole": "Trap-Side Under D (D1 on 1): Pinch hard down the trap lane to contest Cutter 1's under fill!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    250,
+                    448
+                  ],
+                  [
+                    286,
+                    466
+                  ],
+                  [
+                    336,
+                    466
+                  ]
+                ],
+                "startAt": 0.38,
+                "endAt": 0.9,
+                "endFacing": 114
+              }
             },
             {
               "id": "d2",
@@ -555,6 +490,83 @@
               ],
               "role": "Deep Help (D5): Protect the deep space over the top while teammates trap Handler 6 on the sideline.",
               "mirrorRole": "Deep Help (D5): Protect the deep space over the top while teammates trap Handler 6 on the sideline."
+            }
+          ],
+          "routeOverrides": {
+            "7": {
+              "color": "magenta",
+              "curve": "polyline",
+              "points": [
+                [
+                  236,
+                  602
+                ],
+                [
+                  296,
+                  488
+                ],
+                [
+                  324,
+                  218
+                ],
+                [
+                  376,
+                  332
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.94
+            },
+            "1": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  214,
+                  434
+                ],
+                [
+                  268,
+                  464
+                ],
+                [
+                  326,
+                  476
+                ]
+              ],
+              "startAt": 0.34,
+              "endAt": 0.86,
+              "dashed": true
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-trap",
+              "label": "Setup (Trap)",
+              "t": 0,
+              "note": "Handler 6 is trapped on the right rail with Handler 7 behind and a centered Vert Stack (1–5).",
+              "mirrorNote": "Handler 6 is trapped on the left rail with Handler 7 behind and a centered Vert Stack (1–5)."
+            },
+            {
+              "id": "7-streak-trap",
+              "label": "1. 7 Streaks Deep",
+              "t": 0.48,
+              "note": "Handler 7 explodes upline straight past D7 and streaks deep up the open sideline lane!",
+              "mirrorNote": "Handler 7 explodes upline straight past D7 and streaks deep up the open left sideline lane!"
+            },
+            {
+              "id": "1-fill-trap",
+              "label": "2. 1 Fills Under",
+              "t": 0.78,
+              "note": "Front of stack (Cutter 1) fills sharply underneath toward Handler 6's vacated sideline pocket.",
+              "mirrorNote": "Front of stack (Cutter 1) fills sharply underneath toward Handler 6's vacated left sideline pocket."
+            },
+            {
+              "id": "7-curl-trap",
+              "label": "3. 7 Curls Back",
+              "t": 1.0,
+              "note": "If the deep shot isn't thrown, Handler 7 curls cleanly back under along the rail as a sideline continuation look.",
+              "mirrorNote": "If the deep shot isn't thrown, Handler 7 curls cleanly back under along the left rail as a sideline continuation look."
             }
           ]
         }
@@ -865,141 +877,38 @@
           ]
         },
         {
-          "id": "swing-reset",
-          "label": "Swing → 7 (Reset)",
-          "mirrorLabel": "Swing → 7 (Reset)",
-          "note": "Reset swing to Handler 7: D7 closes fast to set the new Force-Flick mark, former Mark (D6) fronts Handler 6's upline strike, and stack defenders shift with the disc!",
-          "mirrorNote": "Reset swing to Handler 7: D7 closes fast to set the new Force-Backhand mark, former Mark (D6) fronts Handler 6's upline strike, and stack defenders shift with the disc!",
-          "discHolderId": "7",
-          "discSide": "top",
-          "discThrow": null,
-          "defenders": [
-            {
-              "id": "d7",
-              "label": "Mark (D7)",
-              "mirrorLabel": "Mark (D7)",
-              "x": 250,
-              "y": 628,
-              "facing": 40,
-              "length": 38,
-              "showFieldLabel": true,
-              "fieldLabelOffset": [
-                -40,
-                -14
-              ],
-              "role": "New Mark (D7 on 7): Close immediately on the reset pass, deny the easy around break, and reset the stall count fast!",
-              "mirrorRole": "New Mark (D7 on 7): Close immediately on the reset pass, deny the easy around break, and reset the stall count fast!"
-            },
-            {
-              "id": "mark",
-              "label": "D6",
-              "mirrorLabel": "D6",
-              "x": 218,
-              "y": 532,
-              "facing": 106,
-              "length": 34,
-              "role": "Off-Handler D (D6 on 6): Transition off the mark immediately to deny Handler 6's upline strike / give-and-go cut.",
-              "mirrorRole": "Off-Handler D (D6 on 6): Transition off the mark immediately to deny Handler 6's upline strike / give-and-go cut."
-            },
-            {
-              "id": "d1",
-              "label": "D1",
-              "mirrorLabel": "D1",
-              "x": 242,
-              "y": 442,
-              "facing": 108,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Stack D (D1 on 1): Shade firmly on the open side relative to Handler 7's new throwing angle.",
-              "mirrorRole": "Shifted Stack D (D1 on 1): Shade firmly on the open side relative to Handler 7's new throwing angle."
-            },
-            {
-              "id": "d2",
-              "label": "D2",
-              "mirrorLabel": "D2",
-              "x": 242,
-              "y": 378,
-              "facing": 108,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Stack D (D2 on 2): Shade firmly on the open side relative to Handler 7's new throwing angle.",
-              "mirrorRole": "Shifted Stack D (D2 on 2): Shade firmly on the open side relative to Handler 7's new throwing angle."
-            },
-            {
-              "id": "d3",
-              "label": "D3",
-              "mirrorLabel": "D3",
-              "x": 242,
-              "y": 316,
-              "facing": 108,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Stack D (D3 on 3): Shade firmly on the open side relative to Handler 7's new throwing angle.",
-              "mirrorRole": "Shifted Stack D (D3 on 3): Shade firmly on the open side relative to Handler 7's new throwing angle."
-            },
-            {
-              "id": "d4",
-              "label": "D4",
-              "mirrorLabel": "D4",
-              "x": 242,
-              "y": 254,
-              "facing": 108,
-              "length": 34,
-              "showFieldLabel": false,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Shifted Stack D (D4 on 4): Shade firmly on the open side relative to Handler 7's new throwing angle.",
-              "mirrorRole": "Shifted Stack D (D4 on 4): Shade firmly on the open side relative to Handler 7's new throwing angle."
-            },
-            {
-              "id": "d5",
-              "label": "D5 (Help)",
-              "mirrorLabel": "D5 (Help)",
-              "x": 242,
-              "y": 154,
-              "facing": 90,
-              "length": 36,
-              "showFieldLabel": true,
-              "fieldLabelOffset": [
-                0,
-                -18
-              ],
-              "role": "Last-Back Deep Help (D5): Drop slightly deeper behind the stack to protect deep while the mark resets on Handler 7.",
-              "mirrorRole": "Last-Back Deep Help (D5): Drop slightly deeper behind the stack to protect deep while the mark resets on Handler 7."
-            }
-          ]
-        },
-        {
           "id": "trap-sideline",
           "label": "Trap Sideline",
           "mirrorLabel": "Trap Sideline",
-          "note": "Force-Flick sideline trap: Handler 6 is pinned on the right rail, Trap (D6) denies the around break, D7 fronts the dump-back, and D5 drops into deep help!",
-          "mirrorNote": "Force-Backhand sideline trap: Handler 6 is pinned on the left rail, Trap (D6) denies the around break, D7 fronts the dump-back, and D5 drops into deep help!",
+          "note": "Force-Flick sideline trap: Handler 6 is pinned on the right rail—press Play to animate Cutter 1 clearing deep break-side and Cutter 5 slicing down the open trap rail!",
+          "mirrorNote": "Force-Backhand sideline trap: Handler 6 is pinned on the left rail—press Play to animate Cutter 1 clearing deep break-side and Cutter 5 slicing down the open trap rail!",
           "discHolderId": "6",
           "discSide": "top",
           "discThrow": null,
           "playerOverrides": {
             "6": {
               "x": 342,
-              "y": 560
+              "y": 560,
+              "role": "Trapped Thrower (6): Eye Cutter 1 stretching deep break-side before hitting Cutter 5 slicing cleanly down the open trap rail!",
+              "mirrorRole": "Trapped Thrower (6): Eye Cutter 1 stretching deep break-side before hitting Cutter 5 slicing cleanly down the open left trap rail!"
             },
             "7": {
               "x": 236,
-              "y": 602
+              "y": 602,
+              "role": "Dump / Reset Handler (7): Stay patient behind the trap for an around/swing bail-out if D5 closes down the rail.",
+              "mirrorRole": "Dump / Reset Handler (7): Stay patient behind the trap for an around/swing bail-out if D5 closes down the rail."
+            },
+            "1": {
+              "x": 214,
+              "y": 434,
+              "role": "Front of Stack (1 — Deep Clear): Explode straight deep up the break-side lane to pull D1 and occupy D5 (Help)!",
+              "mirrorRole": "Front of Stack (1 — Deep Clear): Explode straight deep up the break-side lane to pull D1 and occupy D5 (Help)!"
+            },
+            "5": {
+              "x": 214,
+              "y": 184,
+              "role": "Back of Stack (5 — Trap Rail Under): Read D5 (Help) peaking at 1 and slice sharply under down the open force sideline right into 6's lane!",
+              "mirrorRole": "Back of Stack (5 — Trap Rail Under): Read D5 (Help) peaking at 1 and slice sharply under down the open force sideline right into 6's lane!"
             }
           },
           "defenders": [
@@ -1043,8 +952,28 @@
                 0,
                 -18
               ],
-              "role": "Trap-Side Clamp (D1 on 1): Pinch toward the force sideline to take away the narrow sideline continuation lane.",
-              "mirrorRole": "Trap-Side Clamp (D1 on 1): Pinch toward the force sideline to take away the narrow sideline continuation lane."
+              "role": "Stack D (D1 on 1): Turn hips quickly as 1 clears around the front toward the break-side deep lane!",
+              "mirrorRole": "Stack D (D1 on 1): Turn hips quickly as 1 clears around the front toward the break-side deep lane!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    250,
+                    448
+                  ],
+                  [
+                    142,
+                    382
+                  ],
+                  [
+                    130,
+                    194
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.74,
+                "endFacing": 86
+              }
             },
             {
               "id": "d2",
@@ -1107,8 +1036,100 @@
                 0,
                 -18
               ],
-              "role": "Deep Help (D5): Protect the deep space over the top while teammates trap Handler 6 on the sideline.",
-              "mirrorRole": "Deep Help (D5): Protect the deep space over the top while teammates trap Handler 6 on the sideline."
+              "role": "Deep Help D (D5 on 5): Don't get flat-footed watching 1 go deep—sprint back down the open sideline to contest 5's rail under cut!",
+              "mirrorRole": "Deep Help D (D5 on 5): Don't get flat-footed watching 1 go deep—sprint back down the open sideline to contest 5's rail under cut!",
+              "track": {
+                "curve": "bezier",
+                "points": [
+                  [
+                    194,
+                    150
+                  ],
+                  [
+                    286,
+                    226
+                  ],
+                  [
+                    344,
+                    330
+                  ]
+                ],
+                "startAt": 0.38,
+                "endAt": 0.96,
+                "endFacing": 116
+              }
+            }
+          ],
+          "routeOverrides": {
+            "1": {
+              "color": "magenta",
+              "curve": "bezier",
+              "points": [
+                [
+                  214,
+                  434
+                ],
+                [
+                  114,
+                  386
+                ],
+                [
+                  108,
+                  174
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.7
+            },
+            "5": {
+              "color": "gold",
+              "curve": "bezier",
+              "points": [
+                [
+                  214,
+                  184
+                ],
+                [
+                  292,
+                  260
+                ],
+                [
+                  348,
+                  356
+                ]
+              ],
+              "startAt": 0.34,
+              "endAt": 0.92
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-trap",
+              "label": "Setup (Trap)",
+              "t": 0,
+              "note": "Handler 6 is trapped on the right sideline against a Vert Stack (1–5) while D5 drops into deep help.",
+              "mirrorNote": "Handler 6 is trapped on the left sideline against a Vert Stack (1–5) while D5 drops into deep help."
+            },
+            {
+              "id": "1-deep-trap",
+              "label": "1. 1 Bursts Deep",
+              "t": 0.42,
+              "note": "Front of stack (Cutter 1) explodes straight deep up the break-side lane, pulling D1 deep and drawing D5 (Help)'s eyes!",
+              "mirrorNote": "Front of stack (Cutter 1) explodes straight deep up the break-side lane, pulling D1 deep and drawing D5 (Help)'s eyes!"
+            },
+            {
+              "id": "5-rail-trap",
+              "label": "2. 5 Cuts Rail",
+              "t": 0.78,
+              "note": "Back of stack (Cutter 5) slices sharply under down the wide-open right trap sideline straight into Handler 6's throwing window!",
+              "mirrorNote": "Back of stack (Cutter 5) slices sharply under down the wide-open left trap sideline straight into Handler 6's throwing window!"
+            },
+            {
+              "id": "trap-read",
+              "label": "3. Trap Read",
+              "t": 1.0,
+              "note": "Handler 6 hits Cutter 5 uncontested down the sideline (or looks deep if D1 loses step on 1) to escape the trap!",
+              "mirrorNote": "Handler 6 hits Cutter 5 uncontested down the left sideline (or looks deep if D1 loses step on 1) to escape the trap!"
             }
           ]
         }
