@@ -190,8 +190,10 @@ export function InteractiveChalkboard({
   const primaryShift = shifts[0];
 
   const hasRoutes = useMemo(
-    () => spec.players.some((p) => Boolean(p.route)),
-    [spec.players],
+    () =>
+      spec.players.some((p) => Boolean(p.route)) ||
+      shifts.some((s) => Boolean(s.routeOverrides && Object.values(s.routeOverrides).some(Boolean))),
+    [spec.players, shifts],
   );
   const durationMs = spec.durationMs ?? 4600;
 
@@ -217,6 +219,15 @@ export function InteractiveChalkboard({
 
   const activeShift = shifts[shiftIdx] ?? primaryShift;
   const isBaseShift = shiftIdx === 0;
+  const shiftIsPlayable = isBaseShift || Boolean(activeShift.routeOverrides);
+  const activeBeatsList = activeShift.beats ?? spec.beats;
+
+  const getActiveRoute = (p: InteractivePlayer): InteractivePlayerRoute | undefined => {
+    if (activeShift.routeOverrides) {
+      return activeShift.routeOverrides[p.id] ?? undefined;
+    }
+    return p.route;
+  };
 
   // Reset morph snapshot cleanly if play changes
   useEffect(() => {
@@ -337,7 +348,7 @@ export function InteractiveChalkboard({
   };
 
   const handleTogglePlay = () => {
-    if (!isBaseShift) {
+    if (!shiftIsPlayable) {
       transitionToShift(0);
       setT(0);
       setPlaying(true);
@@ -348,7 +359,7 @@ export function InteractiveChalkboard({
   };
 
   const handleSeek = (nextT: number) => {
-    if (!isBaseShift) {
+    if (!shiftIsPlayable) {
       transitionToShift(0);
     }
     setPlaying(false);
@@ -377,10 +388,11 @@ export function InteractiveChalkboard({
       const basePos = morphSnap.players[p.id] ?? [ov ? ov.x : p.x, ov ? ov.y : p.y];
       let cx = basePos[0];
       let cy = basePos[1];
-      if (isBaseShift && p.route && t > 0) {
-        const span = Math.max(0.01, p.route.endAt - p.route.startAt);
-        const u = easeInOutCubic(clamp01((t - p.route.startAt) / span));
-        const [rx, ry] = evalCurve(p.route.curve, p.route.points, u);
+      const activeRoute = activeShift.routeOverrides ? activeShift.routeOverrides[p.id] ?? undefined : p.route;
+      if (shiftIsPlayable && activeRoute && t > 0) {
+        const span = Math.max(0.01, activeRoute.endAt - activeRoute.startAt);
+        const u = easeInOutCubic(clamp01((t - activeRoute.startAt) / span));
+        const [rx, ry] = evalCurve(activeRoute.curve, activeRoute.points, u);
         cx = rx;
         cy = ry;
       }
@@ -396,7 +408,7 @@ export function InteractiveChalkboard({
         displayRole: mirrored && altMirrorRole ? altMirrorRole : baseRole,
       };
     });
-  }, [spec.players, activeShift.playerOverrides, morphSnap.players, isBaseShift, t, mirrored]);
+  }, [spec.players, activeShift.playerOverrides, activeShift.routeOverrides, morphSnap.players, shiftIsPlayable, t, mirrored]);
 
   // Compute live positions & angles for defenders
   const renderedDefenders = useMemo(() => {
@@ -405,7 +417,7 @@ export function InteractiveChalkboard({
       let cx = morphed.x;
       let cy = morphed.y;
       let facing = morphed.facing;
-      if (isBaseShift && d.track && t > 0) {
+      if (shiftIsPlayable && d.track && t > 0) {
         const span = Math.max(0.01, d.track.endAt - d.track.startAt);
         const u = easeInOutCubic(clamp01((t - d.track.startAt) / span));
         const [tx, ty] = evalCurve(d.track.curve, d.track.points, u);
@@ -428,7 +440,7 @@ export function InteractiveChalkboard({
         displayRole: mirrored && d.mirrorRole ? d.mirrorRole : d.role,
       };
     });
-  }, [activeShift.defenders, morphSnap.defenders, isBaseShift, t, mirrored]);
+  }, [activeShift.defenders, morphSnap.defenders, shiftIsPlayable, t, mirrored]);
 
   // Compute glowing gold Frisbee position
   const activeThrow =
@@ -452,13 +464,13 @@ export function InteractiveChalkboard({
 
   // Active beat note
   const activeBeat = useMemo(() => {
-    if (!spec.beats || spec.beats.length === 0) return null;
-    let current = spec.beats[0];
-    for (const b of spec.beats) {
+    if (!activeBeatsList || activeBeatsList.length === 0) return null;
+    let current = activeBeatsList[0];
+    for (const b of activeBeatsList) {
       if (t >= b.t - 0.04) current = b;
     }
     return current;
-  }, [spec.beats, t]);
+  }, [activeBeatsList, t]);
 
   // Active spotlight details
   const spotlightInfo = useMemo(() => {
@@ -705,12 +717,13 @@ export function InteractiveChalkboard({
             {/* Chalk cut routes */}
             <g>
               {spec.players.map((p) => {
-                if (!p.route) return null;
-                const dPath = buildRoutePath(p.route, mirrored);
-                const colorHex = ARROW_HEX[p.route.color] ?? ARROW_HEX.cyan;
+                const route = getActiveRoute(p);
+                if (!route) return null;
+                const dPath = buildRoutePath(route, mirrored);
+                const colorHex = ARROW_HEX[route.color] ?? ARROW_HEX.cyan;
                 const isSelected =
                   spotlight?.kind === 'offense' && spotlight.id === p.id;
-                const dimForShift = !isBaseShift;
+                const dimForShift = !shiftIsPlayable;
                 const dimForSpotlight =
                   Boolean(spotlight) && !isSelected;
 
@@ -723,7 +736,7 @@ export function InteractiveChalkboard({
                       : 0.92;
 
                 return (
-                  <g key={`route-${p.id}`} style={{ transition: 'opacity 180ms ease' }} opacity={opacity}>
+                  <g key={`route-${activeShift.id}-${p.id}`} style={{ transition: 'opacity 180ms ease' }} opacity={opacity}>
                     <path
                       d={dPath}
                       fill="none"
@@ -731,8 +744,8 @@ export function InteractiveChalkboard({
                       strokeWidth={isSelected ? 7.2 : 5.4}
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      strokeDasharray={p.route.dashed || dimForShift ? '10 8' : undefined}
-                      markerEnd={`url(#arr-${p.route.color}-${uid})`}
+                      strokeDasharray={route.dashed || dimForShift ? '10 8' : undefined}
+                      markerEnd={`url(#arr-${route.color}-${uid})`}
                       filter={`url(#chalk-${uid})`}
                     />
                   </g>
@@ -1013,10 +1026,10 @@ export function InteractiveChalkboard({
               </button>
             </div>
 
-            {spec.beats && spec.beats.length > 0 && (
+            {activeBeatsList && activeBeatsList.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
-                {spec.beats.map((b) => {
-                  const active = isBaseShift && activeBeat?.id === b.id;
+                {activeBeatsList.map((b) => {
+                  const active = shiftIsPlayable && activeBeat?.id === b.id;
                   const lbl = mirrored && b.mirrorLabel ? b.mirrorLabel : b.label;
                   return (
                     <button
@@ -1099,7 +1112,7 @@ export function InteractiveChalkboard({
             >
               {spotlightInfo
                 ? spotlightInfo.badge
-                : !isBaseShift
+                : !shiftIsPlayable || (!isBaseShift && t === 0)
                   ? `Shift Read · ${mirrored && activeShift.mirrorLabel ? activeShift.mirrorLabel : activeShift.label}`
                   : activeBeat
                     ? `${mirrored && activeBeat.mirrorLabel ? activeBeat.mirrorLabel : activeBeat.label}`
@@ -1119,7 +1132,7 @@ export function InteractiveChalkboard({
           <p className="text-[12px] leading-snug">
             {spotlightInfo
               ? spotlightInfo.text
-              : !isBaseShift
+              : !shiftIsPlayable || (!isBaseShift && t === 0)
                 ? activeShiftNote
                 : activeBeat
                   ? mirrored && activeBeat.mirrorNote

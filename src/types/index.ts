@@ -142,6 +142,8 @@ export interface InteractiveShiftState {
   defenders: InteractiveDefender[];
   zones?: InteractiveZone[];
   discThrow?: InteractiveDiscThrow | null;
+  routeOverrides?: Record<string, InteractivePlayerRoute | null>;
+  beats?: InteractiveBeat[];
 }
 
 export interface InteractivePlaySpec {

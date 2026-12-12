@@ -4146,7 +4146,7 @@
       "When you have two strong middle cutters or when your team wants to attack and control the middle of the field."
     ],
     "variations": [
-      "Run the Diamond action shifted toward one side of the field to beat handler sag/poach defenders clogging the dead center."
+      "Swing-Side Activation: When the disc swings to Handler 1, Cutters a & b right in front of 1 become the active Iron pair; when it swings to Handler 3, Cutters c & d activate in front of 3 (tap Swing → 1 or Swing → 3 on the chalkboard and press Play!)."
     ],
     "coachingKeys": [
       "Prefer the initial slash toward the break side—it creates cascading continuation angles.",
@@ -4458,8 +4458,8 @@
           "id": "swing-left",
           "label": "Swing → 1 (Left)",
           "mirrorLabel": "Swing → 3 (Right)",
-          "note": "Swing to the break side (1): D1 steps up as Force-Flick Mark on 1, D2 drops to front Handler 2's reset, D3 sags inward, and weakside Dd drops into deep help.",
-          "mirrorNote": "Swing to the break side (3): D3 steps up as Force-Backhand Mark on 3, D2 drops to front Handler 2's reset, D1 sags inward, and weakside Da drops into deep help.",
+          "note": "Swing left to Handler 1: Cutters a & b (right in front of 1) become the active Iron pair while c & d hold right width! Press Play to animate a & b.",
+          "mirrorNote": "Swing right to Handler 3: Cutters d & c (right in front of 3) become the active Iron pair while b & a hold left width! Press Play to animate d & c.",
           "discHolderId": "1",
           "discSide": "top",
           "discThrow": null,
@@ -4515,8 +4515,28 @@
               "y": 370,
               "facing": 70,
               "length": 34,
-              "role": "Rail Clamp (Da on a): Tighten underneath on the left sideline to deny the quick rail hit after the swing.",
-              "mirrorRole": "Rail Clamp (Dd on d): Tighten underneath on the right sideline to deny the quick rail hit after the swing."
+              "role": "Active Rail D (Da on a): Respect a's vertical deep burst up the rail, then drop hips fast to contest a's cutback under!",
+              "mirrorRole": "Active Rail D (Dd on d): Respect d's vertical deep burst up the rail, then drop hips fast to contest d's cutback under!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    68,
+                    370
+                  ],
+                  [
+                    94,
+                    200
+                  ],
+                  [
+                    160,
+                    312
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.76,
+                "endFacing": 106
+              }
             },
             {
               "id": "db",
@@ -4526,8 +4546,28 @@
               "y": 362,
               "facing": 66,
               "length": 34,
-              "role": "Lane Shift (Db on b): Slide toward the active throwing lane to take away an easy diagonal under cut.",
-              "mirrorRole": "Lane Shift (Dc on c): Slide toward the active throwing lane to take away an easy diagonal under cut."
+              "role": "Active Mid D (Db on b): Fight underneath b's horizontal slash left and turn hips quickly when b pivots deep up the rail!",
+              "mirrorRole": "Active Mid D (Dc on c): Fight underneath c's horizontal slash right and turn hips quickly when c pivots deep up the rail!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    146,
+                    362
+                  ],
+                  [
+                    76,
+                    384
+                  ],
+                  [
+                    68,
+                    280
+                  ]
+                ],
+                "startAt": 0.18,
+                "endAt": 0.96,
+                "endFacing": 72
+              }
             },
             {
               "id": "dc",
@@ -4556,14 +4596,122 @@
               "role": "Weakside Deep Help (Dd): Drop off Cutter d into deep-middle help to protect against any huck from the left side.",
               "mirrorRole": "Weakside Deep Help (Da): Drop off Cutter a into deep-middle help to protect against any huck from the right side."
             }
+          ],
+          "playerOverrides": {
+            "a": {
+              "x": 62,
+              "y": 336,
+              "role": "Active Left Cutter (a — Iron Pair w/ b): Drive sharply vertical deep up the left rail first, then plant hard and cut back under toward left-center.",
+              "mirrorRole": "Active Right Cutter (d — Iron Pair w/ c): Drive sharply vertical deep up the right rail first, then plant hard and cut back under toward right-center."
+            },
+            "b": {
+              "x": 164,
+              "y": 336,
+              "role": "Active Inner Cutter (b — Iron Pair w/ a): Slash horizontally left into the rail space a just vacated, then plant and burst deep up the left sideline!",
+              "mirrorRole": "Active Inner Cutter (c — Iron Pair w/ d): Slash horizontally right into the rail space d just vacated, then plant and burst deep up the right sideline!"
+            },
+            "c": {
+              "x": 272,
+              "y": 336,
+              "role": "Off-Side Cutter (c): Hold disciplined spacing on the weak side to pin Dc away from a & b's active Iron cuts.",
+              "mirrorRole": "Off-Side Cutter (b): Hold disciplined spacing on the weak side to pin Db away from d & c's active Iron cuts."
+            },
+            "d": {
+              "x": 374,
+              "y": 336,
+              "role": "Weakside Rail (d): Hold wide right to stretch deep help Dd away from the active left-side Iron lane.",
+              "mirrorRole": "Weakside Rail (a): Hold wide left to stretch deep help Da away from the active right-side Iron lane."
+            },
+            "1": {
+              "x": 96,
+              "y": 608,
+              "role": "Active Thrower (1): Catch the swing and immediately work the Iron diamond with Cutters a & b right in front of you!",
+              "mirrorRole": "Active Thrower (3): Catch the swing and immediately work the Iron diamond with Cutters d & c right in front of you!"
+            }
+          },
+          "routeOverrides": {
+            "a": {
+              "color": "magenta",
+              "curve": "polyline",
+              "points": [
+                [
+                  62,
+                  336
+                ],
+                [
+                  76,
+                  188
+                ],
+                [
+                  168,
+                  326
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.72
+            },
+            "b": {
+              "color": "gold",
+              "curve": "polyline",
+              "points": [
+                [
+                  164,
+                  336
+                ],
+                [
+                  56,
+                  400
+                ],
+                [
+                  46,
+                  268
+                ]
+              ],
+              "startAt": 0.14,
+              "endAt": 0.92
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-l",
+              "label": "Setup (on 1)",
+              "mirrorLabel": "Setup (on 3)",
+              "t": 0,
+              "note": "Disc swung to Handler 1—Cutters a & b right in front of 1 become the active Iron pair while c & d hold right width.",
+              "mirrorNote": "Disc swung to Handler 3—Cutters d & c right in front of 3 become the active Iron pair while b & a hold left width."
+            },
+            {
+              "id": "ab-init",
+              "label": "1. a Deep + b Across",
+              "mirrorLabel": "1. d Deep + c Across",
+              "t": 0.42,
+              "note": "Cutter a explodes vertically deep up the left rail while Cutter b slashes horizontally left across into a's vacated space.",
+              "mirrorNote": "Cutter d explodes vertically deep up the right rail while Cutter c slashes horizontally right across into d's vacated space."
+            },
+            {
+              "id": "ab-mid",
+              "label": "2. a Under + b Plants",
+              "mirrorLabel": "2. d Under + c Plants",
+              "t": 0.72,
+              "note": "Cutter a snaps back under toward left-center while Cutter b plants on the left rail ready to pivot deep.",
+              "mirrorNote": "Cutter d snaps back under toward right-center while Cutter c plants on the right rail ready to pivot deep."
+            },
+            {
+              "id": "b-deep",
+              "label": "3. b Turns Deep",
+              "mirrorLabel": "3. c Turns Deep",
+              "t": 1.0,
+              "note": "Cutter b accelerates straight deep up the left rail as a crisp continuation counter off the left-side Iron.",
+              "mirrorNote": "Cutter c accelerates straight deep up the right rail as a crisp continuation counter off the right-side Iron."
+            }
           ]
         },
         {
           "id": "swing-right",
           "label": "Swing → 3 (Right)",
           "mirrorLabel": "Swing → 1 (Left)",
-          "note": "Swing to the trap sideline (3): D3 clamps a tight Force-Flick sideline trap, D2 pressures the dump-back, D1 sags into the break lane, and weakside Da drops into deep help!",
-          "mirrorNote": "Swing to the trap sideline (1): D1 clamps a tight Force-Backhand sideline trap, D2 pressures the dump-back, D3 sags into the break lane, and weakside Dd drops into deep help!",
+          "note": "Swing right to Handler 3: Cutters c & d (right in front of 3) become the active Iron pair while a & b hold left width! Press Play to animate c & d.",
+          "mirrorNote": "Swing left to Handler 1: Cutters b & a (right in front of 1) become the active Iron pair while d & c hold right width! Press Play to animate b & a.",
           "discHolderId": "3",
           "discSide": "top",
           "discThrow": null,
@@ -4614,8 +4762,28 @@
               "y": 370,
               "facing": 112,
               "length": 34,
-              "role": "Trap Rail D (Dd on d): Front tightly on the right rail to deny the upline continuation along the trap sideline.",
-              "mirrorRole": "Trap Rail D (Da on a): Front tightly on the left rail to deny the upline continuation along the trap sideline."
+              "role": "Active Rail D (Dd on d): Fight underneath d's horizontal slash left and turn hips quickly when d pivots deep up right-center!",
+              "mirrorRole": "Active Rail D (Da on a): Fight underneath a's horizontal slash right and turn hips quickly when a pivots deep up left-center!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    360,
+                    370
+                  ],
+                  [
+                    282,
+                    384
+                  ],
+                  [
+                    268,
+                    280
+                  ]
+                ],
+                "startAt": 0.18,
+                "endAt": 0.96,
+                "endFacing": 74
+              }
             },
             {
               "id": "dc",
@@ -4625,8 +4793,28 @@
               "y": 364,
               "facing": 108,
               "length": 34,
-              "role": "Right-Lane Shift (Dc on c): Pinch into the tight force-side under lane, trusting D3's sideline trap mark.",
-              "mirrorRole": "Left-Lane Shift (Db on b): Pinch into the tight force-side under lane, trusting D1's sideline trap mark."
+              "role": "Active Mid D (Dc on c): Respect c's vertical deep burst, then drop hips fast to contest c's cutback under toward the right rail!",
+              "mirrorRole": "Active Mid D (Db on b): Respect b's vertical deep burst, then drop hips fast to contest b's cutback under toward the left rail!",
+              "track": {
+                "curve": "polyline",
+                "points": [
+                  [
+                    290,
+                    364
+                  ],
+                  [
+                    308,
+                    200
+                  ],
+                  [
+                    362,
+                    314
+                  ]
+                ],
+                "startAt": 0.08,
+                "endAt": 0.76,
+                "endFacing": 112
+              }
             },
             {
               "id": "db",
@@ -4654,6 +4842,114 @@
               ],
               "role": "Weakside Deep Help (Da): Drop off weakside Cutter a into deep help over the top while trapping on the right rail.",
               "mirrorRole": "Weakside Deep Help (Dd): Drop off weakside Cutter d into deep help over the top while trapping on the left rail."
+            }
+          ],
+          "playerOverrides": {
+            "a": {
+              "x": 62,
+              "y": 336,
+              "role": "Weakside Rail (a): Hold wide left to keep deep help Da stretched away from c & d's active right-side Iron.",
+              "mirrorRole": "Weakside Rail (d): Hold wide right to keep deep help Dd stretched away from b & a's active left-side Iron."
+            },
+            "b": {
+              "x": 164,
+              "y": 336,
+              "role": "Off-Side Cutter (b): Hold disciplined spacing on the left-center so Db cannot poach into c & d's Iron lane.",
+              "mirrorRole": "Off-Side Cutter (c): Hold disciplined spacing on the right-center so Dc cannot poach into b & a's Iron lane."
+            },
+            "c": {
+              "x": 272,
+              "y": 336,
+              "role": "Active Inner Cutter (c — Iron Pair w/ d): Drive sharply vertical deep first right in front of Handler 3, then plant hard and cut back under toward the right rail.",
+              "mirrorRole": "Active Inner Cutter (b — Iron Pair w/ a): Drive sharply vertical deep first right in front of Handler 1, then plant hard and cut back under toward the left rail."
+            },
+            "d": {
+              "x": 374,
+              "y": 336,
+              "role": "Active Rail Cutter (d — Iron Pair w/ c): Slash horizontally left across into the lane c just vacated, then plant and burst deep up right-center!",
+              "mirrorRole": "Active Rail Cutter (a — Iron Pair w/ b): Slash horizontally right across into the lane b just vacated, then plant and burst deep up left-center!"
+            },
+            "3": {
+              "x": 332,
+              "y": 664,
+              "role": "Active Thrower (3): Catch the swing on the right sideline and immediately work the Iron diamond with Cutters c & d right in front of you!",
+              "mirrorRole": "Active Thrower (1): Catch the swing on the left sideline and immediately work the Iron diamond with Cutters b & a right in front of you!"
+            }
+          },
+          "routeOverrides": {
+            "c": {
+              "color": "magenta",
+              "curve": "polyline",
+              "points": [
+                [
+                  272,
+                  336
+                ],
+                [
+                  292,
+                  188
+                ],
+                [
+                  380,
+                  326
+                ]
+              ],
+              "startAt": 0.04,
+              "endAt": 0.72
+            },
+            "d": {
+              "color": "gold",
+              "curve": "polyline",
+              "points": [
+                [
+                  374,
+                  336
+                ],
+                [
+                  262,
+                  400
+                ],
+                [
+                  246,
+                  268
+                ]
+              ],
+              "startAt": 0.14,
+              "endAt": 0.92
+            }
+          },
+          "beats": [
+            {
+              "id": "setup-r",
+              "label": "Setup (on 3)",
+              "mirrorLabel": "Setup (on 1)",
+              "t": 0,
+              "note": "Disc swung to Handler 3—Cutters c & d right in front of 3 become the active Iron pair while a & b hold left width.",
+              "mirrorNote": "Disc swung to Handler 1—Cutters b & a right in front of 1 become the active Iron pair while d & c hold right width."
+            },
+            {
+              "id": "cd-init",
+              "label": "1. c Deep + d Across",
+              "mirrorLabel": "1. b Deep + a Across",
+              "t": 0.42,
+              "note": "Cutter c explodes vertically deep first while Cutter d slashes horizontally left across into c's vacated space.",
+              "mirrorNote": "Cutter b explodes vertically deep first while Cutter a slashes horizontally right across into b's vacated space."
+            },
+            {
+              "id": "cd-mid",
+              "label": "2. c Under + d Plants",
+              "mirrorLabel": "2. b Under + a Plants",
+              "t": 0.72,
+              "note": "Cutter c snaps back under toward the right rail while Cutter d reaches the middle-right pocket and plants.",
+              "mirrorNote": "Cutter b snaps back under toward the left rail while Cutter a reaches the middle-left pocket and plants."
+            },
+            {
+              "id": "d-deep",
+              "label": "3. d Turns Deep",
+              "mirrorLabel": "3. a Turns Deep",
+              "t": 1.0,
+              "note": "Cutter d pivots hard and bursts straight deep up right-center as a continuation counter off the right-side Iron.",
+              "mirrorNote": "Cutter a pivots hard and bursts straight deep up left-center as a continuation counter off the left-side Iron."
             }
           ]
         }
