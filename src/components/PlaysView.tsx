@@ -667,7 +667,7 @@ export function PlaysView({
         </div>
 
         {/* Situation Pills (non-empty only) */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {(['All', ...availableSituations] as const).map((sit) => {
             const active = situation === sit;
             return (
@@ -683,7 +683,7 @@ export function PlaysView({
                     }
                   }
                 }}
-                className={`shrink-0 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 min-h-[32px] sm:min-h-[34px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-[var(--accent)] text-white shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -696,7 +696,7 @@ export function PlaysView({
         </div>
 
         {/* Stack / Style Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
             Stack:
           </span>
@@ -712,7 +712,7 @@ export function PlaysView({
                     setSituation('All');
                   }
                 }}
-                className={`shrink-0 px-3 py-1 min-h-[34px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 min-h-[32px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-teal-600 text-white shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -726,7 +726,7 @@ export function PlaysView({
 
         {/* Focus Pills + Count */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
               Focus:
             </span>
@@ -742,7 +742,7 @@ export function PlaysView({
                       setSituation('All');
                     }
                   }}
-                  className={`shrink-0 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                     active
                       ? 'border-[var(--accent)] bg-orange-500/10 text-[var(--accent)]'
                       : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'
