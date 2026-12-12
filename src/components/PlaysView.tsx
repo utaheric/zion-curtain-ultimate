@@ -577,9 +577,16 @@ export function PlaysView({
                             </button>
                             <button
                               type="button"
-                              onClick={() =>
-                                setDiagramViewMode((prev) => ({ ...prev, [play.id]: 'static' }))
-                              }
+                              onClick={() => {
+                                setFailedImages((prev) => {
+                                  const next = new Set(prev);
+                                  for (const k of prev) {
+                                    if (k.startsWith(`${play.id}:`)) next.delete(k);
+                                  }
+                                  return next;
+                                });
+                                setDiagramViewMode((prev) => ({ ...prev, [play.id]: 'static' }));
+                              }}
                               className={`flex-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                                 diagramViewMode[play.id] === 'static'
                                   ? 'bg-slate-900 dark:bg-[var(--accent)] text-white shadow-xs'
