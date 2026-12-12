@@ -101,7 +101,6 @@ export function PlaysView({
     return new Set(activePlayId ? [activePlayId] : plays[0]?.id ? [plays[0].id] : []);
   });
   const [activeDiagramIdx, setActiveDiagramIdx] = useState<Record<string, number>>({});
-  const [diagramViewMode, setDiagramViewMode] = useState<Record<string, 'interactive' | 'static'>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
 
@@ -559,46 +558,7 @@ export function PlaysView({
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                       {/* Chalkboard Diagram Viewer + Film Clips */}
                       <div className="lg:col-span-5 space-y-3">
-                        {play.interactive && showChalkDiagram && (
-                          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 w-full">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setDiagramViewMode((prev) => ({ ...prev, [play.id]: 'interactive' }))
-                              }
-                              className={`flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                                (diagramViewMode[play.id] ?? 'interactive') === 'interactive'
-                                  ? 'bg-slate-900 dark:bg-[var(--accent)] text-white shadow-xs'
-                                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                              }`}
-                            >
-                              <Sparkles className="w-3.5 h-3.5" />
-                              Interactive Chalkboard
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setFailedImages((prev) => {
-                                  const next = new Set(prev);
-                                  for (const k of prev) {
-                                    if (k.startsWith(`${play.id}:`)) next.delete(k);
-                                  }
-                                  return next;
-                                });
-                                setDiagramViewMode((prev) => ({ ...prev, [play.id]: 'static' }));
-                              }}
-                              className={`flex-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                                diagramViewMode[play.id] === 'static'
-                                  ? 'bg-slate-900 dark:bg-[var(--accent)] text-white shadow-xs'
-                                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                              }`}
-                            >
-                              Static PNGs ({playDiagrams.length})
-                            </button>
-                          </div>
-                        )}
-
-                        {play.interactive && (diagramViewMode[play.id] ?? 'interactive') === 'interactive' ? (
+                        {play.interactive ? (
                           <InteractiveChalkboard
                             playId={play.id}
                             playName={play.name}

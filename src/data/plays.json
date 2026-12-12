@@ -30,17 +30,6 @@
       "continuation-cut",
       "aggressive-uplines"
     ],
-    "diagramUrl": "diagrams/rope-a-dope-1.png",
-    "diagrams": [
-      {
-        "label": "Base Action",
-        "url": "diagrams/rope-a-dope-1.png"
-      },
-      {
-        "label": "Give & Go Variation",
-        "url": "diagrams/rope-a-dope-2.png"
-      }
-    ],
     "videoUrl": "https://youtu.be/dSwHp9ozCBk?t=2371",
     "filmExamples": [
       {
@@ -605,17 +594,6 @@
       "clear",
       "continuation-cut"
     ],
-    "diagramUrl": "diagrams/epsilon-1.png",
-    "diagrams": [
-      {
-        "label": "Wizards Quest Base",
-        "url": "diagrams/epsilon-1.png"
-      },
-      {
-        "label": "Broken Wizards Quest",
-        "url": "diagrams/epsilon-2.png"
-      }
-    ],
     "videoUrl": "https://www.youtube.com/watch?v=ho2QN2Kd3Nc&t=951s",
     "filmExamples": [
       {
@@ -1166,13 +1144,6 @@
       "slash-cut",
       "with-me",
       "continuation-cut"
-    ],
-    "diagramUrl": "diagrams/32-twist-1.png",
-    "diagrams": [
-      {
-        "label": "32 Twist Action",
-        "url": "diagrams/32-twist-1.png"
-      }
     ],
     "videoUrl": "https://youtu.be/UOq79c85FuU?t=1209",
     "filmExamples": [
@@ -1740,13 +1711,6 @@
       "over-the-top",
       "last-back",
       "clear"
-    ],
-    "diagramUrl": "diagrams/32-fill-1.png",
-    "diagrams": [
-      {
-        "label": "32 Fill Action",
-        "url": "diagrams/32-fill-1.png"
-      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=1013s",
     "filmExamples": [
@@ -2386,13 +2350,6 @@
       "over-the-top",
       "last-back",
       "shown-space"
-    ],
-    "diagramUrl": "diagrams/32-flood-1.png",
-    "diagrams": [
-      {
-        "label": "Sidestack Flood",
-        "url": "diagrams/32-flood-1.png"
-      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=SQXx2fxQQx8&t=5764s",
     "filmExamples": [
@@ -3055,17 +3012,6 @@
       "poach",
       "clear"
     ],
-    "diagramUrl": "diagrams/reverse-flood-1.png",
-    "diagrams": [
-      {
-        "label": "Reverse Flood Base",
-        "url": "diagrams/reverse-flood-1.png"
-      },
-      {
-        "label": "Button Hook Variation",
-        "url": "diagrams/reverse-flood-2.png"
-      }
-    ],
     "videoUrl": "https://youtu.be/YArKGIFYbI4?t=798",
     "filmExamples": [
       {
@@ -3656,13 +3602,6 @@
       "option-cut",
       "poach",
       "continuation-cut"
-    ],
-    "diagramUrl": "diagrams/23-split-ace-1.png",
-    "diagrams": [
-      {
-        "label": "23 Split Ace + Wave",
-        "url": "diagrams/23-split-ace-1.png"
-      }
     ],
     "videoUrl": "https://youtu.be/hA9UvP5Natc?t=435",
     "filmExamples": [
@@ -4256,13 +4195,6 @@
       "slash-cut",
       "butterfly-cut",
       "continuation-cut"
-    ],
-    "diagramUrl": "diagrams/diamond-tornado-1.png",
-    "diagrams": [
-      {
-        "label": "Iron (Diamond) Action",
-        "url": "diagrams/diamond-tornado-1.png"
-      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=YArKGIFYbI4&t=1137s",
     "filmExamples": [
@@ -5086,21 +5018,6 @@
       "aggressive-uplines",
       "last-back"
     ],
-    "diagramUrl": "diagrams/fury-1.png",
-    "diagrams": [
-      {
-        "label": "Buddy Base",
-        "url": "diagrams/fury-1.png"
-      },
-      {
-        "label": "Rail Deep Counter",
-        "url": "diagrams/fury-2.png"
-      },
-      {
-        "label": "Handler Deep Bait",
-        "url": "diagrams/fury-3.png"
-      }
-    ],
     "videoUrl": "https://www.youtube.com/watch?v=-G7ptQu4tak&t=304s",
     "filmExamples": [
       {
@@ -5673,21 +5590,6 @@
       "option-cut",
       "sweep-cut",
       "last-back"
-    ],
-    "diagramUrl": "diagrams/horizontal-sweep-1.png",
-    "diagrams": [
-      {
-        "label": "Millsap Base",
-        "url": "diagrams/horizontal-sweep-1.png"
-      },
-      {
-        "label": "Reverse Sweep",
-        "url": "diagrams/horizontal-sweep-2.png"
-      },
-      {
-        "label": "Option Cut Read",
-        "url": "diagrams/horizontal-sweep-3.png"
-      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=b34gto0fEGY&t=3742s",
     "filmExamples": [
@@ -6771,17 +6673,6 @@
       "clear",
       "continuation-cut"
     ],
-    "diagramUrl": "diagrams/boston-1.png",
-    "diagrams": [
-      {
-        "label": "Boston Base",
-        "url": "diagrams/boston-1.png"
-      },
-      {
-        "label": "Coston (Flipped)",
-        "url": "diagrams/boston-2.png"
-      }
-    ],
     "videoUrl": "https://www.youtube.com/watch?v=8uw_eDeOQlE&t=5065s",
     "filmExamples": [
       {
@@ -7507,13 +7398,6 @@
       "slash-cut",
       "continuation-cut"
     ],
-    "diagramUrl": "diagrams/jet-sweep-1.png",
-    "diagrams": [
-      {
-        "label": "Jet Sweep Base",
-        "url": "diagrams/jet-sweep-1.png"
-      }
-    ],
     "videoUrl": "",
     "interactive": {
       "mode": "offense",
@@ -8216,13 +8100,6 @@
       "slash-cut",
       "continuation-cut"
     ],
-    "diagramUrl": "diagrams/moses-1.png",
-    "diagrams": [
-      {
-        "label": "Moses Base",
-        "url": "diagrams/moses-1.png"
-      }
-    ],
     "videoUrl": "",
     "interactive": {
       "mode": "offense",
@@ -8819,21 +8696,6 @@
       "butterfly-cut",
       "power-cuts"
     ],
-    "diagramUrl": "diagrams/zipper-1.png",
-    "diagrams": [
-      {
-        "label": "Classic Zipper",
-        "url": "diagrams/zipper-1.png"
-      },
-      {
-        "label": "Full Zipper",
-        "url": "diagrams/zipper-2.png"
-      },
-      {
-        "label": "Butterfly Zipper",
-        "url": "diagrams/zipper-3.png"
-      }
-    ],
     "videoUrl": "https://www.youtube.com/watch?v=MQmasxKwQCg&t=5623s",
     "filmExamples": [
       {
@@ -9416,13 +9278,6 @@
       "continuation-cut",
       "clear"
     ],
-    "diagramUrl": "diagrams/pioneer-1.png",
-    "diagrams": [
-      {
-        "label": "Pioneer Base",
-        "url": "diagrams/pioneer-1.png"
-      }
-    ],
     "videoUrl": "",
     "interactive": {
       "mode": "offense",
@@ -9916,25 +9771,6 @@
       "dump",
       "aggressive-uplines",
       "endzone-concept"
-    ],
-    "diagramUrl": "diagrams/dominator-1.png",
-    "diagrams": [
-      {
-        "label": "Triangle Setup",
-        "url": "diagrams/dominator-1.png"
-      },
-      {
-        "label": "TOS GOS Motion",
-        "url": "diagrams/dominator-2.png"
-      },
-      {
-        "label": "TAD BAD Reset",
-        "url": "diagrams/dominator-3.png"
-      },
-      {
-        "label": "Endzone Finish",
-        "url": "diagrams/dominator-4.png"
-      }
     ],
     "videoUrl": "https://www.youtube.com/watch?v=gBZfep7aSMk&t=2784s",
     "filmExamples": [
@@ -10591,13 +10427,6 @@
       "fire",
       "press-defense"
     ],
-    "diagramUrl": "diagrams/def-sag-1.png",
-    "diagrams": [
-      {
-        "label": "Defensive SAG Setup",
-        "url": "diagrams/def-sag-1.png"
-      }
-    ],
     "videoUrl": "",
     "interactive": {
       "mode": "defense",
@@ -11012,17 +10841,6 @@
       "trap-mark",
       "fire",
       "up-call"
-    ],
-    "diagramUrl": "diagrams/def-diamond-zone-1.png",
-    "diagrams": [
-      {
-        "label": "Center Field Diamond",
-        "url": "diagrams/def-diamond-zone-1.png"
-      },
-      {
-        "label": "Sideline Swing Shift",
-        "url": "diagrams/def-diamond-zone-2.png"
-      }
     ],
     "videoUrl": "",
     "interactive": {
@@ -11500,25 +11318,6 @@
       "over-the-top",
       "force-middle",
       "zone"
-    ],
-    "diagramUrl": "diagrams/def-241-cup-1.png",
-    "diagrams": [
-      {
-        "label": "Base 2-4-1 Cup",
-        "url": "diagrams/def-241-cup-1.png"
-      },
-      {
-        "label": "Loose Cup Wrinkle",
-        "url": "diagrams/def-241-loose-cup-2.png"
-      },
-      {
-        "label": "2-4-1 Stacked Zone",
-        "url": "diagrams/def-241-zone-3.png"
-      },
-      {
-        "label": "2-3-2 Zone Shift",
-        "url": "diagrams/def-241-232-4.png"
-      }
     ],
     "videoUrl": "",
     "interactive": {
@@ -12138,13 +11937,6 @@
       "front-pocket",
       "over-the-top"
     ],
-    "diagramUrl": "diagrams/def-241-bullet-1.png",
-    "diagrams": [
-      {
-        "label": "2-4-1 Bullet (No Mark)",
-        "url": "diagrams/def-241-bullet-1.png"
-      }
-    ],
     "videoUrl": "https://ultiworld.com/2015/01/30/no-mark-zones-double-handler-coverage-unconventional-styles-2014-japan-open-final/",
     "filmExamples": [
       {
@@ -12657,25 +12449,6 @@
       "front-pocket",
       "back-pocket",
       "split-stack"
-    ],
-    "diagramUrl": "diagrams/def-bracket-inside-1.png",
-    "diagrams": [
-      {
-        "label": "Inside Ho Bracket",
-        "url": "diagrams/def-bracket-inside-1.png"
-      },
-      {
-        "label": "Outside Ho Bracket",
-        "url": "diagrams/def-bracket-outside-2.png"
-      },
-      {
-        "label": "Vert Stack Bracket",
-        "url": "diagrams/def-bracket-vert-3.png"
-      },
-      {
-        "label": "3:2 Split Bracket",
-        "url": "diagrams/def-bracket-32-4.png"
-      }
     ],
     "videoUrl": "",
     "interactive": {
