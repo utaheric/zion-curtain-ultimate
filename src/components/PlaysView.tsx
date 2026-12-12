@@ -40,6 +40,35 @@ const LEVEL_BADGE_CLASSES: Record<SkillLevel, string> = {
   Advanced: 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300',
 };
 
+type StackFilter = 'All' | 'Vertical Stack' | '3-2 / Split' | 'Horizontal';
+
+const STACK_FILTERS: { id: StackFilter; label: string }[] = [
+  { id: 'All', label: 'All Stacks' },
+  { id: 'Vertical Stack', label: 'Vertical Stack' },
+  { id: '3-2 / Split', label: '3-2 / Split' },
+  { id: 'Horizontal', label: 'Horizontal' },
+];
+
+function matchesStackFilter(play: SetPlay, stack: StackFilter): boolean {
+  if (stack === 'All') return true;
+  if (play.situation === 'Defense') return false;
+  const f = play.formation.toLowerCase();
+  if (stack === 'Vertical Stack') return f.includes('vert');
+  if (stack === '3-2 / Split') {
+    return (
+      f.includes('split') ||
+      f.includes('side stack') ||
+      f.includes('3-2') ||
+      f.includes('32') ||
+      f.includes('23')
+    );
+  }
+  if (stack === 'Horizontal') {
+    return f.includes('ho stack') || f.includes('horizontal');
+  }
+  return true;
+}
+
 function resolveDiagramSrc(diagramUrl: string): string {
   if (/^https?:\/\//i.test(diagramUrl)) return diagramUrl;
   return `./${diagramUrl.replace(/^\.?\//, '')}`;
@@ -64,6 +93,7 @@ export function PlaysView({
 }: PlaysViewProps) {
   const [search, setSearch] = useState('');
   const [situation, setSituation] = useState<'All' | PlaySituation>('All');
+  const [stack, setStack] = useState<StackFilter>('All');
   const [level, setLevel] = useState<'All' | SkillLevel>('All');
   const [showPhilosophy, setShowPhilosophy] = useState(false);
   const [philosophyTab, setPhilosophyTab] = useState<'offense' | 'defense'>('offense');
@@ -88,6 +118,7 @@ export function PlaysView({
 
     setSearch('');
     setSituation('All');
+    setStack('All');
     setLevel('All');
     if (target.situation === 'Defense') {
       setPhilosophyTab('defense');
@@ -119,6 +150,7 @@ export function PlaysView({
     const q = search.trim().toLowerCase();
     return plays.filter((p) => {
       if (situation !== 'All' && p.situation !== situation) return false;
+      if (!matchesStackFilter(p, stack)) return false;
       if (level !== 'All' && p.level !== level) return false;
       if (!q) return true;
       return (
@@ -129,7 +161,7 @@ export function PlaysView({
         p.steps.some((s) => s.toLowerCase().includes(q))
       );
     });
-  }, [plays, search, situation, level]);
+  }, [plays, search, situation, stack, level]);
 
   const toggleExpand = (id: string) => {
     setExpandedIds((prev) => {
@@ -154,7 +186,8 @@ export function PlaysView({
     }
   };
 
-  const hasActiveFilters = search.trim() !== '' || situation !== 'All' || level !== 'All';
+  const hasActiveFilters =
+    search.trim() !== '' || situation !== 'All' || stack !== 'All' || level !== 'All';
 
   return (
     <section aria-label="Set Plays" className="space-y-4">
@@ -305,7 +338,12 @@ export function PlaysView({
               <button
                 key={sit}
                 type="button"
-                onClick={() => setSituation(sit)}
+                onClick={() => {
+                  setSituation(sit);
+                  if (sit === 'Defense') {
+                    setStack('All');
+                  }
+                }}
                 className={`shrink-0 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-[var(--accent)] text-white shadow-xs'
@@ -313,6 +351,35 @@ export function PlaysView({
                 }`}
               >
                 {sit}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Stack / Style Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
+            Stack:
+          </span>
+          {STACK_FILTERS.map((st) => {
+            const active = stack === st.id;
+            return (
+              <button
+                key={st.id}
+                type="button"
+                onClick={() => {
+                  setStack(st.id);
+                  if (st.id !== 'All' && situation === 'Defense') {
+                    setSituation('All');
+                  }
+                }}
+                className={`shrink-0 px-3 py-1 min-h-[34px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-teal-600 text-white shadow-xs'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                {st.label}
               </button>
             );
           })}
@@ -351,6 +418,7 @@ export function PlaysView({
                 onClick={() => {
                   setSearch('');
                   setSituation('All');
+                  setStack('All');
                   setLevel('All');
                 }}
                 className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold hover:underline cursor-pointer"
@@ -374,6 +442,7 @@ export function PlaysView({
             onClick={() => {
               setSearch('');
               setSituation('All');
+              setStack('All');
               setLevel('All');
             }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold cursor-pointer"
