@@ -16,12 +16,10 @@ import {
 } from 'lucide-react';
 import {
   PLAY_SITUATIONS,
-  SKILL_LEVELS,
   type GlossaryTerm,
   type PlayDiagram,
   type PlaySituation,
   type SetPlay,
-  type SkillLevel,
 } from '../types';
 import { FieldPlaceholder } from './FieldPlaceholder';
 import { InteractiveChalkboard } from './InteractiveChalkboard';
@@ -34,11 +32,55 @@ interface PlaysViewProps {
   onSelectTerm: (termId: string) => void;
 }
 
-const LEVEL_BADGE_CLASSES: Record<SkillLevel, string> = {
-  Beginner: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
-  Intermediate: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300',
-  Advanced: 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300',
-};
+type PlayFocusFilter = 'All' | 'Deep Shot' | 'Under / Iso' | 'Has Counters' | 'Game Film';
+
+const FOCUS_FILTERS: { id: PlayFocusFilter; label: string }[] = [
+  { id: 'All', label: 'All Focuses' },
+  { id: 'Deep Shot', label: 'Deep Shot' },
+  { id: 'Under / Iso', label: 'Under / Iso' },
+  { id: 'Has Counters', label: 'Has Counters' },
+  { id: 'Game Film', label: 'Game Film' },
+];
+
+const DEEP_SHOT_PLAY_IDS = new Set([
+  'rope-a-dope',
+  'wizards-quest',
+  '32-twist',
+  'reverse-flood',
+  'zipper',
+  'jet-sweep',
+]);
+
+const UNDER_ISO_PLAY_IDS = new Set([
+  '32-fill',
+  '32-flood',
+  '23-split-ace',
+  'iron-diamond',
+  'buddy',
+  'millsap',
+  'boston',
+  'moses',
+  'pioneer',
+  'dominator',
+]);
+
+function matchesFocusFilter(play: SetPlay, focus: PlayFocusFilter): boolean {
+  if (focus === 'All') return true;
+  if (focus === 'Has Counters') {
+    return Boolean(play.interactive?.counters && play.interactive.counters.length > 0);
+  }
+  if (focus === 'Game Film') {
+    return Boolean((play.filmExamples && play.filmExamples.length > 0) || play.videoUrl);
+  }
+  if (play.situation === 'Defense') return false;
+  if (focus === 'Deep Shot') {
+    return DEEP_SHOT_PLAY_IDS.has(play.id);
+  }
+  if (focus === 'Under / Iso') {
+    return UNDER_ISO_PLAY_IDS.has(play.id) || !DEEP_SHOT_PLAY_IDS.has(play.id);
+  }
+  return true;
+}
 
 type StackFilter = 'All' | 'Vertical Stack' | '3-2 / Split' | 'Horizontal';
 
@@ -94,7 +136,7 @@ export function PlaysView({
   const [search, setSearch] = useState('');
   const [situation, setSituation] = useState<'All' | PlaySituation>('All');
   const [stack, setStack] = useState<StackFilter>('All');
-  const [level, setLevel] = useState<'All' | SkillLevel>('All');
+  const [focus, setFocus] = useState<PlayFocusFilter>('All');
   const [showPhilosophy, setShowPhilosophy] = useState(false);
   const [philosophyTab, setPhilosophyTab] = useState<'offense' | 'defense'>('offense');
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => {
@@ -118,7 +160,7 @@ export function PlaysView({
     setSearch('');
     setSituation('All');
     setStack('All');
-    setLevel('All');
+    setFocus('All');
     if (target.situation === 'Defense') {
       setPhilosophyTab('defense');
     }
@@ -150,7 +192,7 @@ export function PlaysView({
     return plays.filter((p) => {
       if (situation !== 'All' && p.situation !== situation) return false;
       if (!matchesStackFilter(p, stack)) return false;
-      if (level !== 'All' && p.level !== level) return false;
+      if (!matchesFocusFilter(p, focus)) return false;
       if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
@@ -160,7 +202,7 @@ export function PlaysView({
         p.steps.some((s) => s.toLowerCase().includes(q))
       );
     });
-  }, [plays, search, situation, stack, level]);
+  }, [plays, search, situation, stack, focus]);
 
   const toggleExpand = (id: string) => {
     setExpandedIds((prev) => {
@@ -186,7 +228,7 @@ export function PlaysView({
   };
 
   const hasActiveFilters =
-    search.trim() !== '' || situation !== 'All' || stack !== 'All' || level !== 'All';
+    search.trim() !== '' || situation !== 'All' || stack !== 'All' || focus !== 'All';
 
   return (
     <section aria-label="Set Plays" className="space-y-4">
@@ -341,6 +383,9 @@ export function PlaysView({
                   setSituation(sit);
                   if (sit === 'Defense') {
                     setStack('All');
+                    if (focus === 'Deep Shot' || focus === 'Under / Iso') {
+                      setFocus('All');
+                    }
                   }
                 }}
                 className={`shrink-0 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
@@ -384,23 +429,31 @@ export function PlaysView({
           })}
         </div>
 
-        {/* Level Pills + Count */}
+        {/* Focus Pills + Count */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {(['All', ...SKILL_LEVELS] as const).map((lvl) => {
-              const active = level === lvl;
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
+              Focus:
+            </span>
+            {FOCUS_FILTERS.map((f) => {
+              const active = focus === f.id;
               return (
                 <button
-                  key={lvl}
+                  key={f.id}
                   type="button"
-                  onClick={() => setLevel(lvl)}
-                  className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                  onClick={() => {
+                    setFocus(f.id);
+                    if ((f.id === 'Deep Shot' || f.id === 'Under / Iso') && situation === 'Defense') {
+                      setSituation('All');
+                    }
+                  }}
+                  className={`shrink-0 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                     active
                       ? 'border-[var(--accent)] bg-orange-500/10 text-[var(--accent)]'
                       : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'
                   }`}
                 >
-                  {lvl === 'All' ? 'All Levels' : lvl}
+                  {f.label}
                 </button>
               );
             })}
@@ -418,7 +471,7 @@ export function PlaysView({
                   setSearch('');
                   setSituation('All');
                   setStack('All');
-                  setLevel('All');
+                  setFocus('All');
                 }}
                 className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold hover:underline cursor-pointer"
               >
@@ -442,7 +495,7 @@ export function PlaysView({
               setSearch('');
               setSituation('All');
               setStack('All');
-              setLevel('All');
+              setFocus('All');
             }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold cursor-pointer"
           >
@@ -494,17 +547,16 @@ export function PlaysView({
                         <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                           {play.formation}
                         </span>
-                        <span
-                          className={`px-2 py-0.5 rounded-md text-[11px] font-semibold ${
-                            LEVEL_BADGE_CLASSES[play.level]
-                          }`}
-                        >
-                          {play.level}
-                        </span>
                         {play.interactive && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">
                             <Sparkles className="w-3 h-3" />
                             Interactive
+                          </span>
+                        )}
+                        {play.interactive?.counters && play.interactive.counters.length > 0 && (
+                          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                            {play.interactive.counters.length}{' '}
+                            {play.interactive.counters.length === 1 ? 'Counter' : 'Counters'}
                           </span>
                         )}
                         {playDiagrams.length > 0 && !play.interactive && (

@@ -10,10 +10,8 @@ import {
 } from 'lucide-react';
 import {
   GLOSSARY_CATEGORIES,
-  SKILL_LEVELS,
   type GlossaryCategory,
   type GlossaryTerm,
-  type SkillLevel,
 } from '../types';
 
 interface GlossaryViewProps {
@@ -24,12 +22,6 @@ interface GlossaryViewProps {
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
-const LEVEL_BADGE_CLASSES: Record<SkillLevel, string> = {
-  Beginner: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
-  Intermediate: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300',
-  Advanced: 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300',
-};
-
 function getInitialLetter(termName: string): string {
   const ch = termName.trim().charAt(0).toUpperCase();
   return /[A-Z]/.test(ch) ? ch : '#';
@@ -38,7 +30,6 @@ function getInitialLetter(termName: string): string {
 export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryViewProps) {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<'All' | GlossaryCategory>('All');
-  const [level, setLevel] = useState<'All' | SkillLevel>('All');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const termMap = useMemo(() => {
@@ -61,12 +52,10 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
       target.definition.toLowerCase().includes(q) ||
       target.onFieldTip.toLowerCase().includes(q);
     const matchesCat = category === 'All' || target.category === category;
-    const matchesLevel = level === 'All' || target.level === level;
 
-    if (!matchesSearch || !matchesCat || !matchesLevel) {
+    if (!matchesSearch || !matchesCat) {
       setSearch('');
       setCategory('All');
-      setLevel('All');
     }
   }, [activeTermId, termMap]); // intentionally only react when activeTermId changes
 
@@ -80,14 +69,13 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
       }
     }, 60);
     return () => window.clearTimeout(timer);
-  }, [activeTermId, search, category, level]);
+  }, [activeTermId, search, category]);
 
   const filteredTerms = useMemo(() => {
     const q = search.trim().toLowerCase();
     return [...terms]
       .filter((t) => {
         if (category !== 'All' && t.category !== category) return false;
-        if (level !== 'All' && t.level !== level) return false;
         if (!q) return true;
         return (
           t.term.toLowerCase().includes(q) ||
@@ -97,7 +85,7 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
         );
       })
       .sort((a, b) => a.term.localeCompare(b.term));
-  }, [terms, search, category, level]);
+  }, [terms, search, category]);
 
   const groupedByLetter = useMemo(() => {
     const groups = new Map<string, GlossaryTerm[]>();
@@ -114,7 +102,7 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
     return new Set(groupedByLetter.map(([letter]) => letter));
   }, [groupedByLetter]);
 
-  const hasActiveFilters = search.trim() !== '' || category !== 'All' || level !== 'All';
+  const hasActiveFilters = search.trim() !== '' || category !== 'All';
 
   const handleCopyLink = async (id: string) => {
     const url = `${window.location.origin}${window.location.pathname}#term/${encodeURIComponent(id)}`;
@@ -181,48 +169,25 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
           })}
         </div>
 
-        {/* Level Pills + Result Count */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {(['All', ...SKILL_LEVELS] as const).map((lvl) => {
-              const active = level === lvl;
-              return (
-                <button
-                  key={lvl}
-                  type="button"
-                  onClick={() => setLevel(lvl)}
-                  className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
-                    active
-                      ? 'border-[var(--accent)] bg-orange-500/10 text-[var(--accent)]'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'
-                  }`}
-                >
-                  {lvl === 'All' ? 'All Levels' : lvl}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <span>
-              <strong className="text-slate-800 dark:text-slate-200">{filteredTerms.length}</strong>{' '}
-              {filteredTerms.length === 1 ? 'term' : 'terms'}
-            </span>
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearch('');
-                  setCategory('All');
-                  setLevel('All');
-                }}
-                className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold hover:underline cursor-pointer"
-              >
-                <RotateCcw className="w-3 h-3" />
-                Reset
-              </button>
-            )}
-          </div>
+        {/* Result Count & Reset */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <span>
+            <strong className="text-slate-800 dark:text-slate-200">{filteredTerms.length}</strong>{' '}
+            {filteredTerms.length === 1 ? 'term' : 'terms'}
+          </span>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setCategory('All');
+              }}
+              className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold hover:underline cursor-pointer"
+            >
+              <RotateCcw className="w-3 h-3" />
+              Reset
+            </button>
+          )}
         </div>
 
         {/* A-Z Quick Jump Bar */}
@@ -262,7 +227,6 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
             onClick={() => {
               setSearch('');
               setCategory('All');
-              setLevel('All');
             }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold cursor-pointer"
           >
@@ -326,17 +290,10 @@ export function GlossaryView({ terms, activeTermId, onSelectTerm }: GlossaryView
                           </button>
                         </div>
 
-                        {/* Category & Level Badges */}
+                        {/* Category Badge */}
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                             {item.category}
-                          </span>
-                          <span
-                            className={`px-2 py-0.5 rounded-md text-[11px] font-semibold ${
-                              LEVEL_BADGE_CLASSES[item.level]
-                            }`}
-                          >
-                            {item.level}
                           </span>
                         </div>
 
