@@ -214,6 +214,8 @@ function buildShiftSnapshot(
 
 type SpotlightTarget = { kind: 'offense' | 'defense'; id: string } | null;
 
+let fieldHintDismissed = false;
+
 export function InteractiveChalkboard({
   playId,
   playName,
@@ -247,6 +249,12 @@ export function InteractiveChalkboard({
   const [speed, setSpeed] = useState<0.5 | 1>(1);
   const [spotlight, setSpotlight] = useState<SpotlightTarget>(null);
   const [showSpotlightChips, setShowSpotlightChips] = useState(false);
+  const [hintDismissed, setHintDismissed] = useState(fieldHintDismissed);
+
+  const dismissFieldHint = () => {
+    fieldHintDismissed = true;
+    setHintDismissed(true);
+  };
 
   // Morph interpolation state between defensive swing shifts / counters
   const initialSnap = useMemo(
@@ -260,6 +268,7 @@ export function InteractiveChalkboard({
   const activePlayIdRef = useRef(playId);
   activePlayIdRef.current = playId;
   const playRafRef = useRef<number | null>(null);
+  const handleTogglePlayRef = useRef<() => void>(() => {});
 
   const updateT = (next: number) => {
     tRef.current = next;
@@ -471,6 +480,7 @@ export function InteractiveChalkboard({
   };
 
   const handleTogglePlay = () => {
+    dismissFieldHint();
     if (!shiftIsPlayable) {
       snapToShift(0);
       updateT(0);
@@ -480,8 +490,33 @@ export function InteractiveChalkboard({
     if (tRef.current >= 0.99) updateT(0);
     setPlaying((p) => !p);
   };
+  handleTogglePlayRef.current = handleTogglePlay;
+
+  useEffect(() => {
+    if (!hasRoutes) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.code !== 'Space' && e.key !== ' ') || e.metaKey || e.ctrlKey || e.altKey) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"]')) return;
+      if (
+        e.target instanceof Element &&
+        e.target.closest(
+          'input, textarea, select, button, a, [role="button"], [role="tab"], [contenteditable="true"]',
+        )
+      ) {
+        return;
+      }
+      e.preventDefault();
+      dismissFieldHint();
+      handleTogglePlayRef.current();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [hasRoutes]);
 
   const handleSeek = (nextT: number) => {
+    dismissFieldHint();
     if (!shiftIsPlayable) {
       snapToShift(0);
     }
@@ -506,6 +541,7 @@ export function InteractiveChalkboard({
   };
 
   const toggleSpotlight = (kind: 'offense' | 'defense', id: string) => {
+    dismissFieldHint();
     setSpotlight((prev) =>
       prev && prev.kind === kind && prev.id === id ? null : { kind, id },
     );
@@ -850,9 +886,18 @@ export function InteractiveChalkboard({
             viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
             role="img"
             aria-label={`Interactive chalkboard diagram for ${playName}`}
-            className="relative z-10 w-full h-full block touch-manipulation"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setSpotlight(null);
+            className={`relative z-10 w-full h-full block touch-manipulation ${
+              hasRoutes || spotlight ? 'cursor-pointer' : ''
+            }`}
+            onClick={() => {
+              if (spotlight) {
+                setSpotlight(null);
+                return;
+              }
+              if (hasRoutes) {
+                dismissFieldHint();
+                handleTogglePlay();
+              }
             }}
           >
             <defs>
@@ -912,7 +957,7 @@ export function InteractiveChalkboard({
             </defs>
 
             {/* Static Chalk Layer: zone overlays + cut routes share one filter pass */}
-            <g filter={`url(#chalk-${uid})`}>
+            <g filter={`url(#chalk-${uid})`} className="pointer-events-none">
               {effectiveShowDefense &&
                 effectiveShift.zones &&
                 effectiveShift.zones.map((z, i) => renderZone(z, i))}
@@ -1254,6 +1299,16 @@ export function InteractiveChalkboard({
               />
             </g>
           </svg>
+
+          {!hintDismissed && !playing && t === 0 && !spotlight && (
+            <div className="absolute bottom-2.5 inset-x-2.5 z-10 flex justify-center pointer-events-none">
+              <span className="px-2.5 py-1 rounded-full bg-slate-950/80 border border-slate-700/80 text-[10px] font-semibold text-slate-200 shadow-xs text-center">
+                {hasRoutes
+                  ? 'Tap field to play · Tap any player for their read'
+                  : 'Tap any player or defender for their read'}
+              </span>
+            </div>
+          )}
         </div>
       </div>
 

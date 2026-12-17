@@ -17,6 +17,7 @@ import {
   Sparkles,
   BookOpen,
   AlertCircle,
+  SlidersHorizontal,
 } from 'lucide-react';
 import {
   PLAY_SITUATIONS,
@@ -154,11 +155,13 @@ export function PlaysView({
   const [situation, setSituation] = useState<'All' | PlaySituation>('All');
   const [stack, setStack] = useState<StackFilter>('All');
   const [focus, setFocus] = useState<PlayFocusFilter>('All');
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [showPhilosophy, setShowPhilosophy] = useState(false);
   const [philosophyTab, setPhilosophyTab] = useState<'offense' | 'defense'>('offense');
   const [detailTab, setDetailTab] = useState<DetailTab>('steps');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const copyTimerRef = useRef<number | null>(null);
+  const swipeStartRef = useRef<{ x: number; y: number; ignore: boolean } | null>(null);
   const playsRef = useRef(plays);
   playsRef.current = plays;
 
@@ -247,6 +250,7 @@ export function PlaysView({
     setFocus('All');
   };
 
+  const extraFilterCount = (stack !== 'All' ? 1 : 0) + (focus !== 'All' ? 1 : 0);
   const hasActiveFilters =
     search.trim() !== '' || situation !== 'All' || stack !== 'All' || focus !== 'All';
 
@@ -302,8 +306,44 @@ export function PlaysView({
       document.getElementById(`play-tab-${nextTab}`)?.focus();
     };
 
+    const handlePlayTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+      if (e.touches.length !== 1) {
+        swipeStartRef.current = null;
+        return;
+      }
+      const target = e.target instanceof Element ? e.target : null;
+      const ignore = Boolean(target?.closest('input, textarea, select, [role="slider"]'));
+      swipeStartRef.current = {
+        x: e.touches[0].clientX,
+        y: e.touches[0].clientY,
+        ignore,
+      };
+    };
+
+    const handlePlayTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+      const start = swipeStartRef.current;
+      swipeStartRef.current = null;
+      if (!start || start.ignore || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - start.x;
+      const dy = e.changedTouches[0].clientY - start.y;
+      if (Math.abs(dx) < 64 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+      if (dx < 0 && nextPlay) {
+        onSelectPlay(nextPlay.id);
+      } else if (dx > 0 && prevPlay) {
+        onSelectPlay(prevPlay.id);
+      }
+    };
+
     return (
-      <section aria-label={activePlay.name} className="space-y-3.5">
+      <section
+        aria-label={activePlay.name}
+        className="space-y-3.5"
+        onTouchStart={handlePlayTouchStart}
+        onTouchEnd={handlePlayTouchEnd}
+        onTouchCancel={() => {
+          swipeStartRef.current = null;
+        }}
+      >
         {/* Top Play Detail Navigation Bar */}
         <div className="flex items-center justify-between gap-2">
           <button
@@ -808,66 +848,26 @@ export function PlaysView({
           })}
         </div>
 
-        {/* Stack / Style Pills */}
-        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
-          <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
-            Stack:
-          </span>
-          {STACK_FILTERS.map((st) => {
-            const active = stack === st.id;
-            return (
-              <button
-                key={st.id}
-                type="button"
-                onClick={() => {
-                  setStack(st.id);
-                  if (st.id !== 'All' && situation === 'Defense') {
-                    setSituation('All');
-                  }
-                }}
-                className={`px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-[34px] rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-teal-600 text-white shadow-xs'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                }`}
-              >
-                <span className="sm:hidden">{st.shortLabel}</span>
-                <span className="hidden sm:inline">{st.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Focus Pills + Count */}
-        <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
-          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
-            <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
-              Focus:
-            </span>
-            {FOCUS_FILTERS.map((f) => {
-              const active = focus === f.id;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => {
-                    setFocus(f.id);
-                    if ((f.id === 'Deep Shot' || f.id === 'Under / Iso') && situation === 'Defense') {
-                      setSituation('All');
-                    }
-                  }}
-                  className={`px-2.5 sm:px-2.5 py-1.5 min-h-[36px] sm:min-h-[34px] rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
-                    active
-                      ? 'border-[var(--accent)] bg-orange-500/10 text-[var(--accent)]'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'
-                  }`}
-                >
-                  <span className="sm:hidden">{f.shortLabel}</span>
-                  <span className="hidden sm:inline">{f.label}</span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Mobile-only compact Filters toggle + live count */}
+        <div className="flex sm:hidden items-center justify-between gap-2 pt-0.5">
+          <button
+            type="button"
+            onClick={() => setShowMobileFilters((v) => !v)}
+            aria-expanded={showMobileFilters}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-xl text-[11px] font-bold border transition-colors cursor-pointer ${
+              showMobileFilters || extraFilterCount > 0
+                ? 'border-[var(--accent)] bg-orange-500/10 text-[var(--accent)]'
+                : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+            }`}
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>{extraFilterCount > 0 ? `Filters (${extraFilterCount})` : 'Filters'}</span>
+            {showMobileFilters ? (
+              <ChevronUp className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" />
+            )}
+          </button>
 
           <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span>
@@ -884,6 +884,88 @@ export function PlaysView({
                 Reset
               </button>
             )}
+          </div>
+        </div>
+
+        {/* Stack & Focus Filters (collapsible on mobile, always open on sm+) */}
+        <div className={showMobileFilters ? 'space-y-2 pt-0.5' : 'hidden sm:block space-y-2.5'}>
+          {/* Stack / Style Pills */}
+          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+            <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
+              Stack:
+            </span>
+            {STACK_FILTERS.map((st) => {
+              const active = stack === st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => {
+                    setStack(st.id);
+                    if (st.id !== 'All' && situation === 'Defense') {
+                      setSituation('All');
+                    }
+                  }}
+                  className={`px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-[34px] rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-teal-600 text-white shadow-xs'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  <span className="sm:hidden">{st.shortLabel}</span>
+                  <span className="hidden sm:inline">{st.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Focus Pills + Count */}
+          <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+              <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-0.5">
+                Focus:
+              </span>
+              {FOCUS_FILTERS.map((f) => {
+                const active = focus === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => {
+                      setFocus(f.id);
+                      if ((f.id === 'Deep Shot' || f.id === 'Under / Iso') && situation === 'Defense') {
+                        setSituation('All');
+                      }
+                    }}
+                    className={`px-2.5 sm:px-2.5 py-1.5 min-h-[36px] sm:min-h-[34px] rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
+                      active
+                        ? 'border-[var(--accent)] bg-orange-500/10 text-[var(--accent)]'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'
+                    }`}
+                  >
+                    <span className="sm:hidden">{f.shortLabel}</span>
+                    <span className="hidden sm:inline">{f.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span>
+                <strong className="text-slate-800 dark:text-slate-200">{filteredPlays.length}</strong>{' '}
+                {filteredPlays.length === 1 ? 'play' : 'plays'}
+              </span>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetAllFilters}
+                  className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold hover:underline cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  Reset
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
